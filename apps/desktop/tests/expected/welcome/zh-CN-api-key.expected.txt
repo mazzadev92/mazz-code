@@ -1,8 +1,8 @@
-DeepSeek Harness
-DeepSeek Harness
-添加一个 API Key 开始使用
-配置 DeepSeek 官方模型，即可开始使用
+MAZZ Code
+MAZZ Code
+配置 API 密钥
+支持 DeepSeek、OpenAI、Anthropic、Groq 或 MAZZ Control 密钥。
 输入 API 密钥 [password]
 保存并继续 [disabled]
-稍后配置
-返回登录
+使用本地网关继续
+返回

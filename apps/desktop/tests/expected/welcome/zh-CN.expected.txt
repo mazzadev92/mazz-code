@@ -1,6 +1,6 @@
-DeepSeek Harness
-DeepSeek Harness
-欢迎使用 DeepSeek Harness
-组装无限可能，共探智能上限
-登录
-添加 API Key
+MAZZ Code
+MAZZ Code
+欢迎使用 MAZZ Code
+本地与云端自主工程工作台。
+配置 API 密钥
+使用本地网关继续（MAZZ Control）

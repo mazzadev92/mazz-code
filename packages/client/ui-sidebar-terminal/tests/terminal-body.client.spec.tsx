@@ -9,6 +9,7 @@ import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
 import type { TerminalViewState } from '@deepseek-ai/dsh-api-terminal-controller/client'
 import type { WebTerminalId } from '@deepseek-ai/dsh-api-terminal-controller/types'
 import { TerminalBody, type TerminalBodyProps } from '../src/client/terminal.tsx'
+import { MAZZ_ANSI_DARK } from '../src/client/terminal-theme.ts'
 import { TerminalTitle } from '../src/client/TerminalTitle.tsx'
 import { en, zh } from '../src/client/locales.ts'
 
@@ -238,6 +239,7 @@ it('updates screen, cursor and selection colors without replacing the terminal o
   colors.color = 'rgb(231, 233, 238)'
   h.changeTheme()
   expect(terminal.options.theme).toEqual({
+    ...MAZZ_ANSI_DARK,
     background: colors.backgroundColor, foreground: colors.color, cursor: colors.color, cursorAccent: colors.backgroundColor,
     selectionBackground: colors.color, selectionForeground: colors.backgroundColor, selectionInactiveBackground: colors.color,
   })

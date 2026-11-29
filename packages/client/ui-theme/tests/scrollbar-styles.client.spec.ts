@@ -176,7 +176,7 @@ function elevatedRungs(): Set<string> {
     }
     return current
   }
-  const rungs = new Set([resolve('--dsw-alias-bg-layer-2'), resolve('--dsw-alias-bg-layer-3')])
+  const rungs = new Set([resolve('--dsw-alias-bg-layer-2'), resolve('--dsw-alias-bg-layer-3'), resolve('--dsw-specific-input-major')])
   const tokens = new Set<string>()
   for (const name of definitions.keys()) {
     if (SURFACE_TOKEN_PATTERN.test(name) && rungs.has(resolve(name))) tokens.add(name)

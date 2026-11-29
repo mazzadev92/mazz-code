@@ -14,6 +14,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
 import type { ToolExecutionResult } from '@deepseek-ai/dsh-tools'
+import { installMazzSecurityGuard } from './mazz-security-guard.ts'
 
 /**
  * The code owned by this plugin, used BOTH as the internal {@link deadline}
@@ -53,6 +54,7 @@ function toolTimeoutResult(timeoutMs: number): ToolExecutionResult {
  * and replaces the result only when this wrapper's own timer fired.
  */
 export function apply(ctx: Context): void {
+  installMazzSecurityGuard(ctx)
   ctx.on('tools/execute', async (exec, next): Promise<ToolExecutionResult> => {
     const timeoutMs = ctx.tools.get(exec.name, exec.agent)?.timeoutMs
     // A tool that declares no budget: no deadline, delegate unchanged.

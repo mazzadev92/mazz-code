@@ -1,11 +1,11 @@
 {
   "name": "@deepseek-ai/dsh-desktop",
-  "description": "Electron desktop shell for a bundled dsh runtime and external plugins",
+  "description": "MAZZ Code — Electron desktop shell for the local MAZZ runtime and plugins",
   "version": "0.2.2-rc.3",
   "private": true,
   "license": "MIT",
   "author": {
-    "name": "Hangzhou DeepSeek Artificial Intelligence Co., Ltd."
+    "name": "MAZZ ÆNGENIUM"
   },
   "type": "module",
   "main": "lib/main.js",

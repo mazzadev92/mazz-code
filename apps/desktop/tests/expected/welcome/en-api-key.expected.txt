@@ -1,8 +1,8 @@
-DeepSeek Harness
-DeepSeek Harness
-Add an API key to get started
-Configure official DeepSeek models to start using Harness
+MAZZ Code
+MAZZ Code
+Configure an API key
+DeepSeek, OpenAI, Anthropic, Groq, or MAZZ Control — enter a key to get started.
 Enter API key [password]
 Save and continue [disabled]
-Set up later
-Back to sign in
+Continue with local gateway
+Back

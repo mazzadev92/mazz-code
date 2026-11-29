@@ -1,11 +1,11 @@
 {
-  "name": "DeepSeek Harness",
-  "short_name": "DSH",
+  "name": "MAZZ Code",
+  "short_name": "MAZZ Code",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#090D0A",
+  "theme_color": "#090D0A",
   "icons": [
     {
       "src": "icon-192.png",

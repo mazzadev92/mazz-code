@@ -63,8 +63,8 @@ export const es = {
 export const fr = {
   'panels.unpinTooltip': "Retirer l'épingle de la barre latérale gauche",
   'panels.unpin': 'Désépingler {name} de la barre latérale',
-  'session.new': 'Nouvelle séance',
-  'session.new.label': 'Nouvelle séance',
+  'session.new': 'Nouvelle session',
+  'session.new.label': 'Nouvelle session',
   'toggle.open': 'Ouvrir la barre latérale',
   'toggle.collapse': 'Réduire la barre latérale',
   'panels.label': 'Panneaux globaux',

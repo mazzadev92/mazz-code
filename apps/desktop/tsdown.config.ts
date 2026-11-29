@@ -63,7 +63,18 @@ export default defineConfig([
         plugins: [{
           name: 'desktop-shell-assets',
           async generateBundle() {
-            for (const name of ['design-platform.css', 'brand-font.css', 'montserrat-regular.woff2', 'montserrat-light.woff2', 'montserrat-medium.woff2', 'Montserrat-OFL.txt']) {
+            for (const name of [
+              'design-platform.css',
+              'brand-font.css',
+              'sora-latin.woff2',
+              'sora-latin-ext.woff2',
+              'jetbrains-mono-latin.woff2',
+              'jetbrains-mono-latin-ext.woff2',
+              'montserrat-regular.woff2',
+              'montserrat-light.woff2',
+              'montserrat-medium.woff2',
+              'Montserrat-OFL.txt',
+            ]) {
               this.emitFile({
                 type: 'asset',
                 fileName: name,

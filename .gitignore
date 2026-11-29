@@ -52,3 +52,15 @@ native/system/test/bin/
 
 # Generated company-signed CUA release record.
 /packages/experimental/cua-macos/cua-helper.json
+
+# MAZZ Control local runtime & secrets
+services/mazz_control/.env
+services/mazz_control/backends.json
+services/**/*.key
+services/**/*.db
+services/**/*.db-wal
+services/**/*.db-shm
+services/**/*.log
+services/**/*.err
+services/**/__pycache__/
+services/**/.pytest_cache/

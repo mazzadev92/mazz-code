@@ -66,33 +66,33 @@ function expectConsumerColors(source: string, palette: Map<string, string>): voi
 }
 
 const lightColors = {
-  background: [245, 247, 250],
-  backing: [202, 210, 219],
-  detail: [202, 210, 219],
-  inset: [237, 240, 244],
-  shadow: [237, 240, 244],
-  surface: [237, 240, 244],
+  background: [248, 246, 239],
+  backing: [214, 208, 195],
+  detail: [214, 208, 195],
+  inset: [239, 236, 227],
+  shadow: [239, 236, 227],
+  surface: [239, 236, 227],
 }
 
-it('preserves the original light artwork colors, including surface-colored insets and shadows', () => {
+it('preserves the MAZZ Ivory light artwork colors, including surface-colored insets and shadows', () => {
   expect(illustrationColors(definitions(false))).toEqual(lightColors)
 })
 
 it.each([false, true])('defines the approved light static steps in the dark=%s palette', (dark) => {
   const palette = definitions(dark)
-  expect(resolveColor(palette, '--dsw-static-neutral-bluish-55')).toEqual([245, 247, 250])
-  expect(resolveColor(palette, '--dsw-static-neutral-bluish-90')).toEqual([237, 240, 244])
-  expect(resolveColor(palette, '--dsw-static-neutral-bluish-310')).toEqual([202, 210, 219])
+  expect(resolveColor(palette, '--dsw-static-neutral-bluish-55')).toEqual([248, 246, 239])
+  expect(resolveColor(palette, '--dsw-static-neutral-bluish-90')).toEqual([239, 236, 227])
+  expect(resolveColor(palette, '--dsw-static-neutral-bluish-310')).toEqual([214, 208, 195])
 })
 
-it('resolves the dark artwork colors through the actual static palette', () => {
+it('resolves the MAZZ Obsidian dark artwork colors through the actual static palette', () => {
   expect(illustrationColors(definitions(true))).toEqual({
-    background: [44, 44, 46],
-    backing: [67, 69, 74],
-    detail: [129, 133, 140],
-    inset: [67, 69, 74],
-    shadow: [67, 69, 74],
-    surface: [97, 102, 107],
+    background: [21, 30, 25],
+    backing: [42, 59, 49],
+    detail: [107, 120, 111],
+    inset: [42, 59, 49],
+    shadow: [42, 59, 49],
+    surface: [74, 85, 78],
   })
 })
 

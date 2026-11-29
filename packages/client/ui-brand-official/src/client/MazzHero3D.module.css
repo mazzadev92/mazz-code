@@ -1,0 +1,45 @@
+/* Layout-neutral: the wrapped scroll body stays a direct flex item of the Conversation body. */
+.layer {
+  display: contents;
+}
+
+/* Centered studio stage floating directly above the blank hero headline and composer.
+   ConversationRoot isolates stacking in hero phase, so z-index: -1 sits cleanly above the
+   canvas background and strictly below interactive controls, text, and menus. */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 118px);
+  transform: translate(-50%, -50%);
+  width: clamp(164px, 23vmin, 224px);
+  height: clamp(164px, 23vmin, 224px);
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.canvasReady {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}
+
+.fallback {
+  width: 96px;
+  height: 96px;
+  opacity: 0.28;
+  color: var(--dsw-alias-label-secondary);
+}

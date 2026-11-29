@@ -1,7 +1,7 @@
 /** Program palette retention and XParseColor reset semantics across application themes. */
 import { expect, it, vi } from 'vitest'
 import type { Terminal } from '@xterm/xterm'
-import { TerminalTheme } from '../src/client/terminal-theme.ts'
+import { MAZZ_ANSI_DARK, MAZZ_ANSI_LIGHT, TerminalTheme } from '../src/client/terminal-theme.ts'
 
 function harness() {
   const handlers = new Map<number, (data: string) => boolean>()
@@ -39,21 +39,23 @@ it('preserves indexed, extended and default application colors while updating DS
   expect(h.dispose).toHaveBeenCalledTimes(8)
 })
 
-it('restores selected entries, all indexed colors and special colors to the current DSH defaults', () => {
+it('restores selected entries, all indexed colors and special colors to the current DSH and MAZZ ANSI defaults', () => {
   const h = harness()
+  expect(h.options.theme).toMatchObject(MAZZ_ANSI_LIGHT)
   h.send(4, '1;#00ff00;2;#ff0000;255;#fedcba')
   h.send(11, '#111111;#222222')
   h.send(10, '#333333')
-  h.theme.update('#151517', '#f9fafb')
+  h.theme.update('#090D0A', '#EBE5D8')
+  expect(h.options.theme?.blue).toBe(MAZZ_ANSI_DARK.blue)
   h.send(104, '1;255;bad;-1;256')
-  expect(h.options.theme).not.toHaveProperty('red')
+  expect(h.options.theme?.red).toBe(MAZZ_ANSI_DARK.red)
   expect(h.options.theme).not.toHaveProperty('extendedAnsi')
   expect(h.options.theme?.green).toBe('#ff0000')
   h.send(104)
-  expect(h.options.theme).not.toHaveProperty('green')
+  expect(h.options.theme?.green).toBe(MAZZ_ANSI_DARK.green)
   for (const code of [110, 111, 112]) h.send(code)
-  expect(h.theme.cursor).toBe('#f9fafb')
-  expect(h.options.theme).toMatchObject({ background: '#151517', foreground: '#f9fafb', cursor: '#f9fafb' })
+  expect(h.theme.cursor).toBe('#EBE5D8')
+  expect(h.options.theme).toMatchObject({ ...MAZZ_ANSI_DARK, background: '#090D0A', foreground: '#EBE5D8', cursor: '#EBE5D8' })
 })
 
 it.each([
@@ -81,5 +83,7 @@ it('ignores invalid palette indices without losing valid pairs in the same comma
   h.send(4, '-1;#ffffff;256;#ffffff;x;#ffffff;1.5;#ffffff;;#ffffff;01;#010203')
   h.theme.update('#000000', '#ffffff')
   expect(h.options.theme?.red).toBe('#010203')
-  expect(Object.keys(h.options.theme!)).toHaveLength(8)
+  expect(h.options.theme?.black).toBe(MAZZ_ANSI_DARK.black)
+  expect(h.options.theme).not.toHaveProperty('extendedAnsi')
+  expect(Object.keys(h.options.theme!)).toHaveLength(23)
 })

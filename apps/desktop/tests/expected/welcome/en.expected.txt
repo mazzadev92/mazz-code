@@ -1,6 +1,6 @@
-DeepSeek Harness
-DeepSeek Harness
-Welcome to DeepSeek Harness
-Build potential. Explore intelligence.
-Sign in
-Add API Key
+MAZZ Code
+MAZZ Code
+Welcome to MAZZ Code
+Sovereign local and cloud engineering studio.
+Configure an API key
+Continue with local gateway (MAZZ Control)

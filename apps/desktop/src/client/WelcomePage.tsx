@@ -1,52 +1,35 @@
-/** Desktop welcome presentation; account and credential operations stay in the preload. */
+/** MAZZ Code desktop welcome view: API key setup or direct entry via local MAZZ Control gateway. */
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Toast } from '@deepseek-ai/dsh-client-ui-primitives/src/Toast.tsx'
-import { StateDot } from '@deepseek-ai/dsh-client-ui-primitives/src/StateDot.tsx'
-import type { AccountView } from '@deepseek-ai/dsh-deepseek-account/types'
 import type { WelcomeApi } from '../welcome-api.ts'
 
-type Page = 'entry' | 'key' | 'account'
+type Page = 'entry' | 'key'
 
 /**
- * Render the standalone welcome flow using shell-owned operations and localized copy.
- * Clearing the account attempt returns the sign-in status page to the initial choices.
- * @param props.api - isolated preload API; no account credentials reach the renderer.
- * @returns welcome pages with fixed bottom actions.
+ * Render the standalone MAZZ Code welcome flow using shell-owned operations
+ * and localized copy. Offers either API key configuration or direct workspace
+ * entry using the local MAZZ Control gateway (`skip()`).
+ * @param props.api - isolated preload API; no credentials leave the shell boundary.
+ * @returns welcome view with clean entry and API-key steps.
  */
 export function Welcome({ api }: { api: WelcomeApi }) {
   const { messages: m } = api
   const [expiryNotice, setExpiryNotice] = useState(false)
   const [page, setPage] = useState<Page>('entry')
-  const pageRef = useRef<Page>('entry')
   const visiblePage = useRef<Page>('entry')
-  const [attempt, setAttempt] = useState<AccountView['attempt']>(null)
-  const attemptRef = useRef<AccountView['attempt']>(null)
-  const [starting, setStarting] = useState(false)
-  const [cancelling, setCancelling] = useState(false)
-  const [copyFeedback, setCopyFeedback] = useState<{ status: 'idle' | 'busy' | 'copied' | 'failed' }>({ status: 'idle' })
-  const copyState = copyFeedback.status
   const [draft, setDraft] = useState('')
   const [error, setError] = useState('')
+  const [entryError, setEntryError] = useState('')
   const [busy, setBusy] = useState(false)
   const busyRef = useRef(false)
   const mounted = useRef(true)
-  const revision = useRef(0)
   const input = useRef<HTMLInputElement>(null)
   const keyButton = useRef<HTMLButtonElement>(null)
   const focusEntry = useRef(false)
 
   function navigate(next: Page) {
-    pageRef.current = next
     setPage(next)
-  }
-  function showAccount(state: AccountView) {
-    if (pageRef.current === 'key' || (state.attempt === null && pageRef.current === 'entry')) return
-    attemptRef.current = state.attempt
-    setAttempt(state.attempt)
-    setStarting(false)
-    setCopyFeedback({ status: 'idle' })
-    navigate(state.attempt === null || state.attempt.phase === 'cancelled' ? 'entry' : 'account')
   }
 
   useEffect(() => {
@@ -57,14 +40,12 @@ export function Welcome({ api }: { api: WelcomeApi }) {
       void api.takeNotice().then((notice) => {
         if (mounted.current && notice === 'session-expired') setExpiryNotice(true)
       }).catch((_closedChannel: unknown) => {
-        // A closed Welcome IPC channel must not interrupt the sign-in page.
+        // A closed Welcome IPC channel must not interrupt the welcome view.
       })
     }
     takeNotice()
-    const stop = api.onAccountState((state) => {
-      revision.current++
+    const stop = api.onAccountState(() => {
       takeNotice()
-      showAccount(state)
     })
     return () => { mounted.current = false; stop() }
   }, [api, m.welcomeTitle])
@@ -78,12 +59,6 @@ export function Welcome({ api }: { api: WelcomeApi }) {
       keyButton.current?.focus()
     }
   }, [page, api])
-
-  useEffect(() => {
-    if (copyState !== 'copied' && copyState !== 'failed') return
-    const timer = setTimeout(() => { setCopyFeedback({ status: 'idle' }) }, 2000)
-    return () => { clearTimeout(timer) }
-  }, [copyFeedback])
 
   async function saveKey(event: FormEvent) {
     event.preventDefault()
@@ -111,114 +86,147 @@ export function Welcome({ api }: { api: WelcomeApi }) {
       if (mounted.current) setBusy(false)
     }
   }
-  async function skip() {
+
+  async function skip(origin: Page) {
     if (busyRef.current) return
     busyRef.current = true
     setBusy(true)
+    setError('')
+    setEntryError('')
     try {
       await api.skip()
       if (mounted.current) setDraft('')
     } catch {
-      if (mounted.current) setError(m.welcomeContinueFailed)
+      if (mounted.current) {
+        if (origin === 'entry') setEntryError(m.welcomeContinueFailed)
+        else setError(m.welcomeContinueFailed)
+      }
     } finally {
       busyRef.current = false
       if (mounted.current) setBusy(false)
     }
   }
-  async function start() {
-    navigate('account')
-    setStarting(true)
-    setAttempt(null)
-    attemptRef.current = null
-    const current = ++revision.current
-    try {
-      const state = await api.startSignIn()
-      if (mounted.current && revision.current === current) showAccount(state)
-    } catch {
-      if (mounted.current && revision.current === current) setStarting(false)
-    }
-  }
-  async function cancel() {
-    if (cancelling || attemptRef.current === null) return
-    setCancelling(true)
-    const current = ++revision.current
-    try {
-      const state = await api.cancelSignIn(attemptRef.current.id)
-      if (mounted.current && revision.current === current) showAccount(state)
-    } catch {
-      // The current attempt remains visible so cancellation can be retried.
-    } finally {
-      if (mounted.current) setCancelling(false)
-    }
-  }
-  async function copyLink() {
-    const current = attemptRef.current
-    if (current?.phase !== 'waiting-browser' || (copyState === 'busy' || copyState === 'copied')) return
-    setCopyFeedback({ status: 'busy' })
-    try {
-      await api.copySignInLink(current.id)
-      if (mounted.current && attemptRef.current === current) setCopyFeedback({ status: 'copied' })
-    } catch {
-      if (mounted.current && attemptRef.current === current) setCopyFeedback({ status: 'failed' })
-    }
-  }
 
-  const phase = starting ? 'initializing' : attempt?.phase ?? 'failed'
-  const waiting = phase === 'waiting-browser'
-  const failed = phase === 'expired' || phase === 'failed'
-  const title = phase === 'initializing' ? m.welcomeAuthStarting
-    : waiting ? m.welcomeAuthWaiting : phase === 'expired' ? m.welcomeAuthExpired
-      : phase === 'failed' ? m.welcomeAuthFailed : m.welcomeAuthExchanging
-  const heading = page === 'entry' ? 'welcome-heading' : page === 'key' ? 'key-title' : 'auth-status'
+  const heading = page === 'entry' ? 'welcome-heading' : 'key-title'
 
   return <>
     {expiryNotice && <Toast text={m.welcomeSessionExpired} onDone={() => { setExpiryNotice(false) }} />}
     <div className="titlebar" aria-hidden="true" />
     <main className="welcome" aria-labelledby={heading}>
-      <img className="brand" src="assets/welcome-brand.svg" alt={m.welcomeBrand} width="472" height="40" />
-      <div id="tagline" className="tagline" hidden={page !== 'entry'}>
-        <h1 id="welcome-heading"><span>{m.welcomeTaglineBefore}</span><em>{m.welcomeTaglineBrand}</em><span>{m.welcomeTaglineAfter}</span></h1>
-        <p id="welcome-description">{m.welcomeDescription}</p>
+      <div className="brand-lockup" role="img" aria-label={m.welcomeBrand}>
+        <svg className="brand-mark" viewBox="0 0 64 64" fill="none" width="36" height="36" aria-hidden="true">
+          <path d="M32 4.5 55.8 18.2v27.6L32 59.5 8.2 45.8V18.2L32 4.5Z" stroke="#94B89A" strokeWidth="1.6" />
+          <path d="M32 12.5 49 22.3v19.4L32 51.5 15 41.7V22.3L32 12.5Z" stroke="#C9A57A" strokeOpacity="0.82" strokeWidth="1.1" />
+          <path d="M22 41.5 32 22l10 19.5M26.5 33h11" stroke="#94B89A" strokeWidth="2.2" strokeLinecap="square" strokeLinejoin="miter" />
+          <circle cx="32" cy="32" r="2.2" fill="#C9A57A" />
+          <path d="M32 4.5v7.8M55.8 32h-6.4M32 59.5v-7.8M8.2 32h6.4" stroke="#C9A57A" strokeWidth="1.1" />
+        </svg>
+        <span className="brand-wordmark">{m.welcomeBrand}</span>
       </div>
-      <form id="key-form" className="key-form" hidden={page !== 'key'} noValidate onSubmit={(event) => { void saveKey(event) }} aria-busy={busy}>
-        <header className="key-heading"><h1 id="key-title">{m.welcomeKeyTitle}</h1><p id="key-description">{m.welcomeKeyDescription}</p></header>
+
+      <div id="tagline" className="tagline" hidden={page !== 'entry'}>
+        <h1 id="welcome-heading">
+          <span>{m.welcomeTaglineBefore}</span>
+          <em>{m.welcomeTaglineBrand}</em>
+          <span>{m.welcomeTaglineAfter}</span>
+        </h1>
+        <p id="welcome-description">{m.welcomeDescription}</p>
+        <p id="entry-error" className="entry-error" role="alert" hidden={entryError === ''}>{entryError}</p>
+      </div>
+
+      <form
+        id="key-form"
+        className="key-form"
+        hidden={page !== 'key'}
+        noValidate
+        onSubmit={(event) => { void saveKey(event) }}
+        aria-busy={busy}
+      >
+        <header className="key-heading">
+          <h1 id="key-title">{m.welcomeKeyTitle}</h1>
+          <p id="key-description">{m.welcomeKeyDescription}</p>
+        </header>
         <div className="key-field">
           <label className="visually-hidden" htmlFor="key-input">{m.welcomeKeyPlaceholder}</label>
-          <input ref={input} id="key-input" type="password" autoComplete="new-password" autoCapitalize="off" spellCheck={false} required
-            aria-describedby="key-description key-error" aria-invalid={error !== ''} placeholder={m.welcomeKeyPlaceholder}
-            value={draft} disabled={busy} onChange={(event) => { setDraft(event.target.value); setError('') }} />
+          <input
+            ref={input}
+            id="key-input"
+            type="password"
+            autoComplete="new-password"
+            autoCapitalize="off"
+            spellCheck={false}
+            required
+            aria-describedby="key-description key-error"
+            aria-invalid={error !== ''}
+            placeholder={m.welcomeKeyPlaceholder}
+            value={draft}
+            disabled={busy}
+            onChange={(event) => { setDraft(event.target.value); setError('') }}
+          />
           <p id="key-error" className="key-error" role="alert" hidden={error === ''}>{error}</p>
         </div>
       </form>
-      <section id="auth-page" className={`key-heading ${waiting ? 'auth-waiting' : phase === 'expired' ? 'auth-expired' : ''}`}
-        hidden={page !== 'account'} aria-live="polite">
-        <h1 id="auth-status">{title}</h1>
-        <p id="auth-description" hidden={!waiting && phase !== 'expired'}>{waiting ? m.welcomeAuthWaitingDescription : m.welcomeAuthExpiredDescription}</p>
-        <button id="auth-copy" className="copy-link" type="button" hidden={!waiting} disabled={!waiting || (copyState === 'busy' || copyState === 'copied')} onClick={() => { void copyLink() }}>
-          {copyState === 'copied' ? m.welcomeAuthCopied : copyState === 'failed' ? m.welcomeAuthCopyFailed : m.welcomeAuthCopyLink}
-        </button>
-      </section>
-      <div id="auth-actions" className="actions" hidden={page !== 'account'}>
-        <button id="auth-loading" className="primary" type="button" hidden={failed} disabled aria-label={m.welcomeAuthExchanging}>
-          <StateDot state="ongoing" size={16} className="welcome-loading" />
-        </button>
-        <button id="auth-retry" className="primary" type="button" hidden={!failed} onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'sign_in' }); void start() }}>{m.welcomeAuthRetry}</button>
-        <button id="auth-api-key" className="secondary" type="button" hidden={!failed} onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'api-key' }); navigate('key') }}>{m.welcomeApiKey}</button>
-        <button id="auth-cancel" className="secondary" type="button" hidden={failed}
-          disabled={cancelling || phase === 'committing' || phase === 'succeeded' || (phase === 'initializing' && !attempt?.id)}
-          onClick={() => { void cancel() }}>{m.welcomeAuthCancel}</button>
-      </div>
+
       <div id="entry-actions" className="actions" hidden={page !== 'entry'}>
-        <button id="sign-in" className="primary" type="button" onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'sign_in' }); void start() }}>{m.welcomeSignIn}</button>
-        <button ref={keyButton} id="api-key" className="secondary" type="button" onClick={() => { void api.analytics?.('auth_page_click', { button_name: 'api-key' }); navigate('key') }}>{m.welcomeApiKey}</button>
+        <button
+          ref={keyButton}
+          id="api-key"
+          className="primary"
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            setEntryError('')
+            void api.analytics?.('auth_page_click', { button_name: 'api-key' })
+            navigate('key')
+          }}
+        >
+          {m.welcomeApiKey}
+        </button>
+        <button
+          id="local-gateway"
+          className="secondary"
+          type="button"
+          disabled={busy}
+          onClick={() => { void skip('entry') }}
+        >
+          {m.welcomeLocalGateway}
+        </button>
       </div>
+
       <div id="key-actions" className="actions" hidden={page !== 'key'}>
-        <button id="save-key" className="primary" type="submit" form="key-form" disabled={busy || draft.trim() === ''}>{m.welcomeKeySave}</button>
-        <button id="skip-key" className="secondary" type="button" disabled={busy} onClick={() => { void skip() }}>{m.welcomeKeyLater}</button>
-        <button id="back-to-login" className="back" type="button" disabled={busy} onClick={() => {
-          if (busyRef.current) return
-          setDraft(''); setError(''); focusEntry.current = true; navigate('entry')
-        }}>{m.welcomeKeyBack}</button>
+        <button
+          id="save-key"
+          className="primary"
+          type="submit"
+          form="key-form"
+          disabled={busy || draft.trim() === ''}
+        >
+          {m.welcomeKeySave}
+        </button>
+        <button
+          id="skip-key"
+          className="secondary"
+          type="button"
+          disabled={busy}
+          onClick={() => { void skip('key') }}
+        >
+          {m.welcomeKeyLater}
+        </button>
+        <button
+          id="back-to-login"
+          className="back"
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            if (busyRef.current) return
+            setDraft('')
+            setError('')
+            focusEntry.current = true
+            navigate('entry')
+          }}
+        >
+          {m.welcomeKeyBack}
+        </button>
       </div>
     </main>
   </>
