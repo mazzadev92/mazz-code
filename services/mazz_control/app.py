@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/app.py
+# RÔLE : Point d'entrée de l'application MAZZ Control — serveur Python autonome.
+# EN CLAIR : C'est le point d'entrée de MAZZ Control, le serveur Python qui gère les modèles, les tâches de calcul et les routes# API. Il démarre le serveur, configure les routes et gère le cycle de vie.
+# ENTRÉES : Arguments de ligne de commande, variables d'environnement.
+# SORTIES : Fonction main(), instance de l'application FastAPI.
+# DÉPEND DE : fastapi, uvicorn, modules locaux (compute/*, core/*, routes_*.py)
+# UTILISÉ PAR : Clients HTTP, routes API du web-app, proxy mazz-control-proxy
+# SI TU MODIFIES : Ne pas changer les ports par défaut (7070) sans mettre à jour le proxy web.
+# NE TOUCHE PAS : Le fichier control.key ne doit jamais être lu ou écrit ici (règle 0.2).
+# COMMENT TESTER : .servicesmazz_control.venvScriptspython.exe -m pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """MAZZ Control: sovereign gateway between the Studio and every model the user owns.
 
 /v1/*      OpenAI-compatible API. The `model` field picks where the request runs:

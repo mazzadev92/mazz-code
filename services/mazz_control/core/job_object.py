@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/job_object.py
+# RÔLE : Objet de tâche — représentation durable d'une unité de travail.
+# EN CLAIR : C'est l'objet de tâche. Il représente de manière durable une unité de travail avec son état, ses entrées, ses# sorties et ses métadonnées.
+# ENTRÉES : Définitions de tâche, identifiants, paramètres.
+# SORTIES : Classe Job, méthodes de transition d'état et de sérialisation.
+# DÉPEND DE : core/quota_db.py, core/library.py
+# UTILISÉ PAR : jobs.py, service.py
+# SI TU MODIFIES : Les objets de tâche doivent être sérialisables pour la persistance.
+# NE TOUCHE PAS : Les données sensibles ne doivent pas être stockées dans les métadonnées de tâche.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Windows Job Object with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE around a child process tree.
 
 The gateway starts llama-server (and its future children) outside its own process tree. Without a job

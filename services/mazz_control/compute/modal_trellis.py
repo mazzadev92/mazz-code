@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/modal_trellis.py
+# RÔLE : Planificateur de tâches sur infrastructure Modal — treillis de calcul distribué.
+# EN CLAIR : C'est le planificateur Modal. Il gère le déploiement et l'exécution des tâches sur l'infrastructure Modal (calcul# distribué dans le cloud).
+# ENTRÉES : Spécifications de tâches, credentials Modal, régions.
+# SORTIES : Classe ModalTrellis, fonctions de déploiement et de suivi.
+# DÉPEND DE : modal, core/secret_file.py
+# UTILISÉ PAR : jobs.py, providers.py
+# SI TU MODIFIES : Ne jamais exposer les credentials Modal dans les réponses API.
+# NE TOUCHE PAS : Modal est optionnel — le système fonctionne sans lui.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """
 MAZZ Code — Pipeline Haute Fidélité TRELLIS / TRELLIS.2 sur Modal
 Génération d'assets 3D PBR (GLB, MP4 turntable, décomposition par couches, animations).

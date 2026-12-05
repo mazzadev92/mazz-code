@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/routes.py
+# RÔLE : Routes API de calcul — endpoints pour les tâches, les serveurs et les modèles.
+# EN CLAIR : C'est le registre des routes API de calcul. Il définit tous les endpoints HTTP pour la gestion des tâches, des# serveurs et des modèles.
+# ENTRÉES : Requêtes HTTP, paramètres de route, corps JSON.
+# SORTIES : Router FastAPI, fonctions de gestion de route.
+# DÉPEND DE : fastapi, modules locaux (compute/*, core/*)
+# UTILISÉ PAR : app.py, clients HTTP
+# SI TU MODIFIES : Toute nouvelle route doit avoir une authentification et une validation d'entrée.
+# NE TOUCHE PAS : Les routes ne doivent jamais exposer de secrets internes.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """/compute/* HTTP routes. State-changing calls need the control key (enforced by the gateway guard)."""
 from __future__ import annotations
 

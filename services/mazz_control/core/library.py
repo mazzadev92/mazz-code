@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/library.py
+# RÔLE : Bibliothèque de modèles — index local des modèles installés et disponibles.
+# EN CLAIR : C'est la bibliothèque de modèles. Elle maintient un index local des modèles installés et disponibles avec leurs# métadonnées et leurs chemins.
+# ENTRÉES : Requêtes de recherche, filtres de modèle.
+# SORTIES : Classe ModelLibrary, fonctions d'ajout, de suppression et de recherche.
+# DÉPEND DE : core/paths.py, core/public_models.py
+# UTILISÉ PAR : catalog.py, providers.py, backends.py
+# SI TU MODIFIES : Toute modification de la bibliothèque doit être reflétée dans le catalogue.
+# NE TOUCHE PAS : Les chemins de modèle sont résolus via core/paths.py.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Model library: every GGUF the user owns, on disk and on the private Hugging Face repo (Mazz Cloud).
 
 Each entry says what the model really is (read from its GGUF header, not guessed from the file name) and

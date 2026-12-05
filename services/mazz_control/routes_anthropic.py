@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/routes_anthropic.py
+# RÔLE : Routes API Anthropic — compatibilité avec l'API Anthropic Claude.
+# EN CLAIR : C'est le registre des routes API Anthropic. Il fournit une compatibilité avec l'API Anthropic Claude pour les# clients existants.
+# ENTRÉES : Requêtes API Anthropic, clés API, messages de conversation.
+# SORTIES : Router FastAPI pour les endpoints Anthropic.
+# DÉPEND DE : fastapi, compute/providers.py, core/secret_file.py
+# UTILISÉ PAR : app.py, clients Anthropic
+# SI TU MODIFIES : Les clés API Anthropic sont résolues via secret_file.py.
+# NE TOUCHE PAS : La compatibilité Anthropic ne doit pas exposer de clés internes.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Anthropic Messages API bridge: /v1/messages and /v1/messages/count_tokens.
 Gateway state (routing, Bib1, HTTP client) is read from the app module at call time so tests can patch it there."""
 import asyncio

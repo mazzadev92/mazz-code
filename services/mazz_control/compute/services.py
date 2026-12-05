@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/services.py
+# RÔLE : Registre des services de calcul — discovery et cycle de vie.
+# EN CLAIR : C'est le registre des services. Il gère la découverte et le cycle de vie des services de calcul disponibles.
+# ENTRÉES : Noms de services, statuts de santé.
+# SORTIES : Classe ServiceRegistry, fonctions d'enregistrement et de découverte.
+# DÉPEND DE : modules locaux (compute/*)
+# UTILISÉ PAR : service.py, providers.py
+# SI TU MODIFIES : Les services défaillants doivent être retirés du registre automatiquement.
+# NE TOUCHE PAS : Le registre ne stocke jamais de données sensibles.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Catalogue of external services the app can guide the user through (accounts, keys, free quotas).
 
 Pure data (services.yaml) + a strict loader. Facts the maintainer could not verify stay null: the UI shows "a verifier"

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/providers.py
+# RÔLE : Fournisseurs de calcul — abstraction sur les backends d'inférence.
+# EN CLAIR : C'est la couche d'abstraction des fournisseurs. Elle définit l'interface commune pour tous les backends d'inférence# (local, distant, Modal, etc.).
+# ENTRÉES : Requêtes de calcul, sélecteurs de fournisseur.
+# SORTIES : Classe ProviderBase, implémentations concrètes, registre des fournisseurs.
+# DÉPEND DE : core/backends.py, core/hf_sync.py
+# UTILISÉ PAR : gpu_server_body.py, service.py, routes_*.py
+# SI TU MODIFIES : Tout nouveau fournisseur doit implémenter ProviderBase complètement.
+# NE TOUCHE PAS : Les clés API des fournisseurs sont résolues côté serveur.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Remote compute providers: where a model can be sent and served. Each one can report its state, deploy a model, list its
 deployments and stop them. Deployed models announce themselves to MAZZ Control (compute/gpu_server_body.py) and then show
 up in /v1/models as <backend>/<model>; nothing here touches the router or the gateway's request path."""

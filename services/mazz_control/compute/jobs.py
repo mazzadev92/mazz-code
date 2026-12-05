@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/jobs.py
+# RÔLE : Gestion des tâches de calcul — file d'attente, suivi, annulation.
+# EN CLAIR : C'est le gestionnaire de tâches. Il gère la file d'attente des tâches de calcul, le suivi de leur état et leur# annulation.
+# ENTRÉES : Définitions de tâches, identifiants de tâche, actions de contrôle.
+# SORTIES : Classe JobManager, fonctions de création, de suivi et d'annulation.
+# DÉPEND DE : core/job_object.py, core/quota_db.py
+# UTILISÉ PAR : gpu_server_body.py, service.py
+# SI TU MODIFIES : Une tâche annulée doit libérer toutes ses ressources.
+# NE TOUCHE PAS : L'état des tâches est persistant pour survivre aux redémarrages.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Background jobs (model transfer, remote deployment) with step-by-step progress, kept in memory and mirrored to disk."""
 from __future__ import annotations
 

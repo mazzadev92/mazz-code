@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/routes_library.py
+# RÔLE : Routes API de bibliothèque — endpoints pour la gestion des modèles et des ressources.
+# EN CLAIR : C'est le registre des routes API de bibliothèque. Il définit les endpoints pour parcourir, rechercher et gérer les# modèles et ressources de la bibliothèque.
+# ENTRÉES : Requêtes de bibliothèque, filtres de recherche, paramètres de pagination.
+# SORTIES : Router FastAPI pour les endpoints de bibliothèque.
+# DÉPEND DE : fastapi, core/library.py, core/public_models.py
+# UTILISÉ PAR : app.py, clients Web de bibliothèque
+# SI TU MODIFIES : La bibliothèque doit être accessible en lecture seule pour les clients non authentifiés.
+# NE TOUCHE PAS : Les métadonnées de bibliothèque ne doivent pas contenir de secrets.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Library, model, backend and session routes of the dashboard/Studio API.
 Gateway state (HTTP client, local slot) is read from the app module at call time so tests can patch it there."""
 import os

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/serverscript.py
+# RÔLE : Scripts d'exécution sur serveur — scripts Python côté serveur pour les tâches.
+# EN CLAIR : C'est le gestionnaire de scripts serveur. Il permet l'exécution de scripts Python côté serveur dans un# environnement isolé.
+# ENTRÉES : Code de script, paramètres d'exécution, limites de ressources.
+# SORTIES : Classe ServerScriptExecutor, fonctions d'exécution et d'arrêt.
+# DÉPEND DE : core/local_runtime.py, core/job_object.py
+# UTILISÉ PAR : jobs.py, service.py
+# SI TU MODIFIES : L'exécution de scripts doit être isolée et limitée en ressources.
+# NE TOUCHE PAS : Aucun script ne doit avoir accès au système de fichiers hôte au-delà de son sandbox.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Builds the self-contained GPU server script a remote machine runs: llama.cpp (GGUF) or vLLM behind a Cloudflare
 tunnel, announced to MAZZ Control, stopping by itself after IDLE_MINUTES without request or MAX_HOURS in total."""
 from __future__ import annotations

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/secret_file.py
+# RÔLE : Gestion des fichiers secrets — clés API et credentials stockés de manière sécurisée.
+# EN CLAIR : C'est le gestionnaire de fichiers secrets. Il stocke et récupère les clés API et credentials de manière sécurisée,# sans jamais les exposer en clair.
+# ENTRÉES : Noms de secrets, valeurs de secrets, contrôles d'accès.
+# SORTIES : Classe SecretStore, fonctions de lecture, d'écriture et de suppression.
+# DÉPEND DE : cryptography, core/paths.py
+# UTILISÉ PAR : hf.py, providers.py, toutes les composantes qui ont besoin de credentials
+# SI TU MODIFIES : Les secrets ne doivent jamais être logués ou renvoyés dans les réponses API.
+# NE TOUCHE PAS : Le fichier control.key est géré par ce module (règle 0.2 — ne jamais lire ce fichier directement).
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Secret files under the MAZZ data folder (core.paths) kept as Windows DPAPI blobs (spec 05 §4: never stored in clear).
 
 A file still in clear text is read once, then rewritten encrypted for the current Windows account.

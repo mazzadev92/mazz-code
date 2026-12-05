@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/quota_db.py
+# RÔLE : Base de données de quota — suivi des limites d'utilisation par utilisateur/modèle.
+# EN CLAIR : C'est la base de données de quota. Elle suit les limites d'utilisation par utilisateur et par modèle pour éviter# les abus.
+# ENTRÉES : Identificateurs d'utilisateur, identificateurs de modèle, compteurs d'utilisation.
+# SORTIES : Classe QuotaDB, fonctions de vérification, d'incrémentation et de réinitialisation.
+# DÉPEND DE : sqlite3, core/paths.py
+# UTILISÉ PAR : service.py, providers.py
+# SI TU MODIFIES : Les quotas doivent être vérifiés avant chaque exécution de tâche.
+# NE TOUCHE PAS : Les données de quota ne contiennent pas de données utilisateur sensibles.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 import sqlite3
 import os
 import time

@@ -1,4 +1,17 @@
-﻿"""Catalogue of external services the app can guide the user through (accounts, keys, free quotas).
+# ======================================================================
+# FICHIER : services/mazz_control/compute/__init__.py
+# RÔLE : Initialisation du package compute — export des symboles publics.
+# EN CLAIR : C'est le fichier d'initialisation du package compute. Il exporte les symboles publics du sous-système de calcul# (serveurs, tâches, fournisseurs).
+# ENTRÉES : Aucune (export uniquement).
+# SORTIES : Symboles publics du package compute.
+# DÉPEND DE : modules locaux du package compute
+# UTILISÉ PAR : app.py, service.py, providers.py
+# SI TU MODIFIES : Ne pas ajouter d'import circulaire dans ce fichier.
+# NE TOUCHE PAS : Ce fichier ne doit contenir que des exports, pas de logique.
+# COMMENT TESTER : pnpm run typecheck (via Python)
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
+"""Catalogue of external services the app can guide the user through (accounts, keys, free quotas).
 
 Pure data (services.yaml) + a strict loader. Facts the maintainer could not verify stay null: the UI shows "a verifier"
 instead of an invented number. Every entry carries its official source and the date it was checked.

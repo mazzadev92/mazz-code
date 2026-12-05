@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/gpu_server_body.py
+# RÔLE : Corps du serveur GPU — exécution d'inférence sur GPU.
+# EN CLAIR : C'est le corps du serveur GPU. Il gère l'exécution d'inférence sur les GPU, y compris le chargement des modèles, la# gestion de la mémoire GPU et les appels d'inférence.
+# ENTRÉES : Requêtes d'inférence, identificateurs de modèle, paramètres de génération.
+# SORTIES : Classe GPUServerBody, méthodes d'inférence et de gestion.
+# DÉPEND DE : torch, transformers, modules locaux (core/*)
+# UTILISÉ PAR : app.py, providers.py, routes_*.py
+# SI TU MODIFIES : Ne pas exposer de poids de modèle ou de secrets dans les réponses.
+# NE TOUCHE PAS : La mémoire GPU doit être libérée après chaque requête.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 # Body of the remote GPU server (from notebook 03). compute/serverscript.py prepends the parameter block.
 # Runs on Kaggle, Colab, Saturn or any GPU box: llama.cpp (GGUF) or vLLM, Cloudflare tunnel, announcement, automatic stop.
 import os, sys, time, json, secrets, subprocess, threading, re, shutil, urllib.request, hmac, hashlib

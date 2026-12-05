@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/downloads.py
+# RÔLE : Téléchargement de fichiers — modèles, artefacts et ressources.
+# EN CLAIR : C'est le gestionnaire de téléchargement. Il télécharge les modèles, les artefacts et les ressources avec reprise,# vérification de checksum et limitation de bande passante.
+# ENTRÉES : URLs de téléchargement, chemins de destination, checksums attendus.
+# SORTIES : Fonctions de téléchargement, de reprise et de vérification.
+# DÉPEND DE : aiohttp, hashlib, core/paths.py
+# UTILISÉ PAR : catalog.py, providers.py
+# SI TU MODIFIES : Les téléchargements doivent être vérifiés par checksum avant utilisation.
+# NE TOUCHE PAS : Aucune URL de téléchargement ne doit contenir de secrets.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Download a GGUF from the public MAZZ Hugging Face repo into the local model folder.
 
 No token, no account, no private repo: the URL is fixed to the public catalogue repo and the file

@@ -1,4 +1,20 @@
-/** Channel-specific default and failure policy over the shared shell settings document. */
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-settings.ts
+ * RÔLE : Stratégie par défaut et gestion d'échec spécifique au canal sur le document de réglages partagé.
+ * EN CLAIR : C'est la gestion des préférences de mise à jour par canal. Elle définit la politique par défaut
+ *            et le comportement en cas d'échec pour chaque canal de mise à jour (nuit/stable), en s'appuyant
+ *            sur le document de réglages partagé géré par settings-file.ts.
+ * ENTRÉES : DesktopSettingsFile, DesktopSettingsFileError, DesktopUpdateChannel.
+ * SORTIES : Fonctions pour lire, écrire et valider les préférences de mise à jour par canal.
+ * DÉPEND DE : ./settings-file.ts, ./update-channel.ts, node:fs
+ * UTILISÉ PAR : update-coordinator.ts, écrans de réglages de mise à jour
+ * SI TU MODIFIES : Toute nouvelle politique de canal doit être ajoutée ici ET validée par update-channel.ts.
+ * NE TOUCHE PAS : Le document de réglages partagé est géré exclusivement par settings-file.ts.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 import { DesktopSettingsFile, DesktopSettingsFileError } from './settings-file.ts'
 import { appendFileSync } from 'node:fs'
 import type { DesktopUpdateChannel } from './update-channel.ts'

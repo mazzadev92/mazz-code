@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/local_runtime.py
+# RÔLE : Runtime d'exécution local — sandbox pour les scripts et processus côté serveur.
+# EN CLAIR : C'est le runtime local. Il fournit un environnement sandboxé pour l'exécution de scripts et de processus côté# serveur.
+# ENTRÉES : Code à exécuter, limites de ressources, variables d'environnement.
+# SORTIES : Classe LocalRuntime, fonctions d'exécution et d'isolation.
+# DÉPEND DE : subprocess, core/paths.py
+# UTILISÉ PAR : serverscript.py, service.py
+# SI TU MODIFIES : L'exécution locale doit être isolée du système hôte.
+# NE TOUCHE PAS : Aucun accès au système de fichiers hôte en dehors du sandbox.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Local llama-server supervisor: one model in RAM at a time (i5-6500, 15 GB), swapped on demand.
 
 A request for a local model that is not loaded stops the llama-server listening on LOCAL_PORT and starts

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/hf.py
+# RÔLE : Intégration Hugging Face — téléchargement et chargement de modèles.
+# EN CLAIR : C'est l'intégration Hugging Face. Elle gère le téléchargement et le chargement des modèles depuis le Hub Hugging# Face, avec mise en cache et authentification.
+# ENTRÉES : Noms de modèles Hugging Face, jetons d'authentification.
+# SORTIES : Fonctions de téléchargement, de chargement et de mise en cache.
+# DÉPEND DE : huggingface_hub, transformers, core/secret_file.py
+# UTILISÉ PAR : catalog.py, gpu_server_body.py, providers.py
+# SI TU MODIFIES : Ne jamais écrire de jeton HF dans les logs ou les réponses.
+# NE TOUCHE PAS : Le jeton HF est résolu via secret_file.py, jamais en dur.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Hugging Face side of a model transfer: list files, check a file exists, upload a local GGUF with progress."""
 from __future__ import annotations
 

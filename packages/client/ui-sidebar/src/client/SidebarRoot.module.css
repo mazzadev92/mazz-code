@@ -1,3 +1,20 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/SidebarRoot.module.css
+ * RÔLE : Styles du panneau de la barre latérale droite.
+ * EN CLAIR : C'est la feuille de style du panneau de la barre latérale. Elle définit la pile verticale,
+ *            le remplissage, le remplissage de la barre latérale et le séparateur peint par la colonne
+ *            de mise en page. L'effondrement est un glissement + croisement fondu, pas une transformation.
+ * ENTRÉES : Aucune (fichier de styles CSS Modules).
+ * SORTIES : Classes CSS pour le panneau de la barre latérale.
+ * DÉPEND DE : variables de design ui-theme (--dsw-*)
+ * UTILISÉ PAR : SidebarRoot.tsx
+ * SI TU MODIFIES : Ne pas changer les noms de classes sans mettre à jour SidebarRoot.tsx.
+ * NE TOUCHE PAS : Les variables de design --dsw-* définies dans ui-theme.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /* Sidebar column: vertical stack, padding 8/6, sidebar
    fill and desktop divider painted by the layout column. Collapse is a
    slide + crossfade, not a morph: the content holds its frozen expanded

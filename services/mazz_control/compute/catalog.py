@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/catalog.py
+# RÔLE : Catalogue des modèles disponibles pour l'inférence et le calcul.
+# EN CLAIR : C'est le catalogue des modèles. Il répertorie tous les modèles disponibles pour l'inférence, avec leurs métadonnées# (taille, capacité, fournisseur, URL de téléchargement).
+# ENTRÉES : Paramètres de filtrage (fournisseur, capacité, etc.).
+# SORTIES : Liste des modèles disponibles, métadonnées de modèle.
+# DÉPEND DE : core/public_models.py, core/library.py
+# UTILISÉ PAR : providers.py, gpu_server_body.py
+# SI TU MODIFIES : Ne pas modifier les entrées de modèle sans mettre à jour les tests de correspondance.
+# NE TOUCHE PAS : Les URLs de téléchargement ne doivent jamais contenir de secrets.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Curated model catalogue: every repo, file and size below was checked against the Hugging Face API (2026-11-04).
 
 `engine` says how MAZZ can serve it today: "gguf" (llama.cpp on Kaggle/Colab/Saturn), "vllm" (Modal), "diffusers" (images), "diffusers_video" (Wan 2.1), "triposr" (image to 3D) on Kaggle/Colab, None (image, video,

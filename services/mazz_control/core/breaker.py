@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/breaker.py
+# RÔLE : Circuit breaker — protection contre les défaillances en cascade.
+# EN CLAIR : C'est le disjoncteur. Il protège contre les défaillances en cascade en interrompant automatiquement les requêtes# vers un service qui échoue répétitivement.
+# ENTRÉES : État du circuit, seuils de défaillance, délais de récupération.
+# SORTIES : Classe CircuitBreaker, états (fermé, ouvert, demi-ouvert).
+# DÉPEND DE : aucune (module autonome)
+# UTILISÉ PAR : service.py, providers.py, routes_*.py
+# SI TU MODIFIES : Le seuil d'ouverture ne doit pas être modifié sans analyse d'impact.
+# NE TOUCHE PAS : Le circuit breaker est transparent pour les appelants.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Per-backend circuit breaker (spec 06).
 
 CLOSED: requests pass. FAIL_THRESHOLD consecutive failures open the circuit: the backend is skipped for

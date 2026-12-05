@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/gguf_meta.py
+# RÔLE : Lecture des métadonnées GGUF — en-têtes de fichiers de modèle quantifié.
+# EN CLAIR : C'est le lecteur de métadonnées GGUF. Il lit les en-têtes des fichiers de modèle quantifié au format GGUF pour# extraire les métadonnées (taille, quantification, architecture).
+# ENTRÉES : Chemins de fichiers GGUF.
+# SORTIES : Fonctions de lecture d'en-tête, structures de métadonnées.
+# DÉPEND DE : struct, modules locaux (core/paths.py)
+# UTILISÉ PAR : catalog.py, backends.py
+# SI TU MODIFIES : Ne jamais modifier le fichier GGUF lors de la lecture.
+# NE TOUCHE PAS : La lecture est en lecture seule — aucune écriture sur le fichier.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Minimal GGUF header reader: scalar metadata only (name, architecture, size label, context, quant type).
 
 Arrays (tokenizer vocab, merges) are skipped by seeking, so reading a 9 GB model costs a few hundred

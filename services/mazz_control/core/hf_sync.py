@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/hf_sync.py
+# RÔLE : Synchronisation Hugging Face — miroir local des modèles du Hub.
+# EN CLAIR : C'est le synchroniseur Hugging Face. Il maintient un miroir local des modèles du Hub Hugging Face avec mise à jour# incrémentale.
+# ENTRÉES : Identificateurs de modèles, URLs de destination, options de synchronisation.
+# SORTIES : Classe HFRepo, fonctions de synchronisation et de vérification.
+# DÉPEND DE : huggingface_hub, core/downloads.py, core/secret_file.py
+# UTILISÉ PAR : catalog.py, providers.py
+# SI TU MODIFIES : Le token HF ne doit jamais être écrit en clair sur le disque.
+# NE TOUCHE PAS : La synchronisation est incrémentale — seuls les fichiers modifiés sont re-téléchargés.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 import os
 import hashlib
 import time

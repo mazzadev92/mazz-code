@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/logs.py
+# RÔLE : Capture et diffusion des logs de calcul en temps réel.
+# EN CLAIR : C'est le gestionnaire de logs de calcul. Il capture les logs des processus de calcul et les diffuse en temps réel# aux clients connectés.
+# ENTRÉES : Flux de logs, identificateurs de tâche, filtres de niveau.
+# SORTIES : Fonctions de capture, de diffusion et de filtrage.
+# DÉPEND DE : modules locaux (core/*, compute/*)
+# UTILISÉ PAR : app.py, interface Web des logs
+# SI TU MODIFIES : Ne jamais inclure de secrets ou de données utilisateur dans les logs.
+# NE TOUCHE PAS : Les logs de calcul sont distincts des logs système.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Server logs of remote GPU machines, kept on disk before the machine is deleted (a stopped Kaggle kernel or Colab VM
 takes its log with it). Files: <MAZZ_HOME>/logs/compute/<provider>-<id>-<UTC timestamp>.log, secrets redacted."""
 from __future__ import annotations

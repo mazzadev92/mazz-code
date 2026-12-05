@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/compute/service.py
+# RÔLE : Service de calcul — orchestration des serveurs GPU et des tâches.
+# EN CLAIR : C'est le service de calcul principal. Il orchestre les serveurs GPU, les tâches et les fournisseurs pour répondre# aux requêtes de calcul.
+# ENTRÉES : Requêtes de calcul, configuration du service.
+# SORTIES : Classe ComputeService, méthodes de démarrage, d'arrêt et de requête.
+# DÉPEND DE : modules locaux (compute/*, core/*)
+# UTILISÉ PAR : app.py, routes_*.py, proxy web
+# SI TU MODIFIES : Le service doit s'arrêter proprement en libérant toutes les ressources GPU.
+# NE TOUCHE PAS : Aucune clé API ne doit être stockée en mémoire texte claire.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Send a model to a compute provider: prepare it on Hugging Face (upload when it is local), deploy it, wait until the
 remote server has announced itself to MAZZ Control. Every step is reported on a Job the Studio polls."""
 from __future__ import annotations

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/public_models.py
+# RÔLE : Modèles publics — définitions des modèles disponibles publiquement.
+# EN CLAIR : C'est le registre des modèles publics. Il définit tous les modèles disponibles publiquement avec leurs métadonnées# et leurs configurations par défaut.
+# ENTRÉES : Identificateurs de modèles, filtres de capacité.
+# SORTIES : Liste des modèles publics, structures de métadonnées.
+# DÉPEND DE : aucune (données statiques)
+# UTILISÉ PAR : catalog.py, library.py, providers.py
+# SI TU MODIFIES : Les définitions de modèles publics ne doivent pas contenir de secrets.
+# NE TOUCHE PAS : Les modèles publics sont en lecture seule.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Public MAZZ model fleet: what the files of the public Hugging Face repo are.
 
 The repo is public (Apache-2.0): anyone can list and download these GGUF without an HF account or

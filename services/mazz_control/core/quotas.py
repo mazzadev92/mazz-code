@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/quotas.py
+# RÔLE : Politiques de quota — règles et seuils d'utilisation.
+# EN CLAIR : C'est le gestionnaire de politiques de quota. Il définit les règles et seuils d'utilisation pour différents types# d'utilisateurs et de modèles.
+# ENTRÉES : Types d'utilisateur, types de modèle, limites configurées.
+# SORTIES : Classe QuotaPolicy, fonctions de vérification et d'application.
+# DÉPEND DE : core/quota_db.py
+# UTILISÉ PAR : service.py, providers.py
+# SI TU MODIFIES : Les seuils de quota ne doivent pas être modifiés sans analyse d'impact.
+# NE TOUCHE PAS : Les politiques de quota sont appliquées de manière cohérente.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Usage and remaining quota of every compute source, each value tagged with where it comes from.
 
 Sources and how they are measured:

@@ -1,3 +1,16 @@
+# ======================================================================
+# FICHIER : services/mazz_control/core/backends.py
+# RÔLE : Backends d'inférence — implémentations de bas niveau pour chaque fournisseur.
+# EN CLAIR : C'est la couche des backends. Elle contient les implémentations de bas niveau pour chaque fournisseur d'inférence# (llama.cpp, vLLM, etc.).
+# ENTRÉES : Requêtes d'inférence, configurations de backend.
+# SORTIES : Classes de backend, fonctions de chargement et d'inférence.
+# DÉPEND DE : core/library.py, core/paths.py
+# UTILISÉ PAR : providers.py, gpu_server_body.py
+# SI TU MODIFIES : Chaque backend doit gérer proprement les erreurs de chargement de modèle.
+# NE TOUCHE PAS : Les poids de modèle ne sont jamais exposés directement.
+# COMMENT TESTER : pytest services/mazz_control/tests -q
+# PLAN : Phase 2 (Control Plane)
+# ======================================================================
 """Registry of inference backends: the local llama-server plus any remote GPU runtime (Kaggle, Colab)
 or external API the user adds. A backend is only routed to while its health probe succeeds.
 
