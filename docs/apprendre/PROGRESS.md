@@ -1,0 +1,52 @@
+# Suivi de l'annotation et de l'environnement MAZZ CODE
+
+Branche de travail : `docs/annotated` (créée depuis `main`).
+
+## Environnement vérifié (Phase A4)
+
+| Outil | Version détectée | Exigence (`package.json`) | Statut |
+| :--- | :--- | :--- | :--- |
+| Node.js | `v24.22.1` | `>=24.9.0` | OK |
+| pnpm | `11.28.5` | `pnpm@11.28.5` | OK |
+| Python | `3.15.1` | — | OK |
+| Git | `2.54.0.windows.1` | — | OK |
+
+Ports `3080` et `7070` : libres lors de la vérification initiale.
+
+## État des phases (A à H)
+
+| Phase | Description | Statut | Notes |
+| :--- | :--- | :--- | :--- |
+| **A** | Sécuriser l'état Git et vérifier l'environnement | **fait** | Branche `docs/annotated` créée, versions confirmées, ports libres. |
+| **B** | Inventaire et classement (Tiers 1, 2, 3, X) | **fait** | `inventaire.csv`, `inventaire.md` (30 529 fichiers), `TIER1.md` (141 fichiers). |
+| **C** | Environnement VS Code et état de base | **fait (partiel sur Vitest)** | Workspace, `.vscode/`, `setup-windows.ps1`, `ETAT-DE-BASE.md` (`typecheck` 5/5 OK, `lint` OOM `tsgolint`, `pnpm test` partiel). |
+| **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
+| **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
+| **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8 / 141 fichiers Tier 1). |
+| **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
+
+## Lots d'annotation (Phase G)
+
+### Lot 1 — Identité P1 & Entrées CLI / Desktop / UI (8 fichiers Tier 1) — **fait**
+1. `apps/cli/src/bin.ts`
+2. `apps/desktop/electron-builder.config.mjs`
+3. `apps/desktop/src/paths.ts`
+4. `apps/desktop/src/settings.ts`
+5. `apps/desktop/src/host-protocol.ts`
+6. `packages/bundle/web-app/src/startup.ts`
+7. `packages/client/ui-layout/src/client/DocumentTitle.tsx`
+8. `packages/client/ui-brand-official/src/client/Brand.tsx`
+
+Vérification Lot 1 : `verify-comments-only.mjs` OK (8/8), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 133 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors les 8 fichiers du Lot 1).
+
+## Fichiers en ANNOTATION PARTIELLE
+
+*Aucun.*
+
+## PROCHAINE ACTION
+
+Exécuter le **Lot 2 (Phase G — Identité P1 & Desktop / Control Plane)** : annoter 10 à 15 fichiers Tier 1 parmi `apps/desktop/src/backend-controller.ts`, `host-process.ts`, `ipc.ts`, `settings-file.ts`, `welcome-*.ts`, `packages/bundle/web-app/src/index.ts`, `mazz-control-proxy.ts`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 2 - desktop et proxy`.

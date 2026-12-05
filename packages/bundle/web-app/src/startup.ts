@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/bundle/web-app/src/startup.ts
+ * RÔLE : Analyse les options de ligne de commande du mode Web (--port, --host, TLS...).
+ * EN CLAIR : C'est le guichet d'enregistrement du serveur web : il lit les drapeaux
+ *            que tu passes après « web » (comme --port 3080) et vérifie qu'ils sont sûrs.
+ * ENTRÉES : Service Cordis cmdlineArgs (arguments du terminal).
+ * SORTIES : Fournit le service webStartup (WebStartupValues) aux autres plugins.
+ * DÉPEND DE : commander, @deepseek-ai/dsh-cmdline, @deepseek-ai/dsh-host-webserver, ./public-url.ts
+ * UTILISÉ PAR : packages/bundle/web-app/src/index.ts et cordis.patch.yml
+ * SI TU MODIFIES : Tu peux mettre à jour le nom et la description de l'aide (P1.3, D-08).
+ * NE TOUCHE PAS : Le refus des adresses wildcard (0.0.0.0) qui protège contre l'exposition réseau.
+ * COMMENT TESTER : node --import tsx/esm apps/cli/src/bin.ts web --help
+ * PLAN : P1.3, D-08
+ * ======================================================================
+ */
+/**
  * The web app's command-line provider: it parses the `dsh --profile web` flag
  * family (`--host`, `--port`, `--public-url`, `--trusted-host`, `--no-open`, TLS)
  * and its `--help` text, then provides the immutable values as
@@ -53,13 +69,18 @@ interface WebOptions {
 }
 
 /**
+ * Construit la définition de la commande web (nom, description, options et exemples).
+ * Renvoie : une instance fraîche de Command (pour pouvoir être testée plusieurs fois).
+ */
+// MAZZ-TODO[P1.3] : Remplacer le nom et la description du produit d'origine (défaut D-08) puis lancer pnpm run gen-cli-help.
+/**
  * This app's command: its flags, its description, and its help text.
  * @returns a fresh program, so one process can parse more than once (tests).
  */
 function webCommand(): Command {
   return new Command()
-    .name('dsh --profile web')
-    .description('Serve the DeepSeek Harness browser UI.')
+    .name('dsh --profile web') // ← Nom affiché dans --help (à migrer vers « mazz --profile web »).
+    .description('Serve the DeepSeek Harness browser UI.') // ← Description affichée dans --help (défaut D-08 à réécrire).
     .helpOption('-h, --help', 'show this help')
     .option('--host <host>', 'bind address: one concrete IPv4 or IPv6 literal of a local interface; wildcard addresses are rejected')
     .option('--no-open', 'do not open the Web UI in the default browser')
