@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11). Total annoté : 29 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts). Total annoté : 30 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -69,10 +69,13 @@ Vérification Lot 1 : `verify-comments-only.mjs` OK (8/8), `pnpm run typecheck` 
 10. `apps/desktop/src/update-schedule.ts`
 11. `apps/desktop/src/welcome-backend.ts`
 
-Vérification Lot 4 : `verify-comments-only.mjs` OK (31/31), `pnpm run typecheck` OK (5/5).
+### Lot 5 — main.ts (1 fichier Tier 1, 1633 lignes) — **fait**
+30. `apps/desktop/src/main.ts` — cœur du processus principal Electron
 
-## Fichiers restants (Tier 1 : 112 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 29 fichiers des Lots 1 à 4).
+Vérification Lot 5 : `verify-comments-only.mjs` OK (32/32), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 111 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 30 fichiers des Lots 1 à 5).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -80,4 +83,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 29 fichiers des
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 5 (Phase G)** : annoter `apps/desktop/src/main.ts` (1633 lignes, cœur du processus principal Electron) puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 5 - main.ts`.
+Exécuter le **Lot 6 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi les packages UI (`ui-layout`, `ui-sidebar`, `ui-settings-general`), puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 6 - UI layout et sidebar`.

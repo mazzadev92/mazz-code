@@ -1,3 +1,27 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/main.ts
+ * RÔLE : Processus principal Electron - point d'entrée de l'application Desktop.
+ * EN CLAIR : C'est le « chef d'orchestre » de l'application de bureau. Il démarre l'application,
+ *            crée les fenêtres, gère le protocole d'application personnalisé (dsh-app://), lance le
+ *            backend Host, coordonne les mises à jour, gère les crashs, et fait le lien entre les
+ *            fenêtres de rendu et tous les services (accueil, réglages, fichiers, presse-papier, etc.).
+ * ENTRÉES : Événements Electron (app ready, window-all-closed, activate), appels IPC des fenêtres,
+ *           protocole d'application, variables d'environnement de développement.
+ * SORTIES : Fenêtre principale Electron, fenêtre d'accueil, gestionnaire de backend, coordinateur
+ *           de mise à jour, journal d'opérations, rapports de crash, icône de barre des tâches.
+ * DÉPEND DE : electron (app, BrowserWindow, ipcMain, protocol, session, shell, etc.), tous les
+ *             modules locaux du dossier apps/desktop/src/
+ * UTILISÉ PAR : Point d'entrée de l'application Desktop (défini dans package.json comme main)
+ * SI TU MODIFIES : Ne pas changer le protocole SCHEME ('dsh-app') sans mettre à jour assertDesktopSender().
+ *                  Toute nouvelle fenêtre doit déclarer son préload et son isolation (contextIsolation, sandbox).
+ * NE TOUCHE PAS : L'enregistrement du protocole d'application (registerSchemesAsPrivileged) et la
+ *                 séquence d'arrêt (shuttingDown, skipQuitConfirmation).
+ * COMMENT TESTER : pnpm test (tests Desktop), lancement manuel avec pnpm run dev:desktop
+ * PLAN : Phase 1.5 (titre de fenêtre et appId), Phase 2 (Control Plane), Phase 8.5 (démarrage < 2 min)
+ * ======================================================================
+ */
+// MAZZ-TODO[P1.5] : Vérifier que le titre de fenêtre et l'appId dans electron-builder.config.mjs valent « MAZZ CODE » (Phase 1.5).
 /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
 
 import { installFileActions } from './file-actions.ts'
@@ -187,7 +211,7 @@ function reportFatal(error: unknown, source: CrashReportSource): void {
 }
 
 protocol.registerSchemesAsPrivileged([{
-  scheme: SCHEME,
+  scheme: SCHEME, // ← Protocole d'application personnalisé (dsh-app://) utilisé pour les documents isolés.
   privileges: {
     standard: true,
     secure: true,
@@ -273,7 +297,7 @@ function createWindow(
     minWidth: 520,
     minHeight: 600,
     show,
-    title: options.title ?? 'MAZZ Code',
+    title: options.title ?? 'MAZZ Code', // ← Titre par défaut de la fenêtre (déjà « MAZZ Code »).
     ...(process.platform === 'win32' && options.icon !== undefined ? { icon: options.icon } : {}),
     ...(process.platform === 'win32' && primary ? {
       backgroundColor: chromeFallbackFill(),
@@ -804,7 +828,7 @@ async function main(): Promise<void> {
     window.once('closed', () => { resolve() })
   })
 
-  protocol.handle(SCHEME, (request) => {
+  protocol.handle(SCHEME, (request) => { // ← Gère toutes les requêtes dsh-app:// (documents isolés, dialogues de mise à jour).
     const url = new URL(request.url)
     // Shell-owned documents live in the application bundle and never pass through the Host.
     if (url.hostname === 'shell') return serveWebDocument(request, join(app.getAppPath(),

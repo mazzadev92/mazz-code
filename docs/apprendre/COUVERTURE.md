@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 29 | 0 | 112 | 20,6 % |
+| **Tier 1** (chemin critique) | 141 | 30 | 0 | 111 | 21,3 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -49,3 +49,6 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 29. `apps/desktop/src/update-presentation.ts`
 30. `apps/desktop/src/update-schedule.ts`
 31. `apps/desktop/src/welcome-backend.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 5 (main.ts)
+32. `apps/desktop/src/main.ts`
