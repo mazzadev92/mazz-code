@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout). Total annoté : 38 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar). Total annoté : 48 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -84,8 +84,21 @@ Vérification Lot 1 : `verify-comments-only.mjs` OK (8/8), `pnpm run typecheck` 
 
 Vérification Lot 6 : `verify-comments-only.mjs` OK (40/40), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 103 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 38 fichiers des Lots 1 à 6).
+### Lot 7 — UI sidebar (10 fichiers Tier 1) — **fait**
+39. `packages/client/ui-sidebar/src/client/contract/slots.ts`
+40. `packages/client/ui-sidebar/src/client/HeaderLeadingControls.tsx`
+41. `packages/client/ui-sidebar/src/client/HeaderLeadingControls.module.css`
+42. `packages/client/ui-sidebar/src/client/index.ts`
+43. `packages/client/ui-sidebar/src/client/locales.ts`
+44. `packages/client/ui-sidebar/src/client/panel-pins.ts`
+45. `packages/client/ui-sidebar/src/client/PanelIcon.tsx`
+46. `packages/client/ui-sidebar/src/client/scroll-handoff.ts`
+47. `packages/client/ui-sidebar/src/client/SidebarRoot.tsx`
+
+Vérification Lot 7 : `verify-comments-only.mjs` OK (49/49), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 93 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 48 fichiers des Lots 1 à 7).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -93,4 +106,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 38 fichiers des
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 7 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `packages/client/ui-sidebar/`, `packages/client/ui-settings-general/`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 7 - UI sidebar et settings`.
+Exécuter le **Lot 8 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `packages/client/ui-sidebar-right/`, `packages/client/ui-settings-general/`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 8 - UI sidebar-right et settings-general`.

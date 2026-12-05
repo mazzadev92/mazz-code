@@ -1,3 +1,21 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/index.ts
+ * RÔLE : Point d'entrée du plugin de barre latérale - enregistre le shell et la navigation globale.
+ * EN CLAIR : C'est l'assembleur du plugin UI de barre latérale. Il enregistre le composant SidebarRoot
+ *            dans le emplacement 'sidebar', déclare tous les emplacements enfants (marque, panneaux,
+ *            espaces de travail, réglages, etc.), configure le service de panneaux et le suivi des
+ *            épingles, et enregistre les contrôles dans shell.leading.
+ * ENTRÉES : Contexte Cordis client, services (slots, layout, uiWorkspace, locale, shortcuts).
+ * SORTIES : Fonction apply(), exports de types (SidebarKey, OwnerProps, SectionScroller, etc.).
+ * DÉPEND DE : @deepseek-ai/cordis, @deepseek-ai/dsh-client-store, @deepseek-ai/dsh-client-ui-slots, modules locaux
+ * UTILISÉ PAR : Cordis Loader (chargement du plugin ui-sidebar)
+ * SI TU MODIFIES : Toute modification des emplacements déclarés doit correspondre aux occupants côté autre paquet.
+ * NE TOUCHE PAS : La liste des services injectés ('slots', 'layout', 'uiWorkspace', 'locale', 'shortcuts').
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /** Registers the sidebar shell and global panel navigation. */
 import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'

@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/locales.ts
+ * RÔLE : Dictionnaires de traduction pour l'espace de noms 'sidebar' (contrôles et panneaux globaux).
+ * EN CLAIR : C'est le dictionnaire multilingue de la barre latérale. Chaque chaîne a une entrée
+ *            en chinois (source de vérité), anglais, japonais, espagnol, français, allemand, russe
+ *            et portugais. Les clés sont partagées entre toutes les langues.
+ * ENTRÉES : Aucune (constantes de chaînes par langue).
+ * SORTIES : Objets zh, en, ja, es, fr, de, ru, pt ; type SidebarKey (union des clés).
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : index.ts, SidebarRoot.tsx, HeaderLeadingControls.tsx
+ * SI TU MODIFIES : Toute nouvelle clé doit être ajoutée dans zh ET dans toutes les autres langues.
+ * NE TOUCHE PAS : La structure 'satisfies Record<keyof typeof en, string>' qui vérifie l'exhaustivité.
+ * COMMENT TESTER : pnpm run verify-client-ui-i18n
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /** `sidebar` namespace dictionaries for shell controls and global panels. */
 
 /** Simplified Chinese dictionary (the key-set source of truth). */

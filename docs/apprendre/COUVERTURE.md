@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 38 | 0 | 103 | 27,0 % |
+| **Tier 1** (chemin critique) | 141 | 48 | 0 | 93 | 34,0 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -62,3 +62,14 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 38. `packages/client/ui-layout/src/client/theme-presenter.ts`
 39. `packages/client/ui-layout/src/client/shortcut-locales.ts`
 40. `packages/client/ui-layout/src/client/index.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 7 (UI sidebar)
+41. `packages/client/ui-sidebar/src/client/contract/slots.ts`
+42. `packages/client/ui-sidebar/src/client/HeaderLeadingControls.tsx`
+43. `packages/client/ui-sidebar/src/client/HeaderLeadingControls.module.css`
+44. `packages/client/ui-sidebar/src/client/index.ts`
+45. `packages/client/ui-sidebar/src/client/locales.ts`
+46. `packages/client/ui-sidebar/src/client/panel-pins.ts`
+47. `packages/client/ui-sidebar/src/client/PanelIcon.tsx`
+48. `packages/client/ui-sidebar/src/client/scroll-handoff.ts`
+49. `packages/client/ui-sidebar/src/client/SidebarRoot.tsx`

@@ -1,5 +1,21 @@
 /**
- * Sidebar slot contract: the registrant-side props composition for the
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/contract/slots.ts
+ * RÔLE : Contrat des emplacements (slots) de la barre latérale - props que le propriétaire du slot fournit.
+ * EN CLAIR : C'est le manuel d'utilisation de la barre latérale. Il définit tous les emplacements
+ *            que d'autres paquets peuvent remplir (marque, nom, panneaux globaux, espaces de travail,
+ *            réglages, pied de page, etc.) et les données que chaque occupant reçoit.
+ * ENTRÉES : Types de props pour chaque emplacement, types de métadonnées de panneau, types de contexte de hook.
+ * SORTIES : Interfaces SidebarBrandMarkOwnerProps, SidebarSectionOwnerProps, SidebarRootInjected, etc.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-client-store, modules locaux
+ * UTILISÉ PAR : SidebarRoot.tsx, index.ts, SidebarPanelIcon, autres occupants de slots
+ * SI TU MODIFIES : Toute modification des noms d'emplacements doit être répercutée dans SidebarRoot.tsx et index.ts.
+ * NE TOUCHE PAS : La structure des interfaces d'empreinte (OwnerProps) qui constituent le contrat public.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Sidebar slot contract: the registrant-side props composition for the
  * layout-owned `sidebar` slot, plus the holes this shell declares. The shell
  * owns column geometry, the brand row, New Session, and global panel rows;
  * everything between the workspace section header and the list bottom is the

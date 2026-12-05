@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/HeaderLeadingControls.module.css
+ * RÔLE : Styles des contrôles de fenêtre (shell.leading seat) de la barre latérale.
+ * EN CLAIR : C'est la feuille de style des contrôles en haut de fenêtre (ouvrir la barre latérale,
+ *            nouvelle session) qui apparaissent quand la barre latérale est masquée.
+ * ENTRÉES : Aucune (fichier de styles CSS Modules).
+ * SORTIES : Classes CSS (.controls, .iconButton).
+ * DÉPEND DE : variables de design ui-theme (--ds-*)
+ * UTILISÉ PAR : HeaderLeadingControls.tsx (via import css)
+ * SI TU MODIFIES : Ne pas changer les noms de classes sans mettre à jour HeaderLeadingControls.tsx.
+ * NE TOUCHE PAS : Les variables de design --ds-* définies dans ui-theme.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /* The frame's leadingSeat (ui-layout AppFrame) owns placement — position,
    traffic-light clearance, no-drag; this box only lays out the two controls.
    Same 8px rhythm as the conversation header's trailing controls

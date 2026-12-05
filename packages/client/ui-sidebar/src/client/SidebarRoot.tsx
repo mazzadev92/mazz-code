@@ -1,5 +1,23 @@
 /**
- * Sidebar shell: column geometry and global panel navigation.
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/SidebarRoot.tsx
+ * RÔLE : Shell de la barre latérale - géométrie des colonnes et navigation des panneaux globaux.
+ * EN CLAIR : C'est le composant principal de la barre latérale. Il gère l'effondrement/expansion,
+ *            le mode tiroir (drawer), les lignes de panneaux globaux, le menu Plus, et délègue
+ *            les espaces de travail et les réglages aux occupants de leurs emplacements respectifs.
+ *            La barre latérale possède aussi la gestion des barres de défilement (apparition au survol).
+ * ENTRÉES : Props composées (état d'effondrement, largeur, callbacks injectés, store de panneaux, etc.).
+ * SORTIES : Composant React SidebarRoot qui rend l'arbre complet de la barre latérale.
+ * DÉPEND DE : react, clsx, @deepseek-ai/dsh-client-ui-primitives, @deepseek-ai/dsh-client-ui-slots,
+ *             ./contract/slots.ts, ./panel-pins.ts, ./scroll-handoff.ts, ./SidebarRoot.module.css
+ * UTILISÉ PAR : index.ts (enregistrement dans le slot 'sidebar')
+ * SI TU MODIFIES : Ne pas changer les noms d'emplacements rendus (sidebar.workspaces, sidebar.settings, etc.).
+ * NE TOUCHE PAS : Les constantes COLLAPSE_SETTLE_MS et SCROLLBAR_LINGER_MS (timing d'animation).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Sidebar shell: column geometry and global panel navigation.
  * Collapse is a slide plus crossfade:
  * content freezes at its expanded width (inline style) and fades out in place
  * while the sliding column (AppFrame grid tracks) clips it — nothing reflows

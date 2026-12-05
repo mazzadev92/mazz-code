@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/HeaderLeadingControls.tsx
+ * RÔLE : Contrôles de fenêtre (ouvrir la barre latérale, nouvelle session) pour le shell.leading.
+ * EN CLAIR : C'est la barre de contrôles en haut de la fenêtre qui apparaît quand la barre latérale
+ *            est masquée. Elle contient le bouton "ouvrir la barre latérale" et, sur Desktop, le
+ *            bouton "Nouvelle session". Elle utilise le siège shell.leading du cadre.
+ * ENTRÉES : Actions injectées de la barre latérale, hook d'accès distant, locale.
+ * SORTIES : Composant React HeaderLeadingControls avec boutons toggle et nouvelle session.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-primitives, @deepseek-ai/dsh-client-ui-slots, ./contract/slots.ts
+ * UTILISÉ PAR : index.ts (enregistrement dans shell.leading)
+ * SI TU MODIFIES : Ne pas retirer le contrôle d'ouverture de barre latérale (accès principal quand masquée).
+ * NE TOUCHE PAS : Les IDs de raccourcis ('sidebar.left.toggle', 'session.new').
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /** Window-chrome controls for the fully hidden sidebar (frame shell.leading seat). */
 import {
   IconNewChatOutlineRegular, IconPanelLeftOutlineRegular, Tooltip,

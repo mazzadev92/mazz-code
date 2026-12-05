@@ -1,5 +1,21 @@
 /**
- * Wheel hand-off between the sidebar viewport and the section scroller below its navigation.
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar/src/client/scroll-handoff.ts
+ * RÔLE : Transmission du défilement entre le viewport de la barre latérale et le scroller de section.
+ * EN CLAIR : C'est le gestionnaire de défilement qui fait passer le contrôle de la molette de la
+ *            barre latérale vers la liste des espaces de travail quand on arrive en bas, et vice-versa.
+ *            Un geste est split en JavaScript jusqu'à sa fin, y compris sa phase de momentum.
+ * ENTRÉES : Aucun paramètre d'entrée (création d'un gestionnaire par arbre de rendu).
+ * SORTIES : Interface ScrollHandoff, fonction createScrollHandoff(), constantes GESTURE_GAP_MS.
+ * DÉPEND DE : react (RefCallback), ./contract/slots.ts
+ * UTILISÉ PAR : SidebarRoot.tsx (via sectionHookContext)
+ * SI TU MODIFIES : Ne pas changer GESTURE_GAP_MS sans tester le défilement par molette.
+ * NE TOUCHE PAS : La logique de défilement bloqué (scrollClamped) et la détection de fin (atEnd).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Wheel hand-off between the sidebar viewport and the section scroller below its navigation.
  * Scrolling down moves the navigation away before the section scroller moves; scrolling up
  * returns the section scroller to its top before the navigation reappears. A gesture whose
  * first event must move the viewport, or starts outside the section scroller, is split in
