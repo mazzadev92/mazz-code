@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.module.css
+ * RÔLE : Feuille de style du navigateur d'espaces de travail dans la barre latérale.
+ * EN CLAIR : Gère la barre d'outils, la recherche et l'affichage des noms
+ *            d'espaces de travail (« Espaces de travail »).
+ * ENTRÉES : Tokens CSS globaux (--dsw-*).
+ * SORTIES : Classes CSS isolées pour WorkspaceBrowser.tsx.
+ * DÉPEND DE : packages/client/ui-theme/src/styles/design-platform.css
+ * UTILISÉ PAR : packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx
+ * SI TU MODIFIES : Pour D-02, retire max-width: 45% sur le titre de section.
+ * NE TOUCHE PAS : min-height: 0 sur .root (indispensable pour le défilement flex).
+ * COMMENT TESTER : Zoom 125 % à 1366x768, vérifier « Espaces de travail ».
+ * PLAN : P4.9, D-02
+ * ======================================================================
+ */
 .root {
   --workspace-toolbar-height: 36px;
   --workspace-toolbar-gap: 0px;
@@ -94,6 +110,7 @@
   position: relative;
   left: -1px;
   flex: none;
+  /* MAZZ-TODO[D-02] : Plafond 45% qui coupe « Espaces de travail » ; remplacer par flex: 1 1 auto; min-width: 0. */
   max-width: 45%;
   min-width: 0;
   overflow: hidden;

@@ -92,10 +92,28 @@
    and the content header share the first row, the rail's cells and the active
    section the second. Narrow browser windows use a full-viewport panel and
    rearrange these areas into a horizontal layout. */
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-settings-general/src/client/SettingsRoot.module.css
+ * RÔLE : Feuille de style principale de la fenêtre des Réglages.
+ * EN CLAIR : Définit la grille à deux colonnes (menu de gauche + options à droite),
+ *            les espacements et l'apparence du panneau Réglages.
+ * ENTRÉES : Tokens CSS globaux (--dsw-*).
+ * SORTIES : Classes CSS isolées pour SettingsRoot.tsx.
+ * DÉPEND DE : packages/client/ui-theme/src/styles/design-platform.css
+ * UTILISÉ PAR : packages/client/ui-settings-general/src/client/SettingsRoot.tsx
+ * SI TU MODIFIES : Pour D-01 (libellés tronqués), vérifie d'abord les libellés courts
+ *                  avant d'élargir la colonne de 188px.
+ * NE TOUCHE PAS : minmax(0, 1fr) qui évite les débordements horizontaux.
+ * COMMENT TESTER : Ouvrir Réglages à 1366x768 et zoom 125 %.
+ * PLAN : P4.9, D-01
+ * ======================================================================
+ */
 .panel {
   position: relative;
   z-index: 1;
   display: grid;
+  /* MAZZ-TODO[D-01] : Colonne de navigation fixée à 188px (cause des libellés tronqués). */
   grid-template-columns: 188px minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
@@ -262,7 +280,24 @@
     background: var(--dsw-alias-bg-layer-2);
   }
 
-  :global(html:not([data-windows-titlebar]):not([data-platform='darwin'])) .panel {
+  :global(html:not([data-windows-titlebar]):not([data-platform='darwin'])) /*
+ * ======================================================================
+ * FICHIER : packages/client/ui-settings-general/src/client/SettingsRoot.module.css
+ * RÔLE : Feuille de style principale de la fenêtre des Réglages.
+ * EN CLAIR : Définit la grille à deux colonnes (menu de gauche + options à droite),
+ *            les espacements et l'apparence du panneau Réglages.
+ * ENTRÉES : Tokens CSS globaux (--dsw-*).
+ * SORTIES : Classes CSS isolées pour SettingsRoot.tsx.
+ * DÉPEND DE : packages/client/ui-theme/src/styles/design-platform.css
+ * UTILISÉ PAR : packages/client/ui-settings-general/src/client/SettingsRoot.tsx
+ * SI TU MODIFIES : Pour D-01 (libellés tronqués), vérifie d'abord les libellés courts
+ *                  avant d'élargir la colonne de 188px.
+ * NE TOUCHE PAS : minmax(0, 1fr) qui évite les débordements horizontaux.
+ * COMMENT TESTER : Ouvrir Réglages à 1366x768 et zoom 125 %.
+ * PLAN : P4.9, D-01
+ * ======================================================================
+ */
+.panel {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
