@@ -1,4 +1,22 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/service.ts
+ * RÔLE : Contrôleur public de la colonne droite (ctx.sidebarRight) - navigation et présentation.
+ * EN CLAIR : C'est le chef d'orchestre de la colonne droite. Il expose les méthodes pour ouvrir une ressource ou un onglet,
+ * fermer, séparer, flotter, et gérer le focus. Chaque session a son propre magasin d'état, et le contrôleur agit
+ * uniquement sur la session actuellement affichée.
+ * ENTRÉES : Registre des types d'onglet, fonction de pin de ressource, règles de l'hôte.
+ * SORTIES : Classe SidebarRightController, interface ISidebarRight, fonction createSidebarRightController().
+ * DÉPEND DE : @deepseek-ai/dsh-client-store, @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-client-ui-slots, modules locaux
+ * (focus, stores, tab-*, etc.)
+ * UTILISÉ PAR : index.ts, RightbarSeat.tsx, autres paquets via ctx.sidebarRight
+ * SI TU MODIFIES : Toute nouvelle méthode publique doit être ajoutée à ISidebarRight et à SidebarRightController.
+ * NE TOUCHE PAS : La constante RESOURCE_SCHEME = 'dsh-resource://' et la logique de require().
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * `ctx.sidebarRight`: what other plugins may ask of this column.
  *
  * The surface is per session and its state lives in that session's store

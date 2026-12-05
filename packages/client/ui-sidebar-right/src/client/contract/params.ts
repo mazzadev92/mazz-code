@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/contract/params.ts
+ * RÔLE : Paramètres de navigation typés par ce qui est ouvert.
+ * EN CLAIR : C'est le dictionnaire des paramètres que chaque type d'onglet ou de ressource accepte quand on l'ouvre dans la
+ * barre latérale droite.
+ * ENTRÉES : Aucune (types TypeScript uniquement).
+ * SORTIES : Types SidebarRightResourceParamsMap, SidebarRightTabParamsMap, SidebarRightResourceParams,
+ * SidebarRightTabParamsFor, SidebarRightTabParams, SidebarRightNavigationParams.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : service.ts, index.ts, slots.ts, types externes de page
+ * SI TU MODIFIES : Tout nouveau type d'onglet doit ajouter son entrée dans SidebarRightTabParamsMap.
+ * NE TOUCHE PAS : La structure ValuesOf<T> et les unions d'index d'accès.
+ * COMMENT TESTER : pnpm run typecheck
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * Navigation parameters, typed by what is being opened.
  *
  * Two declaration-merged maps. `SidebarRightResourceParamsMap` is keyed by

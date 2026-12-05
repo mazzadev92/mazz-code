@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/session-views.ts
+ * RÔLE : Politique de sélection et de retrait des vues de session indépendantes.
+ * EN CLAIR : C'est le gestionnaire de collection des vues de session. Il sélectionne la session en avant-plan, préserve les vues
+ * d'arrière-plan qui ont des onglets retenus, et publie l'instantané de toutes les vues pour le rendu.
+ * ENTRÉES : Allocateur de sessions (ISessions).
+ * SORTIES : Classe SidebarSessionViews avec select()/mount()/dispose(), store source.
+ * DÉPEND DE : @deepseek-ai/dsh-api-session-controller/client, @deepseek-ai/dsh-session/types, @deepseek-ai/dsh-client-store,
+ * ./session-view.ts
+ * UTILISÉ PAR : index.ts
+ * SI TU MODIFIES : Toute modification de la politique de retrait doit préserver les onglets retenus.
+ * NE TOUCHE PAS : La logique de tri par sessionId et la publication de l'instantané.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Selection and retention policy for independently owned Sidebar Session views. */
 import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'

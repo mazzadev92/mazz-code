@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/session-view.ts
+ * RÔLE : Gestion d'une vue de session pour la colonne droite - référence et rétention d'onglets.
+ * EN CLAIR : C'est le gestionnaire du cycle de vie d'une vue de session. Il retient une référence à la session, garde les
+ * onglets montés vivants, et retire la référence quand la vue est retirée ou que le plugin s'arrête.
+ * ENTRÉES : ID de session, allocateur de sessions, callbacks de disposition et de release d'onglet.
+ * SORTIES : Classe SidebarSessionView avec mount()/retainTab()/retire()/dispose().
+ * DÉPEND DE : @deepseek-ai/dsh-api-session-controller/client, @deepseek-ai/dsh-session/types, @deepseek-ai/dsh-client-ui-dockkit
+ * UTILISÉ PAR : session-views.ts, index.ts
+ * SI TU MODIFIES : La référence de session doit être libérée exclusivement par cette vue.
+ * NE TOUCHE PAS : La logique de retenue des onglets (hasRetainedTabs) et le comptage des mounts.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** One Sidebar view's Session reference, retained bodies and committed mount lifetime. */
 import type { ISessions, SessionReference } from '@deepseek-ai/dsh-api-session-controller/client'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'

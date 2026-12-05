@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 48 | 0 | 93 | 34,0 % |
+| **Tier 1** (chemin critique) | 141 | 66 | 0 | 75 | 46,8 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -73,3 +73,23 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 47. `packages/client/ui-sidebar/src/client/PanelIcon.tsx`
 48. `packages/client/ui-sidebar/src/client/scroll-handoff.ts`
 49. `packages/client/ui-sidebar/src/client/SidebarRoot.tsx`
+
+## Fichiers Tier 1 annotés dans le Lot 8 (UI sidebar-right)
+50. `packages/client/ui-sidebar-right/src/client/contract/params.ts`
+51. `packages/client/ui-sidebar-right/src/client/contract/seed.ts`
+52. `packages/client/ui-sidebar-right/src/client/focus.ts`
+53. `packages/client/ui-sidebar-right/src/client/index.ts`
+54. `packages/client/ui-sidebar-right/src/client/labels.ts`
+55. `packages/client/ui-sidebar-right/src/client/locales.ts`
+56. `packages/client/ui-sidebar-right/src/client/persistence.ts`
+57. `packages/client/ui-sidebar-right/src/client/service.ts`
+58. `packages/client/ui-sidebar-right/src/client/session-view.ts`
+59. `packages/client/ui-sidebar-right/src/client/session-views.ts`
+60. `packages/client/ui-sidebar-right/src/client/shell/close-focus.ts`
+61. `packages/client/ui-sidebar-right/src/client/shell/ExpandButton.tsx`
+62. `packages/client/ui-sidebar-right/src/client/shell/flash.ts`
+63. `packages/client/ui-sidebar-right/src/client/shell/RightbarRoot.tsx`
+64. `packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx`
+65. `packages/client/ui-sidebar-right/src/client/shell/TabMenuContent.tsx`
+66. `packages/client/ui-sidebar-right/src/client/shortcuts.ts`
+67. `packages/client/ui-sidebar-right/src/client/stores.ts`

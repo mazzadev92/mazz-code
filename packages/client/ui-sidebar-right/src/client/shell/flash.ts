@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/flash.ts
+ * RÔLE : Marque visuelle (glow) du panneau qui tient un onglet révélé, le temps de son animation.
+ * EN CLAIR : C'est l'effet de surbrillance qui fait briller brièvement le panneau contenant un onglet qui vient d'être révélé,
+ * pour guider l'œil de l'utilisateur.
+ * ENTRÉES : Élément racine du panneau, demande de flash (avec ID de panneau et numéro de série).
+ * SORTIES : Fonction flashPane() retournant un nettoyage ou undefined.
+ * DÉPEND DE : ../service.ts (type SidebarRightFlash)
+ * UTILISÉ PAR : SidebarRight.tsx (effet de lecture du flash)
+ * SI TU MODIFIES : Les numéros de série alternés sélectionnent des keyframes alternés, un recommencement doit relancer l'animation.
+ * NE TOUCHE PAS : Les noms de dataset 'sidebarRightFlash' avec valeurs 'even'/'odd'.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** The glow a reveal draws once on the pane holding the revealed tab; the stylesheet owns its animation. */
 import type { SidebarRightFlash } from '../service.ts'
 

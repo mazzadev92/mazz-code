@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/ExpandButton.tsx
+ * RÔLE : Bouton d'agrandissement de la colonne droite, dans le coin de l'en-tête de conversation.
+ * EN CLAIR : C'est le bouton qui apparaît dans l'en-tête quand la colonne droite est masquée. Il permet de l'ouvrir. Sur mobile
+ * il reste monté et désactivé quand la colonne est ouverte ; sur desktop il est démonté.
+ * ENTRÉES : Props du coin d'en-tête, magasin partagé, locale, raccourcis.
+ * SORTIES : Composant React ExpandButton (ou null quand la colonne est déjà ouverte sur desktop).
+ * DÉPEND DE : react, clsx, @deepseek-ai/dsh-client-ui-primitives, @deepseek-ai/dsh-client-ui-slots, ../stores.ts,
+ * ./ExpandButton.module.css
+ * UTILISÉ PAR : index.ts (enregistrement dans conversation.session.header.corner)
+ * SI TU MODIFIES : Le bouton ne doit jamais rendre quoi que ce soit quand la colonne est ouverte sur desktop (retourne null).
+ * NE TOUCHE PAS : L'ID de raccourci 'sidebar.right.toggle'.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The way into a hidden panel: one button in the conversation header's corner
  * seat, visible only while the panel is collapsed.
  *

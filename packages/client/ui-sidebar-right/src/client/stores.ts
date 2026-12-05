@@ -1,4 +1,23 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/stores.ts
+ * RÔLE : Magasin de la colonne droite - une surface par session, gehalten comme données brutes.
+ * EN CLAIR : C'est la mémoire de la colonne droite. Chaque session a sa propre surface (disposition des panneaux, historique,
+ * compteur d'IDs). Chaque action suit les mêmes étapes : mint des IDs, demande au kit de docking les opérations,
+ * enregistre comme une entrée d'historique, puis assigne la surface entière.
+ * ENTRÉES : Fonction de seed de page par défaut.
+ * SORTIES : Fonction createSidebarRightStore(), types SurfaceState, SidebarRightState, OpenContentIntent, fonctions
+ * canCloseTab()/soleDockedTab().
+ * DÉPEND DE : @deepseek-ai/dsh-client-store, @deepseek-ai/dsh-client-ui-dockkit, ./persistence.ts, ./contract/seed.ts,
+ * ./contract/slots.ts
+ * UTILISÉ PAR : index.ts, service.ts, SidebarRight.tsx
+ * SI TU MODIFIES : Toute nouvelle action doit être ajoutée au type SidebarRightActions et à la définition du magasin.
+ * NE TOUCHE PAS : La règle de settle (jambe de colonne vide jamais laissée derrière).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The store shell over the docking kit: one surface per session, held as plain
  * data so the kit's pure functions are the only thing that ever computes a
  * layout.

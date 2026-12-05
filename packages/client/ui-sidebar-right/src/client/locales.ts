@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/locales.ts
+ * RÔLE : Dictionnaires de traduction pour l'espace de noms 'sidebarRight'.
+ * EN CLAIR : C'est le dictionnaire multilingue de la colonne droite. Chaque chaîne a une entrée en chinois (source de vérité) et
+ * ses traductions en anglais, japonais, espagnol, français, allemand, russe et portugais.
+ * ENTRÉES : Aucune (constantes de chaînes par langue).
+ * SORTIES : Objets zh, en, ja, es, fr, de, ru, pt ; type SidebarRightKey.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : index.ts, labels.ts, shortcuts.ts, SidebarRight.tsx
+ * SI TU MODIFIES : Toute nouvelle clé doit être ajoutée dans zh ET dans toutes les autres langues.
+ * NE TOUCHE PAS : La structure satisfies Record<keyof typeof en, string> qui vérifie l'exhaustivité.
+ * COMMENT TESTER : pnpm run verify-client-ui-i18n
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * `sidebarRight` namespace dictionaries.
  *
  * Everything a user reads in this column is here, including the strings handed

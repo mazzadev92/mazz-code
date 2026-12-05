@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/contract/seed.ts
+ * RÔLE : Identité du guide, schéma d'adresse de page et sélection par défaut.
+ * EN CLAIR : C'est le contrat du guide (onglet d'accueil) et de l'adresse des pages dans la barre latérale droite. Il définit la
+ * page par défaut et l'adresse interne (sidebar://<kind>) utilisée pour enregistrer chaque page.
+ * ENTRÉES : Registre des onglets (SidebarRightTabRegistry).
+ * SORTIES : Interface SidebarRightSeed, fonction defaultSeed(), constante GUIDE_KIND, fonction pageAddress().
+ * DÉPEND DE : ./tab-registry.ts
+ * UTILISÉ PAR : stores.ts, service.ts, index.ts
+ * SI TU MODIFIES : Le schéma d'adresse sidebar://<kind> ne doit pas changer sans mettre à jour tous les consommateurs.
+ * NE TOUCHE PAS : La constante GUIDE_KIND = 'guide'.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The guide tab's identity, the page-address scheme, and default page selection.
  *
  * These live in the contract because two sides need them and neither may read

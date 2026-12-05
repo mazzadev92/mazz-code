@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shortcuts.ts
+ * RÔLE : Commandes clavier de la barre latérale droite, résolues contre la page actuellement montée.
+ * EN CLAIR : C'est le gestionnaire des raccourcis de la colonne droite : ouvrir/fermer, séparer, plein écran, fermer la page,
+ * actualiser. Chaque raccourci vérifie qu'une page est focusée avant d'agir.
+ * ENTRÉES : Registre de raccourcis, contrôleur de la colonne, fonction de traduction, opération de fermeture fenêtre.
+ * SORTIES : Fonction registerSidebarShortcuts() retournant un callback de libération.
+ * DÉPEND DE : @deepseek-ai/dsh-client-shortcuts/client, @deepseek-ai/dsh-client-locale/client,
+ * @deepseek-ai/dsh-client-ui-primitives, ./service.ts, ./focus.ts
+ * UTILISÉ PAR : index.ts (enregistrement des raccourcis)
+ * SI TU MODIFIES : Toute nouvelle combinaison doit respecter les regions ['page', 'editable', 'terminal'].
+ * NE TOUCHE PAS : Les IDs de commande par défaut ('sidebar.right.toggle', 'pane.split', etc.).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Sidebar-owned commands resolved against the currently mounted page. */
 import type { Shortcuts, ShortcutBinding, ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
 import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'

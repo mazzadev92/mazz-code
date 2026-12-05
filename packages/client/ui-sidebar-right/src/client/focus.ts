@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/focus.ts
+ * RÔLE : Gestion du focus et de la capture d'identité des pages dans la colonne droite.
+ * EN CLAIR : C'est le gestionnaire de focus. Il sait quelle page a le focus, dans quel panneau et quelle session, et préserve le
+ * focus quand les éléments DOM sont remplacés (ouverture, fermeture, séparation de panneau).
+ * ENTRÉES : Élément DOM, ID de session, état de mise en page, fonction de récupération d'occurrence.
+ * SORTIES : Interface SidebarRightTarget, fonctions sidebarTargetFromElement(), visibleSidebarPane(), observeSidebarFocus().
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-session/types, ./tab-domain.ts
+ * UTILISÉ PAR : service.ts, shell/close-focus.ts, index.ts
+ * SI TU MODIFIES : Ne pas changer la logique de correspondance des sélecteurs data-sidebar-right-* sans mettre à jour les tests de
+ * focus.
+ * NE TOUCHE PAS : La liste des attributs data-* lus (data-dockkit-pane, data-sidebar-right-session, etc.).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Live DOM ownership for docked and floating sidebar pages. */
 import type { LayoutState, PaneId, TabId } from '@deepseek-ai/dsh-client-ui-dockkit'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'

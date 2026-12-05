@@ -1,4 +1,22 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/SidebarRight.tsx
+ * RÔLE : Siège de la colonne droite et panneau qu'il dessine - cœur du rendu de la colonne.
+ * EN CLAIR : C'est le composant principal de rendu de la colonne droite. Il gère le panneau docké ou plein écran, le glissement
+ * d'entrée/sortie, le flash de révélation, et dispache chaque onglet vers son type enregistré. Les onglets eux-mêmes
+ * sont des enregistrements séparés ; ce fichier ne les connaît pas individuellement.
+ * ENTRÉES : Props du siège droit (session, magasin, actions, locale, slots, etc.).
+ * SORTIES : Composants React RightbarSeat et SidebarPanel, interface SidebarRightPresentation.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-client-ui-slots, modules locaux (contract, labels,
+ * service, stores, flash, etc.)
+ * UTILISÉ PAR : index.ts (enregistrement dans le slot 'rightbar.session')
+ * SI TU MODIFIES : Tout nouveau type d'onglet s'enregistre via le slot 'sidebar.right.pane.tab' sans modifier ce fichier.
+ * NE TOUCHE PAS : La logique de glissement (opened/opening) et le rapport de présentation au cadre.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The Sidebar's seat in the frame, and the panel it draws.
  *
  * The frame owns the right column's geometry; this package owns one content

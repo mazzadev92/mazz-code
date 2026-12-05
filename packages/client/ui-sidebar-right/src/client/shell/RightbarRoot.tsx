@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/RightbarRoot.tsx
+ * RÔLE : Racine du cadre droit - garde les sous-arbres de session indépendants et cache ceux hors premier plan.
+ * EN CLAIR : C'est le composant racine du cadre droit. Il rend une vue par session, mais n'affiche que celle qui est
+ * sélectionnée. Chaque vue a son propre sous-arbre et sa propre durée de vie de montage.
+ * ENTRÉES : Géométrie du cadre, cibles de session, renderer de session autorisé.
+ * SORTIES : Composant React RightbarRoot qui rend les vues de session.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-api-session-controller/client, ../session-views.ts,
+ * ./SidebarRight.module.css
+ * UTILISÉ PAR : index.ts (enregistrement dans le slot 'rightbar')
+ * SI TU MODIFIES : Chaque vue de session doit conserver son propre sous-arbre (isolation de scope).
+ * NE TOUCHE PAS : L'utilisation de SessionProvider qui isole chaque session.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Root-scoped controller for the right Sidebar's Session content. */
 import { useLayoutEffect } from 'react'
 import type { HostObservable, InjectFace, PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'

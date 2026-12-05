@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/persistence.ts
+ * RÔLE : Persistance des dispositions de la barre latérale droite dans localStorage.
+ * EN CLAIR : C'est le carnet de bord qui enregistre la disposition des panneaux (quels onglets dans quel panneau, séparations,
+ * plein écran) pour chaque session. Les données sont validées par un schéma Zod avant lecture.
+ * ENTRÉES : ID de session, état de surface (SurfaceState).
+ * SORTIES : Fonctions readSidebarLayout(), writeSidebarLayout(), clearSidebarLayout().
+ * DÉPEND DE : zod, @deepseek-ai/dsh-client-ui-dockkit, ./stores.ts
+ * UTILISÉ PAR : stores.ts (création de store par session)
+ * SI TU MODIFIES : Tout nouveau champ dans SurfaceState doit être ajouté au schéma Zod.
+ * NE TOUCHE PAS : L'espace de noms de persistance 'dsh.sidebar-right.v1'.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Validated current-layout snapshots; undo history belongs to the live window. */
 import { z } from 'zod'
 import { EMPTY_HISTORY, type LayoutState } from '@deepseek-ai/dsh-client-ui-dockkit'

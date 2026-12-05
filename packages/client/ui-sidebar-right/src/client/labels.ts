@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/labels.ts
+ * RÔLE : Libellés du kit de docking, dans la langue du produit.
+ * EN CLAIR : C'est le traducteur des mots du kit de docking (panneaux, séparations, fermeture d'onglet, etc.). Le kit ne rend
+ * aucun mot de lui-même ; tous les libellés viennent de ce fichier via les dictionnaires de locales.ts.
+ * ENTRÉES : Fonction de traduction t, raccourcis clavier optionnels.
+ * SORTIES : Fonction dockLabels() renvoyant un objet DockLabels complet.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-client-locale/client
+ * UTILISÉ PAR : SidebarRight.tsx (via intentsFor / labels)
+ * SI TU MODIFIES : Toute nouvelle clé du kit doit être ajoutée ici ET dans locales.ts.
+ * NE TOUCHE PAS : La structure de retour qui doit correspondre au type DockLabels.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The docking kit's vocabulary, in the product's language.
  *
  * The kit renders no string of its own, so every word a user reads inside it is

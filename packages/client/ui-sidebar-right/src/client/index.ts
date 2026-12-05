@@ -1,3 +1,21 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/index.ts
+ * RÔLE : Point d'entrée du plugin de barre latérale droite - assembleur principal.
+ * EN CLAIR : C'est l'assembleur du plugin UI de la colonne droite. Il enregistre le registre des types d'onglet, le contrôleur
+ * de navigation (ctx.sidebarRight), le siège du panneau dans le cadre, le bouton d'agrandissement dans l'en-tête, et
+ * le guide comme type d'onglet par défaut.
+ * ENTRÉES : Contexte Cordis client, services (contextMenus, slots, layout, locale, resources, sessions, uiSession, shortcuts).
+ * SORTIES : Fonction apply(), exports de types (SidebarRightTarget, ISidebarRight, SidebarRightState, etc.).
+ * DÉPEND DE : @deepseek-ai/cordis, @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-client-ui-layout/client, modules locaux
+ * (focus, shortcuts, service, stores, etc.)
+ * UTILISÉ PAR : Cordis Loader (chargement du plugin ui-sidebar-right)
+ * SI TU MODIFIES : Toute modification des services injectés doit être répercutée dans la déclaration inject et dans cordis.patch.yml.
+ * NE TOUCHE PAS : La construction du registre et du contrôleur au top level de apply (pas dans un effet).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 import { IconCloseOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
 import { TabMenuContent } from './shell/TabMenuContent.tsx'

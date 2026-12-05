@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/close-focus.ts
+ * RÔLE : Continuité du focus après opérations qui remplacent des éléments de panneau.
+ * EN CLAIR : C'est le gestionnaire de focus lors d'ouverture ou de fermeture d'onglet. Il s'assure que le focus se déplace vers
+ * un panneau visible survivant après une fermeture, et vers le panneau sélectionné après une ouverture.
+ * ENTRÉES : Document du produit, ID de session, opération synchrone, ID de panneau.
+ * SORTIES : Fonctions openWithPaneFocus(), closeWithPaneFocus().
+ * DÉPEND DE : react-dom, @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-session/types, ../focus.ts
+ * UTILISÉ PAR : service.ts (via createSidebarRightController)
+ * SI TU MODIFIES : La séquence flushSync puis focus ne doit pas être modifiée sans tester la continuité du focus clavier.
+ * NE TOUCHE PAS : La logique de détection du propriétaire de session avant fermeture.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Focus continuity after page operations replace docked or floating pane elements. */
 import { flushSync } from 'react-dom'
 import type { PaneId } from '@deepseek-ai/dsh-client-ui-dockkit'
