@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.module.css
+ * RÔLE : Feuille de style propre au corps du guide — son domaine possède ces règles.
+ * EN CLAIR : C'est la feuille de style du corps du guide. Elle définit le layout des capsules, l'espacement, et le centrage. Le
+ * domaine du guide possède ces règles, donc la feuille du shell ne les transporte pas.
+ * ENTRÉES : Aucune (classes CSS uniquement).
+ * SORTIES : Classes CSS pour les capsules et le spacer du guide.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme (tokens --dsw-*)
+ * UTILISÉ PAR : GuideBody.tsx
+ * SI TU MODIFIES : Ne pas déplacer ces règles vers la feuille du shell.
+ * NE TOUCHE PAS : Les tokens uniquement — aucune couleur littérale.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /* The guide body's own sheet: its domain owns these rules, so the shell's
    stylesheet does not carry them. Tokens only. */
 

@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tab-info.ts
+ * RÔLE : Informations d'onglet détenues par le slot, dérivées du store lié au framework et des hooks de navigation.
+ * EN CLAIR : C'est l'information d'onglet dérivée. Elle fournit les métadonnées d'onglet (raccourcis, recherche dans le panneau
+ * de docking) dérivées du store et des hooks liés au framework.
+ * ENTRÉES : Catalogue de raccourcis, hooks de navigation.
+ * SORTIES : Fonctions pour trouver les panneaux d'onglet et lire les informations.
+ * DÉPEND DE : @deepseek-ai/dsh-client-shortcuts/client, react, @deepseek-ai/dsh-client-ui-dockkit
+ * UTILISÉ PAR : SidebarRight.tsx, service.ts
+ * SI TU MODIFIES : Toute nouvelle information d'onglet doit être dérivée, non stockée séparément.
+ * NE TOUCHE PAS : findTabPane provient du kit de docking.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Slot-owned tab information derived from framework-bound store and navigation hooks. */
 import type { ShortcutCatalogEntry } from '@deepseek-ai/dsh-client-shortcuts/client'
 import { useMemo } from 'react'

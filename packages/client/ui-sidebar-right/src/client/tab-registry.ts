@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tab-registry.ts
+ * RÔLE : Stade un de l'enregistrement des types d'onglet : ce qu'un type EST.
+ * EN CLAIR : C'est le registre des types d'onglet. Un enregistrement est purement statique : les adresses reconnues par le type,
+ * son rang par rapport aux autres types qui reconnaissent la même adresse, le texte de la puce d'onglet, etc.
+ * ENTRÉES : Définitions de types d'onglet, adresses reconnues.
+ * SORTIES : Classe SidebarRightTabRegistry, fonctions d'enregistrement et de recherche.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-dockkit, modules locaux (slots, etc.)
+ * UTILISÉ PAR : index.ts, service.ts, types d'onglet externes
+ * SI TU MODIFIES : Tout nouveau type d'onglet doit être enregistré ici avec une adresse unique.
+ * NE TOUCHE PAS : L'enregistrement est purement statique — aucune logique d'exécution.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * Stage one of tab-type registration: what a type IS.
  *
  * A registration is purely static — which addresses the type recognizes, how it

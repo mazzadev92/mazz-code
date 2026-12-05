@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tab-domain.ts
+ * RÔLE : Domaine des onglets : ce qu'un enregistrement d'onglet transporte au-delà de la mise en page.
+ * EN CLAIR : C'est le domaine des onglets. Il définit ce qu'un enregistrement d'onglet transporte que la mise en page ne connaît
+ * pas : une occurrence d'onglet par enregistrement ouvert, clé par (session, id d'onglet), la destination de
+ * navigation, un signal d'interruption couvrant la vie de l'enregistrement, et les métadonnées de l'onglet.
+ * ENTRÉES : Enregistrements d'onglet, sessions, IDs d'onglet.
+ * SORTIES : Types TabOccurrence, TabRecord, fonctions du domaine d'onglet.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-dockkit, @deepseek-ai/dsh-session/types
+ * UTILISÉ PAR : stores.ts, service.ts, tab-registry.ts
+ * SI TU MODIFIES : Ne pas changer la structure de TabOccurrence sans mettre à jour tous les consommateurs.
+ * NE TOUCHE PAS : La clé (session, tab id) est l'identifiant unique de chaque occurrence.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The Tab domain: what a tab record carries that the layout does not.
  *
  * One `TabOccurrence` per open record, keyed by (session, tab id): where the

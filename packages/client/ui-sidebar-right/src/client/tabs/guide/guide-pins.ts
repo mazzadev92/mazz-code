@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/guide-pins.ts
+ * RÔLE : Choix d'épinglage en mémoire pour les cartes outils du guide.
+ * EN CLAIR : C'est la gestion des épingles du guide. Elle définit les choix d'épinglage en mémoire pour les cartes outils du
+ * guide, déterminant quelles cartes sont toujours visibles.
+ * ENTRÉES : Aucune (constantes et store uniquement).
+ * SORTIES : Constantes d'épinglage, type SidebarRightGuideBox.
+ * DÉPEND DE : @deepseek-ai/dsh-client-store, ../../tab-registry.ts
+ * UTILISÉ PAR : stores.ts, SidebarRight.tsx
+ * SI TU MODIFIES : Le type d'onglet dont la carte est toujours visible ne doit jamais entrer dans la liste de personnalisation.
+ * NE TOUCHE PAS : L'inventaire de métadonnées est géré par persistence.ts.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** In-memory pin choices for the guide's tool cards. */
 import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
 import type { SidebarRightGuideBox } from '../../tab-registry.ts'

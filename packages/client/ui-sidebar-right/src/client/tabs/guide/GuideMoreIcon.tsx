@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx
+ * RÔLE : Œuvre d'art du designer utilisée uniquement par la carte Outils Plus de la barre latérale droite.
+ * EN CLAIR : C'est l'icône "More tools" du guide. Elle rend le glyphes Plus conçus par le designer à sa taille et son encre
+ * d'auteur.
+ * ENTRÉES : Aucune (composant d'icône uniquement).
+ * SORTIES : Composant React GuideMoreIcon qui rend l'icône.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-primitives
+ * UTILISÉ PAR : SidebarRight.tsx (carte Outils Plus)
+ * SI TU MODIFIES : Ne pas modifier le design sans approbation du designer.
+ * NE TOUCHE PAS : L'œuvre d'art est fournie par le designer, taille et encre d'auteur.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Designer-supplied artwork used only by the right-sidebar More tools card. */
 
 /**

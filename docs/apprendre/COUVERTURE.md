@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 95 | 0 | 46 | 67,4 % |
+| **Tier 1** (chemin critique) | 141 | 107 | 0 | 34 | 75,9 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -125,3 +125,17 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 93. `packages/core/tools/src/index.ts`
 94. `packages/host/webserver/src/index.ts`
 95. `packages/host/webserver/src/injections.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 11 (UI sidebar-right restants)
+96. `packages/client/ui-sidebar-right/src/client/tab-domain.ts`
+97. `packages/client/ui-sidebar-right/src/client/tab-info.ts`
+98. `packages/client/ui-sidebar-right/src/client/tab-inventory.ts`
+99. `packages/client/ui-sidebar-right/src/client/tab-registry.ts`
+100. `packages/client/ui-sidebar-right/src/client/tabs/guide/definition.ts`
+101. `packages/client/ui-sidebar-right/src/client/tabs/guide/guide-pins.ts`
+102. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.module.css`
+103. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.tsx`
+104. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx`
+105. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx`
+106. `packages/client/ui-sidebar-right/src/client/shell/ExpandButton.module.css`
+107. `packages/client/ui-sidebar-right/src/client/shell/SidebarRight.module.css`

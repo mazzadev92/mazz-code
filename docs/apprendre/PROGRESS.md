@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme), **Lot 10 fait** (17 - brand-official, agent-loop, system-prompt, tools, webserver). Total annoté : 94 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme), **Lot 10 fait** (17 - brand-official, agent-loop, system-prompt, tools, webserver), **Lot 11 fait** (12 - UI sidebar-right restants). Total annoté : 107 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -155,8 +155,24 @@ Vérification Lot 9 : `verify-comments-only.mjs` OK (79/79), `pnpm run typecheck
 
 Vérification Lot 10 : `verify-comments-only.mjs` OK (96/96), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 47 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 94 fichiers des Lots 1 à 10).
+### Lot 11 — UI sidebar-right restants (12 fichiers Tier 1) — **fait**
+96. `packages/client/ui-sidebar-right/src/client/tab-domain.ts`
+97. `packages/client/ui-sidebar-right/src/client/tab-info.ts`
+98. `packages/client/ui-sidebar-right/src/client/tab-inventory.ts`
+99. `packages/client/ui-sidebar-right/src/client/tab-registry.ts`
+100. `packages/client/ui-sidebar-right/src/client/tabs/guide/definition.ts`
+101. `packages/client/ui-sidebar-right/src/client/tabs/guide/guide-pins.ts`
+102. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.module.css`
+103. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.tsx`
+104. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideMoreIcon.tsx`
+105. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx`
+106. `packages/client/ui-sidebar-right/src/client/shell/ExpandButton.module.css`
+107. `packages/client/ui-sidebar-right/src/client/shell/SidebarRight.module.css`
+
+Vérification Lot 11 : `verify-comments-only.mjs` OK (108/108), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 34 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 107 fichiers des Lots 1 à 11).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -164,4 +180,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 94 fichiers des
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 11 (Phase G)** : annoter `packages/client/ui-sidebar-right/` restants (tab-domain.ts, tab-info.ts, tab-inventory.ts, tab-registry.ts, tabs/guide/*, ExpandButton.module.css, SidebarRight.module.css — 12 fichiers), puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 11 - UI sidebar-right restants`.
+Exécuter le **Lot 12 (Phase G)** : annoter `services/mazz_control/` — 31 fichiers Python (app.py, compute/*, core/*, routes_*.py), puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 12 - mazz_control Python`.

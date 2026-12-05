@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/ExpandButton.module.css
+ * RÔLE : Aligné avec le bouton compact partagé utilisé par l'action Plus adjacente.
+ * EN CLAIR : C'est la feuille de style du bouton d'agrandissement. Elle aligne le bouton avec le bouton compact partagé utilisé
+ * par l'action Plus adjacente.
+ * ENTRÉES : Aucune (classes CSS uniquement).
+ * SORTIES : Classe CSS : .button.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme (tokens --dsw-*)
+ * UTILISÉ PAR : ExpandButton.tsx
+ * SI TU MODIFIES : Ne pas changer les noms de classes sans mettre à jour ExpandButton.tsx.
+ * NE TOUCHE PAS : Le bouton utilise flex: none et une largeur fixe de 28px.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /* Align with the shared compact Button used by the adjacent More action. */
 .button {
   flex: none;

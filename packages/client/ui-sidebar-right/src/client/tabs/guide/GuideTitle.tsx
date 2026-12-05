@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx
+ * RÔLE : Titre de puce du type guide : la boussole avant le libellé du type.
+ * EN CLAIR : C'est le titre de la puce du type guide. Il s'enregistre sous sidebar.right.pane.tab.title ; sans lui la puce
+ * afficherait le libellé brut. Les deux glyphes du guide vivent ici : la boussole de la puce et le dessin principal
+ * du corps, et le cube pour les capsules sans icône du corps.
+ * ENTRÉES : Aucune (composant de titre uniquement).
+ * SORTIES : Composant React GuideTitle qui rend le titre de puce.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-slots
+ * UTILISÉ PAR : tab-registry.ts, GuideBody.tsx
+ * SI TU MODIFIES : Sans ce composant, la puce affiche le libellé brut.
+ * NE TOUCHE PAS : Les deux glyphes du guide (boussole et cube) sont définis ici.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The guide type's chip title: the compass before the type's label. Registered
  * under `sidebar.right.pane.tab.title`; without it the chip would show the
  * bare label. Both guide glyphs live here: the compass the chip and the body's

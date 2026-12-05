@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tab-inventory.ts
+ * RÔLE : Inventaire de métadonnées des mises en page sauvegardées et adoptées sans monter leur contenu.
+ * EN CLAIR : C'est l'inventaire de métadonnées. Il liste les mises en page sauvegardées et adoptées sans monter leur contenu,
+ * permettant une prévisualisation rapide.
+ * ENTRÉES : Aucune (lecture de l'inventaire uniquement).
+ * SORTIES : Types de métadonnées de mise en page, fonctions de lecture.
+ * DÉPEND DE : @deepseek-ai/dsh-client-store, @deepseek-ai/dsh-session/types, @deepseek-ai/dsh-client-ui-dockkit, ./persistence.ts
+ * UTILISÉ PAR : stores.ts, service.ts
+ * SI TU MODIFIES : Ne pas monter le contenu des mises en page dans cet inventaire.
+ * NE TOUCHE PAS : La persistance de la barre latérale droite est gérée par persistence.ts.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
 /** Metadata inventory of saved and adopted layouts without mounting their content. */
 import { createSnapshotStore, type ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'

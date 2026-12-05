@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/GuideBody.tsx
+ * RÔLE : Corps de l'onglet guide : un hôte de chaîne, et le guide de repli.
+ * EN CLAIR : C'est le composant principal du corps du guide. Il rend un hôte de chaîne et le guide de repli. La chaîne est la
+ * couture de remplacement : un produit avec sa propre idée de ce que doit dire une barre latérale vide enregistre
+ * dans sidebar.right.tab.guide, et son entrée devient le corps.
+ * ENTRÉES : Props du composant (session, magasin, actions, etc.).
+ * SORTIES : Composant React GuideBody qui rend le corps du guide.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-slots, modules locaux (contract, etc.)
+ * UTILISÉ PAR : tab-registry.ts, index.ts
+ * SI TU MODIFIES : Le hôte de chaîne est la couture de remplacement — tout produit peut l'enregistrer.
+ * NE TOUCHE PAS : Les deux glyphes du guide vivent dans GuideTitle.tsx.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * The guide tab's body: a chain host, and the guide it falls back to.
  *
  * The chain is the replacement seam. A product with its own idea of what an

@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/tabs/guide/definition.ts
+ * RÔLE : Stade un de l'enregistrement du type guide : ce qu'il EST.
+ * EN CLAIR : C'est la définition du type d'onglet guide. Elle déclare ce que le type guide est : les adresses qu'il reconnaît,
+ * son rang, le texte de sa puce.
+ * ENTRÉES : Définition du type guide.
+ * SORTIES : Type SidebarRightGuideDefinition, constante d'enregistrement.
+ * DÉPEND DE : @deepseek-ai/dsh-client-locale/client, ../../tab-registry.ts
+ * UTILISÉ PAR : tab-registry.ts, index.ts
+ * SI TU MODIFIES : Toute modification de la définition guide doit être répercutée dans le registre.
+ * NE TOUCHE PAS : Le type guide est l'onglet par défaut de la colonne droite.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/**
  * Stage one of the guide type's registration: what it IS.
  */
 import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'

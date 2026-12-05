@@ -1,4 +1,21 @@
 /*
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/shell/SidebarRight.module.css
+ * RÔLE : Chrome propre à la barre latérale droite : boîte du panneau, contrôles aux extrémités de bande, corps d'onglet de placeholder.
+ * EN CLAIR : C'est la feuille de style du chrome de la barre latérale droite. Elle définit la boîte du panneau, les contrôles
+ * aux extrémités de bande, et les corps d'onglet de placeholder. Tout ce qui est dans l'arbre de division est stylé
+ * par le kit de docking ; le bouton d'agrandissement dans l'en-tête de conversation a sa propre feuille.
+ * ENTRÉES : Aucune (classes CSS uniquement).
+ * SORTIES : Classes CSS pour le panneau, les contrôles de bande, les corps de placeholder.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme (tokens --dsw-*)
+ * UTILISÉ PAR : SidebarRight.tsx
+ * SI TU MODIFIES : Ne pas déplacer les règles de l'arbre de division vers cette feuille — elles appartiennent au kit de docking.
+ * NE TOUCHE PAS : Tokens uniquement — pas de couleurs littérales.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/*
  * The Sidebar's own chrome only: the panel box, its two strip-end controls, and
  * the placeholder tab bodies. Everything inside the split tree is styled by the
  * docking kit; the expand button in the conversation header has its own sheet.
