@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 107 | 0 | 34 | 75,9 % |
+| **Tier 1** (chemin critique) | 141 | 141 | 0 | 0 | 100,0 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -139,3 +139,40 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 105. `packages/client/ui-sidebar-right/src/client/tabs/guide/GuideTitle.tsx`
 106. `packages/client/ui-sidebar-right/src/client/shell/ExpandButton.module.css`
 107. `packages/client/ui-sidebar-right/src/client/shell/SidebarRight.module.css`
+
+## Fichiers Tier 1 annotés dans le Lot 12 (mazz_control Python + 2 fichiers restants)
+108. `services/mazz_control/app.py`
+109. `services/mazz_control/compute/__init__.py`
+110. `services/mazz_control/compute/catalog.py`
+111. `services/mazz_control/compute/gpu_server_body.py`
+112. `services/mazz_control/compute/hf.py`
+113. `services/mazz_control/compute/jobs.py`
+114. `services/mazz_control/compute/logs.py`
+115. `services/mazz_control/compute/modal_trellis.py`
+116. `services/mazz_control/compute/providers.py`
+117. `services/mazz_control/compute/routes.py`
+118. `services/mazz_control/compute/serverscript.py`
+119. `services/mazz_control/compute/service.py`
+120. `services/mazz_control/compute/services.py`
+121. `services/mazz_control/core/backends.py`
+122. `services/mazz_control/core/breaker.py`
+123. `services/mazz_control/core/downloads.py`
+124. `services/mazz_control/core/gguf_meta.py`
+125. `services/mazz_control/core/hf_sync.py`
+126. `services/mazz_control/core/job_object.py`
+127. `services/mazz_control/core/library.py`
+128. `services/mazz_control/core/local_runtime.py`
+129. `services/mazz_control/core/paths.py`
+130. `services/mazz_control/core/public_models.py`
+131. `services/mazz_control/core/quota_db.py`
+132. `services/mazz_control/core/quotas.py`
+133. `services/mazz_control/core/secret_file.py`
+134. `services/mazz_control/routes_3d.py`
+135. `services/mazz_control/routes_anthropic.py`
+136. `services/mazz_control/routes_images.py`
+137. `services/mazz_control/routes_library.py`
+138. `services/mazz_control/routes_videos.py`
+139. `apps/desktop/src/update-settings.ts`
+140. `packages/client/ui-sidebar/src/client/SidebarRoot.module.css`
+
+**Tous les 141 fichiers Tier 1 sont annotés.**

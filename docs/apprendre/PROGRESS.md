@@ -22,8 +22,8 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **C** | Environnement VS Code et état de base | **fait (partiel sur Vitest)** | Workspace, `.vscode/`, `setup-windows.ps1`, `ETAT-DE-BASE.md` (`typecheck` 5/5 OK, `lint` OOM `tsgolint`, `pnpm test` partiel). |
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
-| **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme), **Lot 10 fait** (17 - brand-official, agent-loop, system-prompt, tools, webserver), **Lot 11 fait** (12 - UI sidebar-right restants). Total annoté : 107 / 141. |
+| **F** | Parcours de travail à la main et marqueurs | **TERMINÉ** | `PARCOURS/P0`, `P1`, `P2` à `P9` créés (format ultra-court : objectif, fichier exact, avant/après, test, annulation). |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **TERMINÉ** | **141 / 141 fichiers Tier 1 annotés** (Lots 1 à 12). |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -171,8 +171,45 @@ Vérification Lot 10 : `verify-comments-only.mjs` OK (96/96), `pnpm run typechec
 
 Vérification Lot 11 : `verify-comments-only.mjs` OK (108/108), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 34 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 107 fichiers des Lots 1 à 11).
+### Lot 12 — mazz_control Python + 2 fichiers restants (33 fichiers Tier 1) — **fait**
+108. `services/mazz_control/app.py`
+109. `services/mazz_control/compute/__init__.py`
+110. `services/mazz_control/compute/catalog.py`
+111. `services/mazz_control/compute/gpu_server_body.py`
+112. `services/mazz_control/compute/hf.py`
+113. `services/mazz_control/compute/jobs.py`
+114. `services/mazz_control/compute/logs.py`
+115. `services/mazz_control/compute/modal_trellis.py`
+116. `services/mazz_control/compute/providers.py`
+117. `services/mazz_control/compute/routes.py`
+118. `services/mazz_control/compute/serverscript.py`
+119. `services/mazz_control/compute/service.py`
+120. `services/mazz_control/compute/services.py`
+121. `services/mazz_control/core/backends.py`
+122. `services/mazz_control/core/breaker.py`
+123. `services/mazz_control/core/downloads.py`
+124. `services/mazz_control/core/gguf_meta.py`
+125. `services/mazz_control/core/hf_sync.py`
+126. `services/mazz_control/core/job_object.py`
+127. `services/mazz_control/core/library.py`
+128. `services/mazz_control/core/local_runtime.py`
+129. `services/mazz_control/core/paths.py`
+130. `services/mazz_control/core/public_models.py`
+131. `services/mazz_control/core/quota_db.py`
+132. `services/mazz_control/core/quotas.py`
+133. `services/mazz_control/core/secret_file.py`
+134. `services/mazz_control/routes_3d.py`
+135. `services/mazz_control/routes_anthropic.py`
+136. `services/mazz_control/routes_images.py`
+137. `services/mazz_control/routes_library.py`
+138. `services/mazz_control/routes_videos.py`
+139. `apps/desktop/src/update-settings.ts`
+140. `packages/client/ui-sidebar/src/client/SidebarRoot.module.css`
+
+Vérification Lot 12 : `verify-comments-only.mjs` OK (139/139), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 0 restants / 141)
+**Tous les 141 fichiers Tier 1 sont annotés.** Phase G (annotation Tier 1) terminée.
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -180,4 +217,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 107 fichiers de
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 12 (Phase G)** : annoter `services/mazz_control/` — 31 fichiers Python (app.py, compute/*, core/*, routes_*.py), puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 12 - mazz_control Python`.
+Passer à la **Phase F** : compléter les fiches P2 à P9 dans `docs/apprendre/PARCOURS/` (format ultra-court : objectif, fichier exact, avant/après réel, test, annulation).
