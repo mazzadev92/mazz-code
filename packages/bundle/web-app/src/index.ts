@@ -1,14 +1,14 @@
 /**
- * @deepseek-ai/dsh-web-app — the browser-surface bundle's runtime glue plugin
- * plus the bundle patch (`cordis.patch.yml`, declared by the `dsh.bundle.patch`
- * manifest field). The plugin owns the browser-surface glue: it resolves
- * the built frontend dist (workspace knowledge of this bundle, never user
- * config), mounts the `frontend-static` fallback owner over it, registers the
- * bash-visible web runtime variable, the entry URL lines, and the
- * default-browser handoff, and provides the `webApp` service. An advertised
- * `publicUrl` replaces the published bind-address URL. Non-loopback
- * HTTP binds trigger an exposure warning. App command-line values arrive
- * through the `webStartup` service expressions in the bundle patch.
+ * @deepseek-ai/dsh-web-app — le plugin de colle runtime du bundle surface navigateur
+ * plus le correctif de bundle (`cordis.patch.yml`, déclaré par le champ manifeste
+ * `dsh.bundle.patch`). Le plugin possède la colle de la surface navigateur : il résout
+ * le dist frontend construit (connaissance de l'espace de travail de ce bundle, jamais
+ * configuration utilisateur), monte le propriétaire de secours `frontend-static` par-dessus,
+ * enregistre la variable runtime web visible depuis bash, les lignes d'URL d'entrée et la
+ * remise au navigateur par défaut, et fournit le service `webApp`. Un `publicUrl`
+ * annoncé remplace l'URL de liaison publiée. Les liaisons HTTP non-loopback déclenchent
+ * un avertissement d'exposition. Les valeurs de ligne de commande de l'application arrivent
+ * via les expressions de service `webStartup` du correctif de bundle.
  * @module @deepseek-ai/dsh-web-app
  */
 
@@ -79,6 +79,9 @@ export const Config: z<Config> = z.object({
   surfaceContext: z.boolean().default(true),
   publicUrl: z.transform(z.string(), value => parsePublicUrl(value).href),
 })
+
+// MAZZ-TODO[P3.7] : Retirer les packages llm-deepseek* du bundle (Phase 3, adaptateurs génériques).
+// MAZZ-TODO[P2.7] : Brancher ce proxy web sur les nouvelles routes du registre Control Plane (voir mazz-control-proxy.ts).
 
 /** Environment variable naming the advertised URL of this Web GUI. */
 const DSH_WEB_URL = 'DSH_WEB_URL' as const

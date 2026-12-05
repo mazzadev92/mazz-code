@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/backend-controller.ts
+ * RÔLE : Gère le cycle de vie d'un backend enfant (démarrage, arrêt, nouvelles tentatives) indépendamment des fenêtres.
+ * EN CLAIR : C'est le chef d'orchestre du processus backend. Il lance un seul enfant, gère les nouvelles tentatives en série,
+ *            s'assure qu'aucun enfant ne survit à la fermeture d'une fenêtre, et publie l'état de disponibilité.
+ * ENTRÉES : Fabrique d'hôte enfant (createHost), fonction de publication d'état, préparation du profil.
+ * SORTIES : État du backend (starting/ready/error), accès à l'hôte, méthodes start()/stop()/close().
+ * DÉPEND DE : ./startup-error.ts (desktopErrorState)
+ * UTILISÉ PAR : apps/desktop/src/main.ts (contrôle du backend Desktop)
+ * SI TU MODIFIES : Ne pas laisser un enfant survivre à la fermeture du contrôleur ; serialiser les nouvelles tentatives.
+ * NE TOUCHE PAS : La logique d'annulation des tentatives et le nettoyage exclusif (cleanup/failed/update).
+ * COMMENT TESTER : pnpm test
+ * PLAN : Démarrage backend Desktop (P2 : brancher sur le Control Plane)
+ * ======================================================================
+ */
 /** Owns one backend startup and its quiescent teardown independently of windows. */
 
 import { desktopErrorState } from './startup-error.ts'

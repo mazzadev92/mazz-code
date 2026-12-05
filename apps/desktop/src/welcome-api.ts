@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/welcome-api.ts
+ * RÔLE : Définit les opérations disponibles pour le rendu d'accueil natif isolé (Welcome).
+ * EN CLAIR : C'est le contrat entre la fenêtre d'accueil (premier écran au démarrage)
+ *            et le processus principal. Il expose l'enregistrement de la clé API,
+ *            l'analytique, la connexion, et le passage à l'espace de travail.
+ * ENTRÉES : Types de compte, événements produit, locale Desktop, opérations de l'Host.
+ * SORTIES : WELCOME_IPC, WelcomeSaveResult, WelcomeNotice, WelcomeOperations, WelcomeApi, needsWelcome().
+ * DÉPEND DE : @deepseek-ai/dsh-deepseek-account/types, @deepseek-ai/dsh-client-product-analytics/types, ./locale.ts
+ * UTILISÉ PAR : apps/desktop/src/welcome-window.ts, gestionnaires IPC de la fenêtre Welcome
+ * SI TU MODIFIES : Ne jamais exposer de diagnostic privé de l'Host dans le type de résultat.
+ * NE TOUCHE PAS : La structure de retour { ok: true } | { ok: false } de saveApiKey (sans détails d'erreur privés).
+ * COMMENT TESTER : pnpm test
+ * PLAN : Accueil Desktop (P1 : refondre l'accueil, pas de tunnel)
+ * ======================================================================
+ */
 /** Operations available to the isolated native welcome renderer. */
 
 import type { AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'

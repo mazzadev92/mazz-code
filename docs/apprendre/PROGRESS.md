@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8 / 141 fichiers Tier 1). |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8 / 141 fichiers Tier 1), **Lot 2 fait** (2 marqueurs UI sur CSS Tier 1), **Lot 3 fait** (10 / 141 fichiers Tier 1). Total annoté : 18 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -40,8 +40,26 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 
 Vérification Lot 1 : `verify-comments-only.mjs` OK (8/8), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 133 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors les 8 fichiers du Lot 1).
+### Lot 2 — Marqueurs UI D-01 et D-02 (2 fichiers CSS Tier 1) — **fait**
+1. `packages/client/ui-settings-general/src/client/SettingsRoot.module.css`
+2. `packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.module.css`
+
+### Lot 3 — Desktop IPC/Settings/Updates/Welcome + Web-App (10 fichiers Tier 1) — **fait**
+1. `apps/desktop/src/ipc.ts`
+2. `apps/desktop/src/settings-file.ts`
+3. `apps/desktop/src/update-channel.ts`
+4. `apps/desktop/src/update-error.ts`
+5. `apps/desktop/src/update-window.ts`
+6. `apps/desktop/src/welcome-api.ts`
+7. `apps/desktop/src/welcome-window.ts`
+8. `apps/desktop/src/backend-controller.ts`
+9. `packages/bundle/web-app/src/index.ts`
+10. `packages/bundle/web-app/src/mazz-control-proxy.ts`
+
+Vérification Lot 3 : `verify-comments-only.mjs` OK (20/20), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 123 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors les 18 fichiers des Lots 1 et 3).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -49,4 +67,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors le
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 2 (Phase G — Identité P1 & Desktop / Control Plane)** : annoter 10 à 15 fichiers Tier 1 parmi `apps/desktop/src/backend-controller.ts`, `host-process.ts`, `ipc.ts`, `settings-file.ts`, `welcome-*.ts`, `packages/bundle/web-app/src/index.ts`, `mazz-control-proxy.ts`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 2 - desktop et proxy`.
+Exécuter le **Lot 4 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `apps/desktop/src/main.ts`, `host-process.ts`, `settings.ts`, `update-*.ts` restants, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 4 - desktop principal`.

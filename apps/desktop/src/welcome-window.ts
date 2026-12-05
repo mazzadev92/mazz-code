@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/welcome-window.ts
+ * RÔLE : Ouvre et gère la fenêtre native d'accueil (Welcome) avec son préchargeur sandboxé.
+ * EN CLAIR : C'est la première fenêtre que l'utilisateur voit au démarrage. Elle affiche le titre
+ *            d'accueil, gère l'enregistrement de la clé API, l'analytique et le passage à l'espace
+ *            de travail. La fenêtre est en sandbox (isolation totale) et ne peut pas ouvrir d'autres fenêtres.
+ * ENTRÉES : Plateforme Node.js, locale Desktop, opérations de bienvenue (WelcomeOperations).
+ * SORTIES : Options de fenêtre BrowserWindowConstructorOptions, instance BrowserWindow ouverte.
+ * DÉPEND DE : node:path, node:url, electron (app, BrowserWindow, ipcMain, etc.), ./locale.ts, ./welcome-api.ts
+ * UTILISÉ PAR : apps/desktop/src/main.ts (démarrage de l'application Desktop)
+ * SI TU MODIFIES : Ne pas autoriser la navigation ou l'ouverture de nouvelles fenêtres (webSecurity activé).
+ * NE TOUCHE PAS : Les assertions d'expéditeur (assertSender) qui rejettent les actions provenant de cadres non possédés.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Accueil Desktop (P1 : refondre l'accueil, pas de tunnel)
+ * ======================================================================
+ */
 import type { SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
 /** Native welcome window and its presentation-only renderer. */
 

@@ -1,3 +1,25 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/ipc.ts
+ * RÔLE : Définit les canaux IPC privés de l'application Desktop et les types d'API produits.
+ * EN CLAIR : C'est le standard de messagerie interne entre le processus principal Electron
+ *            (main) et les fenêtres de rendu. Chaque fenêtre utilise un canal nommé pour
+ *            demander un service (fichier, presse-papier, raccourcis, mise à jour, etc.).
+ * ENTRÉES : Noms de canaux prédéfinis (DESKTOP_IPC), types d'état de mise à jour,
+ *           présentation des mises à jour, interface API produit du bureau.
+ * SORTIES : Constante DESKTOP_IPC, types DesktopUpdateState, DesktopUpdatePresentation,
+ *           DshDesktopProductApi, schéma SCHEME, fonction assertDesktopSender.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-file-actions/types, @deepseek-ai/dsh-client-ui-settings-general/types,
+ *             @deepseek-ai/dsh-client-shortcuts/protocol, electron, @deepseek-ai/dsh-client-ui-sidebar-browser/types,
+ *             @deepseek-ai/dsh-util-file-drag
+ * UTILISÉ PAR : apps/desktop/src/main.ts, gestionnaires IPC du processus principal
+ * SI TU MODIFIES : Ajoute un nom de canal dans DESKTOP_IPC et mets à jour assertDesktopSender
+ *                  si tu changes l'origine autorisée (SCHEME).
+ * NE TOUCHE PAS : Les noms de canaux déjà consommés par les fenêtres de rendu existantes.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Socle Desktop (P1.5 pour le nom d'origine, P2 pour le Control Plane)
+ * ======================================================================
+ */
 import type { DesktopFileActions } from '@deepseek-ai/dsh-client-ui-file-actions/types'
 /** Typed preload operations exposed only by the Electron shell. */
 
@@ -112,6 +134,8 @@ export interface DshDesktopProductApi {
 
 /** Scheme of Desktop-owned application documents. */
 export const SCHEME = 'dsh-app'
+
+// MAZZ-TODO[P1.5] : Remplacer le préfixe de canal « dsh-desktop » par « mazz-desktop » lors du retrait du nom d'origine (plan Phase 1.9).
 
 /**
  * Reject IPC outside the allowed Desktop document origins.

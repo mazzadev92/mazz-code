@@ -1,3 +1,23 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/settings-file.ts
+ * RÔLE : Gère le stockage partagé des préférences de démarrage Desktop (fichier settings.json).
+ * EN CLAIR : C'est le petit carnet de réglages du bureau. Il lit et écrit un fichier JSON
+ *            sans jamais le remplacer s'il existe déjà, et chaque préférence est validée
+ *            indépendamment (une préférence abîmée ne bloque pas les autres).
+ * ENTRÉES : Dossier userData d'Electron, schéma de préférences (zod), opérations de lecture/écriture.
+ * SORTIES : Objet DesktopSettingsFile avec read(), initialize(), saveUpdates() ; types
+ *           DesktopUpdatePreferences, DesktopSettingsDocument, DesktopSettingsProblem,
+ *           DesktopSettingsField, DesktopSettingsRead.
+ * DÉPEND DE : node:fs/promises, node:path, @deepseek-ai/dsh-atomic-write, zod
+ * UTILISÉ PAR : apps/desktop/src/settings.ts
+ * SI TU MODIFIES : Ne remplace jamais un fichier existant lors d'initialize (flag 'wx').
+ *                  Toute nouvelle préférence doit être ajoutée au schéma preferencesSchema.
+ * NE TOUCHE PAS : La logique de verrouillage exclusif (withFileLock) et le repli sûr en cas d'erreur.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Socle Desktop (P1.5 pour migrer vers %USERPROFILE%\.mazz)
+ * ======================================================================
+ */
 /** Shared shell settings storage; reads have no side effects and fields fail independently. */
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -9,37 +29,36 @@ const preferencesSchema = z.object({
   channel: z.enum(['nightly', 'stable']),
 })
 const documentSchema = z.looseObject({ updates: z.looseObject({}).optional() })
-
-/** Known field values before consumers supply defaults for absent fields. */
+/** Champs connus avant que les consommateurs n'appliquent leurs valeurs par défaut. */
 export type DesktopUpdatePreferences = z.infer<typeof preferencesSchema>
-/** Unknown root and updates fields survive a read-modify-write operation. */
+/** Champs inconnus de la racine et de updates survivent à une lecture-modification-écriture. */
 export type DesktopSettingsDocument = z.infer<typeof documentSchema>
-/** Handling-relevant failure details; validation failures never include document contents. */
+/** Détails d'échec pertinents au traitement ; les échecs de validation n'incluent jamais le contenu du document. */
 export type DesktopSettingsProblem =
   | { kind: 'read' }
   | { kind: 'invalid'; reason: 'json' | 'structure' }
   | { kind: 'invalid'; reason: 'field'; field: keyof DesktopUpdatePreferences }
   | { kind: 'write'; operation: 'initialize' | 'save'; effect: 'unchanged' | 'unknown' | 'written' }
 
-/** A storage or validation failure; business consumers decide fallback or suspension. */
+/** Une défaillance de stockage ou de validation ; les consommateurs métier décident du repli ou de la suspension. */
 export class DesktopSettingsFileError extends Error {
   /**
-   * @param problem - Stable failure classification and mutation outcome, when applicable.
-   * @param path - Settings file location, never file contents.
-   * @param options - Original filesystem error, when available.
+   * @param problem - Classification stable de l'échec et résultat de mutation, le cas échéant.
+   * @param path - Emplacement du fichier de réglages, jamais le contenu du fichier.
+   * @param options - Erreur système d'origine, si disponible.
    */
   constructor(readonly problem: DesktopSettingsProblem, readonly path: string, options?: ErrorOptions) {
     super(`desktop settings: ${problem.kind}: ${path}`, options)
   }
 }
 
-/** Absence permits a caller default; an invalid explicit field does not. */
+/** Absence permet une valeur par défaut de l'appelant ; un champ explicite invalide non. */
 export type DesktopSettingsField<T> =
   | { kind: 'absent' }
   | { kind: 'valid'; value: T }
   | { kind: 'invalid'; error: DesktopSettingsFileError }
 
-/** File state and independent field results; a missing file is never implicitly created. */
+/** État du fichier et résultats de champ indépendants ; un fichier manquant n'est jamais créé implicitement. */
 export type DesktopSettingsRead =
   | { kind: 'missing' }
   | { kind: 'error'; error: DesktopSettingsFileError }
@@ -57,31 +76,31 @@ function field<T>(schema: z.ZodType<T>, value: unknown, name: keyof DesktopUpdat
 }
 
 /**
- * Validate a channel at the IPC boundary using the same schema as file loading.
- * @param value - Untrusted input.
- * @returns Whether the input is a supported channel.
+ * Valide un canal à la limite IPC en utilisant le même schéma que le chargement du fichier.
+ * @param value - Entrée non fiable.
+ * @returns Vrai si l'entrée est un canal pris en charge.
  */
 export function isDesktopUpdateChannel(value: unknown): value is DesktopUpdatePreferences['channel'] {
   return preferencesSchema.shape.channel.safeParse(value).success
 }
 
 /**
- * Resolve the document shared by shell preferences and update channels.
- * @param userData - Electron userData, independent of Host and DSH_HOME.
- * @returns Settings file path without filesystem changes.
+ * Résout le document partagé par les préférences shell et les canaux de mise à jour.
+ * @param userData - Dossier userData d'Electron, indépendant de l'Host et de DSH_HOME.
+ * @returns Chemin du fichier de réglages sans modification du système de fichiers.
  */
 function desktopSettingsPath(userData: string): string {
   return join(userData, 'desktop', 'settings.json')
 }
 
-/** File operations do not watch, cache, choose defaults or apply runtime preferences. */
+/** Opérations de fichier sans surveillance, cache, choix de préférence ni application à l'exécution. */
 export class DesktopSettingsFile {
   readonly path: string
 
-  /** @param userData - Electron userData, independent of Host and DSH_HOME. */
+  /** @param userData - Dossier userData d'Electron, indépendant de l'Host et de DSH_HOME. */
   constructor(userData: string) { this.path = desktopSettingsPath(userData) }
 
-  /** @returns Fresh file and field states; performs no creation or repair. */
+  /** @returns État frais du fichier et des champs ; n'effectue aucune création ni réparation. */
   async read(): Promise<DesktopSettingsRead> {
     let raw: string
     try { raw = await readFile(this.path, 'utf8') } catch (error) {
@@ -108,8 +127,8 @@ export class DesktopSettingsFile {
   }
 
   /**
-   * Explicit startup initialization; existing files, including invalid ones, are never replaced.
-   * @returns Current file state after exclusive creation if missing, or a structured failure.
+   * Initialisation explicite au démarrage ; les fichiers existants, même invalides, ne sont jamais remplacés.
+   * @returns État actuel du fichier après création exclusive s'il manque, ou une défaillance structurée.
    */
   async initialize(): Promise<DesktopSettingsRead> {
     const current = await this.read()
@@ -121,12 +140,12 @@ export class DesktopSettingsFile {
   }
 
   /**
-   * Patch known fields under the shared writer lock, preserving unknown and unrelated invalid fields.
-   * Malformed JSON/structure is rejected; a missing document starts empty. External editors must
-   * not write concurrently. No runtime settings change here. Write errors distinguish unchanged,
-   * uncertain write completion, and a committed write whose lock cleanup failed; no rollback is attempted.
-   * @param updates - Typed fields to replace; omitted keys remain unchanged.
-   * @returns After atomic replacement and lock release; otherwise throws DesktopSettingsFileError.
+   * Remplace les champs connus sous le verrou d'écriture partagé, préservant les champs inconnus et non liés invalides.
+   * JSON mal formé/structure rejetée ; un document manquant commence vide. Les éditeurs externes ne doivent
+   * pas écrire en parallèle. Aucun changement de réglage à l'exécution ici. Les erreurs d'écriture distinguent
+   * inchangé, achèvement d'écriture incertain, et écriture validée dont le nettoyage du verrou a échoué ; aucun retour arrière n'est tenté.
+   * @param updates - Champs typés à remplacer ; les clés omises restent inchangées.
+   * @returns Après remplacement atomic et libération du verrou ; sinon lance DesktopSettingsFileError.
    */
   async saveUpdates(updates: Partial<DesktopUpdatePreferences>): Promise<void> {
     const result = await this.mutate({ kind: 'save', updates })
@@ -164,3 +183,5 @@ export class DesktopSettingsFile {
     }
   }
 }
+
+// MAZZ-TODO[P1.5] : Migrer vers %USERPROFILE%\.mazz\desktop\settings.json lors du renommage des données.

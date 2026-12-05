@@ -2,11 +2,11 @@
 
 Ce document suit la progression de l'annotation pédagogique du dépôt.
 
-## État actuel (après Lot 1)
+## État actuel (après Lot 3)
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 8 | 0 | 133 | 5,7 % |
+| **Tier 1** (chemin critique) | 141 | 18 | 0 | 123 | 12,8 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -20,3 +20,19 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 6. `packages/bundle/web-app/src/startup.ts`
 7. `packages/client/ui-layout/src/client/DocumentTitle.tsx`
 8. `packages/client/ui-brand-official/src/client/Brand.tsx`
+
+## Fichiers Tier 1 annotés dans le Lot 2 (Marqueurs UI D-01 et D-02)
+9. `packages/client/ui-settings-general/src/client/SettingsRoot.module.css`
+10. `packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.module.css`
+
+## Fichiers Tier 1 annotés dans le Lot 3 (Desktop IPC/Settings/Updates/Welcome + Web-App)
+11. `apps/desktop/src/ipc.ts`
+12. `apps/desktop/src/settings-file.ts`
+13. `apps/desktop/src/update-channel.ts`
+14. `apps/desktop/src/update-error.ts`
+15. `apps/desktop/src/update-window.ts`
+16. `apps/desktop/src/welcome-api.ts`
+17. `apps/desktop/src/welcome-window.ts`
+18. `apps/desktop/src/backend-controller.ts`
+19. `packages/bundle/web-app/src/index.ts`
+20. `packages/bundle/web-app/src/mazz-control-proxy.ts`

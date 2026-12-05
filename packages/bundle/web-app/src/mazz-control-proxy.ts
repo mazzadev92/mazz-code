@@ -1,15 +1,15 @@
 /**
- * Authenticated, SSRF-hardened Host HTTP proxy forwarding `/api/mazz-control/*`
- * to the local MAZZ Control gateway (`http://127.0.0.1:7070/*`).
+ * Proxy HTTP authentifié et durci contre le SSRF, transférant `/api/mazz-control/*`
+ * vers la passerelle MAZZ Control locale (`http://127.0.0.1:7070/*`).
  *
- * Security invariants:
- * - Upstream target is strictly restricted to loopback (`127.0.0.1` / `localhost` / `::1`)
- *   and `redirect: 'manual'` prevents redirect-based SSRF.
- * - Only explicitly allowlisted API prefixes are forwarded.
- * - `control.key` is resolved server-side and injected into upstream `X-Mazz-Key`
- *   and `Authorization: Bearer` headers; it is never exposed to the browser.
- * - When MAZZ Control is offline or unresponsive (> 1.8s), returns HTTP 503 JSON
- *   without throwing or crashing the Host web server.
+ * Invariantes de sécurité :
+ * - La cible amont est strictement restreinte à loopback (`127.0.0.1` / `localhost` / `::1`)
+ *   et `redirect: 'manual'` empêche le SSRF par redirection.
+ * - Seuls les préfixes d'API explicitement autorisés sont transférés.
+ * - `control.key` est résolu côté serveur et injecté dans les en-têtes amont `X-Mazz-Key`
+ *   et `Authorization: Bearer` ; il n'est jamais exposé au navigateur.
+ * - Quand MAZZ Control est hors ligne ou sans réponse (> 1,8 s), renvoie du JSON HTTP 503
+ *   sans faire planter le serveur web de l'Host.
  *
  * @module @deepseek-ai/dsh-web-app/mazz-control-proxy
  */
@@ -36,6 +36,9 @@ const MAZZ_CONTROL_TELEMETRY_TIMEOUT_MS = 22_000
 
 const MAX_PROXY_BODY_BYTES = 10 * 1024 * 1024
 const OFFLINE_ERROR_MESSAGE = 'Passerelle MAZZ Control hors ligne (port 7070)'
+
+// MAZZ-TODO[P2.7] : Brancher ce proxy sur les nouvelles routes du registre Control Plane (voir 08 Phase 2.7).
+// MAZZ-TODO[P2.8] : Sécuriser le token du Control Plane (control.key résolu côté serveur, voir 08 Phase 2.8).
 
 const ALLOWED_METHODS: ReadonlySet<string> = new Set([
   'GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE',
