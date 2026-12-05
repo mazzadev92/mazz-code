@@ -1,5 +1,23 @@
 /**
- * The right Sidebar's extension seats and its copy namespace.
+ * ======================================================================
+ * FICHIER : packages/client/ui-sidebar-right/src/client/contract/slots.ts
+ * RÔLE : Contrat des emplacements d'extension de la barre latérale droite.
+ * EN CLAIR : C'est le manuel des emplacements (slots) de la colonne droite. Il définit les quatre
+ *            emplacements que d'autres paquets peuvent remplir : corps des onglets, titres d'onglets,
+ *            guide et actions du menu Plus. Chaque emplacement précise qui peut l'utiliser et comment.
+ * ENTRÉES : Types de props pour chaque emplacement, types de navigation et d'actions d'onglet.
+ * SORTIES : Déclarations de slots (SlotMap), interfaces SidebarRightTabNavigation, SidebarRightTabInfo,
+ *           SidebarRightTabInjected, etc.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-client-ui-layout/client,
+ *             @deepseek-ai/dsh-client-ui-dockkit, modules locaux (params, tab-info, locales)
+ * UTILISÉ PAR : index.ts, RightbarSeat.tsx, GuideBody.tsx, tab types externes
+ * SI TU MODIFIES : Tout nouveau slot doit être déclaré ici ET consommé par un occupant.
+ * NE TOUCHE PAS : Les noms de slots existants (déjà utilisés par d'autres paquets).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, colonne droite)
+ * ======================================================================
+ */
+/** The right Sidebar's extension seats and its copy namespace.
  *
  * Four seats, each with a different reason to exist:
  * - `sidebar.right.pane.tab` is how a tab type contributes a body. It is keyed by

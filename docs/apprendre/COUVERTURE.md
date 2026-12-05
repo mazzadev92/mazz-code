@@ -2,7 +2,7 @@
 
 Ce document suit la progression de l'annotation pédagogique du dépôt.
 
-## État actuel (après Lot 10)
+## État actuel (après Lot 12)
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
