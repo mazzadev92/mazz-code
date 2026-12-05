@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right). Total annoté : 66 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme). Total annoté : 77 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -119,8 +119,23 @@ Vérification Lot 7 : `verify-comments-only.mjs` OK (49/49), `pnpm run typecheck
 
 Vérification Lot 8 : `verify-comments-only.mjs` OK (68/68), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 75 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 66 fichiers des Lots 1 à 8).
+### Lot 9 — Settings, Workspace, Theme (11 fichiers Tier 1) — **fait**
+68. `packages/client/ui-settings-general/src/client/SettingsRoot.tsx`
+69. `packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx`
+70. `packages/client/ui-theme/src/styles/base.css`
+71. `packages/client/ui-theme/src/styles/brand-font.css`
+72. `packages/client/ui-theme/src/styles/corner-shape.css`
+73. `packages/client/ui-theme/src/styles/design-platform.css`
+74. `packages/client/ui-theme/src/styles/focus.css`
+75. `packages/client/ui-theme/src/styles/gradient-shadow-text.css`
+76. `packages/client/ui-theme/src/styles/onboarding.css`
+77. `packages/client/ui-theme/src/styles/scrollbar.css`
+78. `packages/client/ui-theme/src/styles/shiki.css`
+
+Vérification Lot 9 : `verify-comments-only.mjs` OK (79/79), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 64 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 77 fichiers des Lots 1 à 9).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -128,4 +143,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 66 fichiers des
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 9 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `packages/client/ui-settings-general/`, `packages/client/ui-workspace/`, `packages/client/ui-theme/`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 9 - UI settings, workspace, theme`.
+Exécuter le **Lot 10 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `packages/client/ui-brand-official/`, `packages/core/agent-loop/`, `packages/core/system-prompt/`, `packages/core/tools/`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 10 - UI brand-official et core`.

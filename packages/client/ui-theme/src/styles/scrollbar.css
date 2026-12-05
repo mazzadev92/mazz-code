@@ -1,3 +1,21 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/scrollbar.css
+ * RÔLE : Habillage des barres de défilement.
+ * EN CLAIR : C'est la feuille de style des barres de défilement. Sans elle, chaque région de défilement affiche la barre native
+ * du navigateur, qui ignore le thème sombre. Les règles sont sur body (pas html) pour que les variables CSS héritent
+ * correctement.
+ * ENTRÉES : Aucune (règles CSS sur body).
+ * SORTIES : Variables CSS : --dsh-scrollbar-thumb, --dsh-scrollbar-thumb-hover, --dsh-scrollbar-thumb-border,
+ * --dsh-scrollbar-track-margin.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-primitives (tokens --dsw-alias-scrollbar-*)
+ * UTILISÉ PAR : tous les conteneurs de défilement
+ * SI TU MODIFIES : Ne pas déplacer les règles sur html ; les variables ne héritent que vers le bas.
+ * NE TOUCHE PAS : Les surfaces surélévées (menu, popover, dialog) rebindent à la paire l2 sur leur propre conteneur.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Scrollbar skin: the sole consumer of the four --dsw-alias-scrollbar-*
  * tokens. Without it every scrolling region renders the UA scrollbar, which
  * ignores the theme — a light native bar over the dark palette.

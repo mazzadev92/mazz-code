@@ -1,4 +1,24 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx
+ * RÔLE : Région de navigation des espaces de travail et des sessions - arbre groupé, recherche, dialogues.
+ * EN CLAIR : C'est le navigateur des espaces de travail et des sessions. Il remplit l'emplacement sidebar.workspaces du shell de
+ * la barre latérale. Il gère le regroupement par espace de travail, le tri, le filtre archivé, la recherche (locale
+ * et Host), le glissement-dépose des lignes, et les dialogues d'espace de travail.
+ * ENTRÉES : Props composées (shell owner share, store, actions injectées, slots de rendu).
+ * SORTIES : Composant React WorkspaceBrowser qui rend l'arbre de navigation complet.
+ * DÉPEND DE : react, clsx, @deepseek-ai/dsh-client-ui-primitives, @deepseek-ai/dsh-api-session-controller/client,
+ * @deepseek-ai/dsh-api-workspace-controller/client, modules locaux (tree.ts, Rows.tsx, WorkspacePicker.tsx,
+ * stores.ts)
+ * UTILISÉ PAR : index.ts (enregistrement dans sidebar.workspaces slot)
+ * SI TU MODIFIES : Ne pas changer les noms de slots (sidebar.workspaces.session.menu.item, etc.) sans mettre à jour les occupants.
+ * NE TOUCHE PAS : Les constantes de temps (EXPAND_SLIDE_MS, SEARCH_DEBOUNCE_MS) et les limites (SEARCH_QUERY_MAX_CODE_UNITS,
+ * SESSION_WATERMARK_BASE/AUTO_MAX).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, navigation espaces de travail)
+ * ======================================================================
+ */
+/**
  * The workspace/session browsing region filling the sidebar shell's
  * `sidebar.workspaces` hole: section header (title + view options + add
  * workspace), search, the grouped tree or flat list, and the workspace

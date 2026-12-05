@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 66 | 0 | 75 | 46,8 % |
+| **Tier 1** (chemin critique) | 141 | 77 | 0 | 64 | 54,6 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -93,3 +93,16 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 65. `packages/client/ui-sidebar-right/src/client/shell/TabMenuContent.tsx`
 66. `packages/client/ui-sidebar-right/src/client/shortcuts.ts`
 67. `packages/client/ui-sidebar-right/src/client/stores.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 9 (Settings, Workspace, Theme)
+68. `packages/client/ui-settings-general/src/client/SettingsRoot.tsx`
+69. `packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.tsx`
+70. `packages/client/ui-theme/src/styles/base.css`
+71. `packages/client/ui-theme/src/styles/brand-font.css`
+72. `packages/client/ui-theme/src/styles/corner-shape.css`
+73. `packages/client/ui-theme/src/styles/design-platform.css`
+74. `packages/client/ui-theme/src/styles/focus.css`
+75. `packages/client/ui-theme/src/styles/gradient-shadow-text.css`
+76. `packages/client/ui-theme/src/styles/onboarding.css`
+77. `packages/client/ui-theme/src/styles/scrollbar.css`
+78. `packages/client/ui-theme/src/styles/shiki.css`

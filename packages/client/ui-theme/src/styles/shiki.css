@@ -1,3 +1,20 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/shiki.css
+ * RÔLE : Palette de surlignage syntaxique pour les blocs de code.
+ * EN CLAIR : C'est la feuille de couleurs de surlignage syntaxique. Elle définit les valeurs derrière le thème shiki (--shiki-*)
+ * émis par le composant CodeBlock de ui-primitives. Les valeurs claires sont sur :root, les overrides sombres sur
+ * l'attribut du body.
+ * ENTRÉES : Aucune (variables CSS sur :root et body[data-ds-dark-theme]).
+ * SORTIES : Variables CSS : --shiki-foreground, --shiki-background, --shiki-token-*.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-primitives (CodeBlock émet --shiki-*)
+ * UTILISÉ PAR : tous les blocs de code avec surlignage syntaxique
+ * SI TU MODIFIES : Les valeurs arrière-plan/premier plan font délibérément alias aux tokens des blocs de code markdown.
+ * NE TOUCHE PAS : Le même cascade que toute autre feuille de tokens (clair sur :root, sombre sur body[data-ds-dark-theme]).
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Syntax-highlight token palette: the values behind shiki's css-variables
    theme (--shiki-* custom properties emitted by the ui-primitives CodeBlock).
    Light values on :root, dark overrides on the body attribute — the same

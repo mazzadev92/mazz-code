@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/onboarding.css
+ * RÔLE : Palette et matériaux de l'accueil (onboarding).
+ * EN CLAIR : C'est la feuille de couleurs et de matériaux pour l'écran d'accueil. Elle définit l'accent, les dégradés, le
+ * remplissage de carte et la bordure de case à cocher, avec des overrides pour le thème sombre.
+ * ENTRÉES : Aucune (variables CSS sur body et body[data-ds-dark-theme]).
+ * SORTIES : Variables CSS : --dsw-alias-onboarding-accent, --dsw-gradient-onboarding-*, --dsw-alias-onboarding-*.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : les composants de l'écran d'accueil
+ * SI TU MODIFIES : Toute nouvelle variable onboarding doit avoir une valeur claire ET sombre.
+ * NE TOUCHE PAS : La géométrie et l'animation des cartes appartiennent au feature, pas à cette feuille.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Onboarding palette and themed materials; card geometry and animation belong to the feature. */
 body {
   --dsw-alias-onboarding-accent: rgb(18, 60, 44);

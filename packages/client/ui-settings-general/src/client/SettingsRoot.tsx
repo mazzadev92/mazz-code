@@ -1,4 +1,23 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/client/ui-settings-general/src/client/SettingsRoot.tsx
+ * RÔLE : Racine du shell de réglages - ligne de déclenchement et panneau modal centré.
+ * EN CLAIR : C'est le point d'entrée de l'écran de réglages. Il affiche une ligne de déclenchement dans la barre latérale et,
+ * quand on l'ouvre, un panneau modal centré avec un rail de navigation et les sections de réglages. Le panneau est
+ * une composition pure : tout le texte vient des emplacements (slots) déclarés par d'autres paquets.
+ * ENTRÉES : Props composées (contrat shell/owner + store + actions injectées).
+ * SORTIES : Composant React SettingsRoot qui rend l'arbre complet du shell de réglages.
+ * DÉPEND DE : react, react-dom, clsx, @deepseek-ai/dsh-client-ui-primitives, ./shell-contract.ts, ./SettingsRoot.module.css,
+ * ./DesktopUpdateIndicator.tsx
+ * UTILISÉ PAR : index.ts (enregistrement dans settings.launcher slot)
+ * SI TU MODIFIES : Ne pas changer les noms de slots (settings.header, settings.section.icon, etc.) sans mettre à jour les occupants.
+ * NE TOUCHE PAS : Les constantes de temps (RECOVERY_CONFIRMATION_MS, CONNECTING_MIN_VISIBLE_MS) et la logique du portail
+ * (createPortal sur document.body).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, écran de réglages)
+ * ======================================================================
+ */
+/**
  * Settings shell root: the sidebar-foot trigger row plus the centered modal
  * panel with the section nav rail. In browsers below 768px the panel fills
  * the viewport and the rail turns into a horizontal strip; Windows and macOS

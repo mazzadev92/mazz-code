@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/brand-font.css
+ * RÔLE : Polices de marque : Sora (UI et marque) et JetBrains Mono (Code et Données).
+ * EN CLAIR : C'est la feuille de déclaration des polices de marque. Elle charge Sora et JetBrains Mono via @font-face avec des
+ * plages Unicode spécifiques pour chaque sous-ensemble de caractères.
+ * ENTRÉES : Aucune (règles @font-face uniquement).
+ * SORTIES : Familles de polices Sora et JetBrains Mono avec déclarations @font-face.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : design-platform.css et toutes les feuilles de style ui-theme
+ * SI TU MODIFIES : Ne pas changer les noms de familles de police sans mettre à jour base.css.
+ * NE TOUCHE PAS : Les plages Unicode (unicode-range) sont spécifiques à chaque fichier de police.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* MAZZ ÆNGENIUM offline typography: Sora (UI & Brand) and JetBrains Mono (Code & Data). */
 @font-face {
   font-family: 'Sora';

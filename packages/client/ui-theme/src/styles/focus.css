@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/focus.css
+ * RÔLE : Anneaux de focus pour la navigation clavier.
+ * EN CLAIR : C'est la feuille de style des anneaux de focus. Elle définit la largeur de l'anneau et sa couleur, qui s'applique
+ * aux contrôles lors de la navigation clavier. Les contrôles en mode pointeur (clic) n'affichent pas d'anneau.
+ * ENTRÉES : Aucune (variables CSS sur :root et :focus-visible).
+ * SORTIES : Variables CSS : --dsw-focus-ring-width, --dsw-focus-ring-color.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : tous les composants avec focus clavier
+ * SI TU MODIFIES : Ne pas supprimer la règle :focus-visible sans alternative d'accessibilité.
+ * NE TOUCHE PAS : html[data-input-modality='pointer'] supprime l'anneau pour les contrôles non modifiables cliqués.
+ * COMMENT TESTER : pnpm run test:gui (vérification d'accessibilité)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Components own offsets; dense tables and toolbars may keep a 1px ring. */
 :root {
   --dsw-focus-ring-width: 2px;

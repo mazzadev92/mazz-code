@@ -1,3 +1,20 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/corner-shape.css
+ * RÔLE : Courbure des angles pour toutes les surfaces arrondies.
+ * EN CLAIR : C'est la feuille de courbure des angles. Elle utilise @supports pour activer superellipse(1.5) sur les navigateurs
+ * qui le supportent, entre un arc circulaire et un squircle. Les navigateurs sans support gardent des angles
+ * circulaires.
+ * ENTRÉES : Aucune (règle @supports uniquement).
+ * SORTIES : Variable CSS --dsw-corner-shape avec valeur superellipse(1.5).
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : toutes les feuilles de composants qui utilisent --dsw-corner-shape
+ * SI TU MODIFIES : Ne pas changer la valeur superellipse sans mettre à jour la spécification de pairing.
+ * NE TOUCHE PAS : corner-shape n'hérite pas ; le sélecteur universel s'applique aux éléments et leurs ::before/::after.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Smooth corner curvature for every rounded surface. Inside the support
  * guard, all corners curve along superellipse(1.5) — between a circular arc
  * (round = superellipse(1)) and a squircle (superellipse(2)) — instead of the

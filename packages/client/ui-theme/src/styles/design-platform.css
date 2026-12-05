@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/design-platform.css
+ * RÔLE : Système de design MAZZ ÆNGENIUM - Ivory & Stone (clair) et Obsidian (sombre).
+ * EN CLAIR : C'est la feuille de tokens de couleur et de design du système. Elle définit toutes les variables --dsw-static-*,
+ * --dsw-alias-* et --dsw-specific-* utilisées par chaque plugin UI pour la cohérence visuelle.
+ * ENTRÉES : Aucune (variables CSS sur body uniquement).
+ * SORTIES : Toutes les variables de couleur et de design du système (--dsw-static-*, --dsw-alias-*, --dsw-specific-*).
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : toutes les feuilles de style et composants UI
+ * SI TU MODIFIES : Ne pas renommer aucune variable --dsw-* ; elles sont préservées pour la compatibilité complète.
+ * NE TOUCHE PAS : font-weight 510 de Figma snap à font-weight: 500 sur toutes les plateformes.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* MAZZ ÆNGENIUM Design System — Ivory & Stone (light) and Obsidian (dark).
    Figma font-weight 510 snaps to font-weight: 500 across platforms.
    All --dsw-static-*, --dsw-alias-*, and --dsw-specific-* variable names are

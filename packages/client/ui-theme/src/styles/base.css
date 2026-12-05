@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/base.css
+ * RÔLE : Variables de base référencées par les feuilles de tokens et le CSS des composants.
+ * EN CLAIR : C'est la feuille de variables CSS de base. Elle définit les polices, les courbes d'animation, les durées de
+ * transition et les rayons de coin qui sont réutilisés par toutes les autres feuilles de style du thème.
+ * ENTRÉES : Aucune (variables CSS uniquement).
+ * SORTIES : Variables CSS : --dsw-font-*, --ds-ease-in-out, --ds-transition-duration-*, --dsw-radius-*.
+ * DÉPEND DE : aucune (définit les variables de base)
+ * UTILISÉ PAR : toutes les feuilles de style ui-theme
+ * SI TU MODIFIES : Ne pas renommer les variables --dsw-* sans mettre à jour tous les consommateurs.
+ * NE TOUCHE PAS : La pile de police code omet délibérément `monospace` pour éviter le fallback SimSun sous Windows CJK.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 /* Base variables referenced by the token sheets and component CSS but defined
  * upstream (deepsuite theme/global.css) — supplied here so the composite
  * --dsw-font-* variables resolve and motion rides the upstream curve. Code

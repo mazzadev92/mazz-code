@@ -1,3 +1,20 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-theme/src/styles/gradient-shadow-text.css
+ * RÔLE : Dégradés, ombres portées et masques de blocage.
+ * EN CLAIR : C'est la feuille de dégradés et d'ombres. Elle définit les dégradés de réflexion (think), les ombres portées à
+ * trois niveaux, les couleurs de bordure d'élévation et le flou des masques de blocage.
+ * ENTRÉES : Aucune (variables CSS sur body uniquement).
+ * SORTIES : Variables CSS : --dsw-linear-gradient-*, --dsw-shadow-*, --dsw-elevation-stroke-color, --dsw-mask-blur,
+ * --dsw-menu-backdrop-filter.
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : tous les composants qui utilisent des ombres ou des dégradés
+ * SI TU MODIFIES : Ne pas changer les valeurs d'ombre sans vérifier la cohérence entre les thèmes clair et sombre.
+ * NE TOUCHE PAS : Les commentaires en chinois décrivent les niveaux d'élévation (l1, l2, soft).
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, thème)
+ * ======================================================================
+ */
 body {
   --dsw-linear-gradient-think: linear-gradient(180deg, #fbfaf4 20.19%, rgba(251, 250, 244, 0) 100%);
   --dsw-linear-think-select: linear-gradient(180deg, #f4f1e8 20.19%, rgba(244, 241, 232, 0) 100%);
