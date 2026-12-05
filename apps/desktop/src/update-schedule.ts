@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-schedule.ts
+ * RÔLE : Planifie les vérifications périodiques de mise à jour depuis le flux ordinaire.
+ * EN CLAIR : C'est le minuteur qui vérifie régulièrement s'il existe une nouvelle version, avec un délai
+ *            qui augmente après un échec (backoff exponentiel) et une variation aléatoire (jitter).
+ *            Les requêtes manuelles et les requêtes politiques ont leur propre cycle de vie.
+ * ENTRÉES : Coordinateur de mise à jour, configuration de sondage, générateur aléatoire, horloge monotone.
+ * SORTIES : Interface DesktopUpdateScheduleConfig, classe DesktopUpdateSchedule avec check()/dispose().
+ * DÉPEND DE : ./duration-env.ts, ./update-coordinator.ts, ./ipc.ts
+ * UTILISÉ PAR : Processus principal Electron, gestionnaire de mise à jour Desktop
+ * SI TU MODIFIES : Le délai maximal ne doit jamais être inférieur à l'intervalle de vérification.
+ * NE TOUCHE PAS : La logique de backoff exponentiel (délai doublé après échec) et le jitter [0,1].
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Ordinary feed polling; policy queries and user-authorized transfers keep their own lifetimes. */
 
 import { resolveDurationMs } from './duration-env.ts'

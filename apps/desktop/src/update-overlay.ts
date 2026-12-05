@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-overlay.ts
+ * RÔLE : Affiche des documents de mise à jour isolés à l'intérieur de la fenêtre native existante.
+ * EN CLAIR : C'est une couche d'affichage qui montre le contenu d'une mise à jour (progression, confirmation)
+ *            sans ouvrir de nouvelle fenêtre native. Le document est sandboxé et ne peut pas ouvrir d'autres fenêtres.
+ * ENTRÉES : Fenêtre propriétaire, préchargeur shell isolé.
+ * SORTIES : Interface DesktopUpdateOverlay, classe DesktopUpdateOverlays avec create()/input().
+ * DÉPEND DE : electron (WebContentsView, BrowserWindow, etc.), ./windows-layout.ts
+ * UTILISÉ PAR : update-dialog.ts, processus principal Electron
+ * SI TU MODIFIES : Le document chargé ne doit jamais naviguer vers une URL externe (will-navigate bloqué).
+ * NE TOUCHE PAS : L'isolement du WebContentsView (sandbox, contextIsolation, nodeIntegration: false).
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Isolated update documents share their owner's native window and input lifetime. */
 import { WebContentsView, type BrowserWindow, type WebContents, type View } from 'electron'
 import type { EventEmitter } from 'node:events'

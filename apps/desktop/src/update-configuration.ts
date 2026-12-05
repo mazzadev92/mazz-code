@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-configuration.ts
+ * RÔLE : Traduit les erreurs de configuration de mise à jour en messages compréhensibles pour l'utilisateur.
+ * EN CLAIR : C'est le traducteur des problèmes de mise à jour : il transforme une erreur de fichier de réglages
+ *            en une raison courte et sûre (lecture, format, canal, permission) et un message localisé.
+ * ENTRÉES : Erreur de fichier de réglages, raison d'échec, messages de locale.
+ * SORTIES : Fonctions configurationFailure(), channelSaveFailure(), configurationMessage().
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-settings-general/types, ./settings-file.ts, ./locale.ts
+ * UTILISÉ PAR : Écrans de réglages de mise à jour, boîtes de dialogue d'erreur
+ * SI TU MODIFIES : Ne jamais exposer le contenu du fichier de réglages dans un message d'erreur.
+ * NE TOUCHE PAS : La classification des raisons ('read', 'format', 'channel', 'cleanup').
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Safe user-facing classifications for shell update settings failures. */
 import type { DesktopChannelChangeResult, DesktopChannelState } from '@deepseek-ai/dsh-client-ui-settings-general/types'
 import { DesktopSettingsFileError } from './settings-file.ts'

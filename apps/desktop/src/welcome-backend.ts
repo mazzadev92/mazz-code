@@ -1,3 +1,21 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/welcome-backend.ts
+ * RÔLE : Fournit les opérations du backend d'accueil (Welcome) via l'authentification Web et les API RPC partagées.
+ * EN CLAIR : C'est le pont entre la fenêtre d'accueil et le Host Desktop. Il lit l'état de connexion,
+ *            enregistre la clé API, rapporte les préférences de langue et de thème, sans jamais exposer
+ *            les valeurs d'identification.
+ * ENTRÉES : URL du Host, cookie d'authentification, fonction d'envoi HTTP.
+ * SORTIES : Interface DesktopWelcomeBackend avec analyticsEnabled()/account/read()/readLocalePreference()/save(),
+ *           type WelcomeState, fonction connectDesktopWelcome().
+ * DÉPEND DE : node:crypto, @deepseek-ai/dsh-client-product-analytics/types, ./account-backend.ts
+ * UTILISÉ PAR : welcome-window.ts, processus principal Electron
+ * SI TU MODIFIES : Ne jamais exposer les valeurs de clé API dans les réponses ou les logs.
+ * NE TOUCHE PAS : La validation de la clé API (/^[\x21-\x7e]+$/) et la limite de 64 références par requête de credentials.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Accueil Desktop (P1 : refondre l'accueil, pas de tunnel)
+ * ======================================================================
+ */
 import type { ProductEvent } from '@deepseek-ai/dsh-client-product-analytics/types'
 /** Native welcome operations using the shared Web authentication and RPC APIs. */
 

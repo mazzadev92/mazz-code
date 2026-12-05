@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-journal.ts
+ * RÔLE : Écrit un journal d'événements de mise à jour sur disque pour le diagnostic à travers les redémarrages.
+ * EN CLAIR : C'est un carnet de bord qui enregistre les étapes importantes d'une mise à jour (téléchargement,
+ *            installation, échec, etc.) dans un fichier JSONL, sans jamais enregistrer de données sensibles.
+ * ENTRÉES : Répertoire de journal absolu, version installée, actions et états de mise à jour.
+ * SORTIES : Type DesktopUpdateJournalAction, fonction desktopUpdateJournalState(), classe DesktopUpdateJournal.
+ * DÉPEND DE : node:crypto, node:fs, node:path, ./ipc.ts
+ * UTILISÉ PAR : Coordonnateur de mise à jour Desktop, diagnostic de mise à jour
+ * SI TU MODIFIES : Ne jamais écrire de texte d'erreur brut, d'URL ou de données de requête dans le journal.
+ * NE TOUCHE PAS : La liste des codes d'erreur classifiés et le format JSONL (schemaVersion 1).
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Opt-in qualification evidence outside the installation directory; no raw diagnostics or request data. */
 import { randomUUID } from 'node:crypto'
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'

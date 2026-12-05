@@ -1,3 +1,22 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-coordinator.ts
+ * RÔLE : Coordonne le téléchargement et l'installation autorisés par l'utilisateur d'une version de bureau.
+ * EN CLAIR : C'est le chef d'orchestre des mises à jour : il vérifie s'il existe une nouvelle version,
+ *            télécharge le paquet uniquement après confirmation de l'utilisateur, et installe après une
+ *            deuxième confirmation et l'arrêt propre du Host. Une mise à jour ne s'installe jamais sans autorisation explicite.
+ * ENTRÉES : Fonction de publication d'état, fonction avant-redémarrage, updater Electron, version actuelle, canal, etc.
+ * SORTIES : Classe DesktopUpdateCoordinator avec switchChannel()/check()/download()/install()/dispose(),
+ *           état DesktopUpdateState, erreurs de configuration.
+ * DÉPEND DE : node:fs, node:path, electron (app), electron-updater, semver, ./ipc.ts,
+ *             ./updates/electron-updater/*, ./update-error.ts, ./update-channel.ts
+ * UTILISÉ PAR : Gestionnaire de mise à jour Desktop, écrans de réglages de mise à jour
+ * SI TU MODIFIES : Une installation ne doit jamais commencer sans confirmation utilisateur explicite et arrêt propre du Host.
+ * NE TOUCHE PAS : La logique de génération/révision qui invalide les anciennes actions utilisateur.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** User-authorized downloads and separate installation of one version-bound Desktop release. */
 
 import { existsSync } from 'node:fs'
@@ -102,7 +121,7 @@ export class DesktopUpdateCoordinator {
    * @param reason - Startup validation or retirement of a previous target.
    */
   suspendConfiguration(detail: string, reason: 'startup' | 'cleanup' = 'startup'): void {
-    this.configurationError = reason
+    this.configurationError = reason // ← Bloque les mises à jour ordinaires jusqu'à résolution.
     this.setState({ phase: 'error', failedOperation: 'configuration', message: detail })
   }
 
@@ -118,21 +137,21 @@ export class DesktopUpdateCoordinator {
   switchChannel(channel: DesktopUpdateChannel, persist: () => Promise<void>): Promise<'applied' | 'unchanged'> {
     this.assertLive()
     if (this.installOperation !== undefined || this.current.phase === 'installing' || this.release.kind === 'handed-off') {
-      return Promise.reject(new Error('desktop update: installation is in progress'))
+      return Promise.reject(new Error('desktop update: installation is in progress')) // ← On ne change pas de canal pendant une installation.
     }
     this.switching++
     const operation = this.switchTail.then(async () => {
       this.assertLive()
       if (channel === this.channel && this.configurationError === undefined) return 'unchanged' as const
-      await persist()
-      this.generation++
+      await persist() // ← Sauvegarde atomique avant d'appliquer le choix.
+      this.generation++ // ← Nouvelle génération invalide les anciennes actions utilisateur.
       this.cancellation?.cancel()
       await Promise.allSettled([this.checkOperation, this.downloadOperation])
       this.assertLive()
       this.release = { kind: 'none' }
       this.cancellation = undefined
       try { await this.discard(this.updater) } catch (error) {
-        this.suspendConfiguration('desktop update: could not retire the previous update', 'cleanup')
+        this.suspendConfiguration('desktop update: could not retire the previous update', 'cleanup') // ← Nettoyage de l'ancienne cible échoué.
         throw error
       }
       this.channel = channel

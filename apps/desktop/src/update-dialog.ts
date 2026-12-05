@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-dialog.ts
+ * RÔLE : Affiche les boîtes de dialogue de confirmation de mise à jour depuis le processus principal.
+ * EN CLAIR : C'est l'interface de demande de permission pour installer une mise à jour. Le dialogue est
+ *            créé par le processus principal (pas par une page Web) et l'utilisateur doit cliquer sur un
+ *            bouton pour autoriser l'installation. Fermer ou remplacer le dialogue n'accorde jamais la permission.
+ * ENTRÉES : Fenêtre parente, options de dialogue (titre, message, boutons, détails techniques), locale.
+ * SORTIES : Constante UPDATE_DIALOG_IPC, types UpdateDialogView/Options/Api, classe DesktopUpdateDialog.
+ * DÉPEND DE : electron (ipcMain, BrowserWindow, etc.), ./locale.ts, ./update-overlay.ts
+ * UTILISÉ PAR : Coordonnateur de mise à jour Desktop, processus principal Electron
+ * SI TU MODIFIES : Une réponse de dialogue plus ancienne doit être rejetée (vérification de révision).
+ * NE TOUCHE PAS : L'URL du document isolé (dsh-app://shell/update-dialog.html) et la vérification de l'expéditeur.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Main-owned update confirmations; closing or replacing a dialog never grants installation permission. */
 import { ipcMain, type BrowserWindow, type IpcMainInvokeEvent, type MessageBoxOptions, type MessageBoxReturnValue } from 'electron'
 import type { DesktopLocale } from './locale.ts'

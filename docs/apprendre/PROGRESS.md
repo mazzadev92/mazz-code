@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8 / 141 fichiers Tier 1), **Lot 2 fait** (2 marqueurs UI sur CSS Tier 1), **Lot 3 fait** (10 / 141 fichiers Tier 1). Total annoté : 18 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11). Total annoté : 29 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -56,10 +56,23 @@ Vérification Lot 1 : `verify-comments-only.mjs` OK (8/8), `pnpm run typecheck` 
 9. `packages/bundle/web-app/src/index.ts`
 10. `packages/bundle/web-app/src/mazz-control-proxy.ts`
 
-Vérification Lot 3 : `verify-comments-only.mjs` OK (20/20), `pnpm run typecheck` OK (5/5).
+### Lot 4 — Desktop Host-process + Updates + Welcome-backend (11 fichiers Tier 1) — **fait**
+1. `apps/desktop/src/host-process.ts`
+2. `apps/desktop/src/update-attention.ts`
+3. `apps/desktop/src/update-cleanup-log.ts`
+4. `apps/desktop/src/update-configuration.ts`
+5. `apps/desktop/src/update-coordinator.ts`
+6. `apps/desktop/src/update-dialog.ts`
+7. `apps/desktop/src/update-journal.ts`
+8. `apps/desktop/src/update-overlay.ts`
+9. `apps/desktop/src/update-presentation.ts`
+10. `apps/desktop/src/update-schedule.ts`
+11. `apps/desktop/src/welcome-backend.ts`
 
-## Fichiers restants (Tier 1 : 123 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors les 18 fichiers des Lots 1 et 3).
+Vérification Lot 4 : `verify-comments-only.mjs` OK (31/31), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 112 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 29 fichiers des Lots 1 à 4).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -67,4 +80,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (lignes 9 à 147, hors le
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 4 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `apps/desktop/src/main.ts`, `host-process.ts`, `settings.ts`, `update-*.ts` restants, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 4 - desktop principal`.
+Exécuter le **Lot 5 (Phase G)** : annoter `apps/desktop/src/main.ts` (1633 lignes, cœur du processus principal Electron) puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 5 - main.ts`.

@@ -1,3 +1,24 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/host-process.ts
+ * RÔLE : Gère le cycle de vie du processus enfant Host (Web application) sous Electron en mode Node.
+ * EN CLAIR : C'est le gestionnaire du « moteur » Web de l'application Desktop. Il lance le Host comme un
+ *            processus enfant, attend qu'il soit prêt (URL Web), gère l'authentification cookie, les
+ *            sessions de plateforme, les opérations de plugin, et l'arrêt propre (SIGTERM puis SIGKILL si besoin).
+ * ENTRÉES : Chemin de l'exécutable Electron, dossiers runtime/projet, port d'inspection optionnel,
+ *            environnement, callbacks de échec/session/opération plugin.
+ * SORTIES : Classe DesktopHostProcess avec start()/stop()/updateTasks()/inspectQuit()/resolveDragResource(),
+ *           types DesktopHostReady, DesktopHostQuitInspection, erreurs DesktopHostUncleanExitError/DesktopHostFatalError.
+ * DÉPEND DE : node:child_process, node:path, zod, ./parent-authentication.ts, ./node-environment.ts,
+ *             @deepseek-ai/dsh-deepseek-account, @deepseek-ai/dsh-plugin-manager/diagnostic
+ * UTILISÉ PAR : apps/desktop/src/main.ts (démarrage et arrêt du Host Desktop)
+ * SI TU MODIFIES : Ne pas changer la séquence d'arrêt (graceful 10s → SIGTERM 5s → SIGKILL 5s) sans
+ *                  mettre à jour les tests de fermeture propre.
+ * NE TOUCHE PAS : La validation stricte des événements IPC (isDesktopHostEvent) et le délai QUIT_INSPECTION_DEADLINE_MS.
+ * COMMENT TESTER : pnpm test
+ * PLAN : Démarrage backend Desktop (P1.5 pour le titre/fénêtre, P2 pour le Control Plane)
+ * ======================================================================
+ */
 /** Electron Node-mode child lifecycle for the shared Web application. */
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -10,40 +31,40 @@ import { parsePluginOperationRecord, type PluginOperationRecord, type PluginOper
 
 interface ReadyEvent {
   readonly type: 'ready'
-  readonly url: string
-  readonly injections?: readonly unknown[] | undefined
+  readonly url: string // ← URL Web du Host une fois prêt.
+  readonly injections?: readonly unknown[] | undefined // ← Données d'injection du Host.
 }
 
 interface FatalEvent {
   readonly type: 'fatal'
-  readonly message: string
+  readonly message: string // ← Message d'échec lisible par l'utilisateur.
   /** The Host's complete inspected error: stack, enumerable properties, cause chain. */
-  readonly diagnostic?: string
+  readonly diagnostic?: string // ← Détails techniques complets, gardés séparés du message.
 }
 
 interface PlatformSessionEvent {
   readonly type: 'platform-session'
-  readonly session: PlatformSession | null
+  readonly session: PlatformSession | null // ← Session de plateforme ou null si absente.
 }
 
 type DesktopHostEvent = ReadyEvent | FatalEvent | PlatformSessionEvent | {
   readonly type: 'starting'
-  readonly runId: PluginOperationRunId
+  readonly runId: PluginOperationRunId // ← Identifiant de l'opération de plugin en cours.
 } | { readonly type: 'shutdown-complete' } | {
   readonly type: 'file-drag-resource'
-  readonly requestId: number
-  readonly resource: { readonly path: string; readonly sha256: string; readonly size: number } | null
+  readonly requestId: number // ← Identifiant de la demande de ressource de glissement.
+  readonly resource: { readonly path: string; readonly sha256: string; readonly size: number } | null // ← Fichier local autorisé ou null.
   readonly error?: string
 } | {
   readonly type: 'update-tasks'
-  readonly requestId: number
-  readonly active: boolean
+  readonly requestId: number // ← Identifiant de la demande de mise à jour.
+  readonly active: boolean // ← Tâches actives présentes.
   readonly error?: string
 } | {
   readonly type: 'quit-inspection'
-  readonly requestId: number
-  readonly activeTasks: boolean
-  readonly scheduledTasks: boolean
+  readonly requestId: number // ← Identifiant de la demande d'inspection de sortie.
+  readonly activeTasks: boolean // ← Tâches actives qui bloqueraient la sortie.
+  readonly scheduledTasks: boolean // ← Rappels armés qui bloqueraient la sortie.
   readonly error?: string
 }
 

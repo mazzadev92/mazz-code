@@ -2,11 +2,11 @@
 
 Ce document suit la progression de l'annotation pédagogique du dépôt.
 
-## État actuel (après Lot 3)
+## État actuel (après Lot 4)
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 18 | 0 | 123 | 12,8 % |
+| **Tier 1** (chemin critique) | 141 | 29 | 0 | 112 | 20,6 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -36,3 +36,16 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 18. `apps/desktop/src/backend-controller.ts`
 19. `packages/bundle/web-app/src/index.ts`
 20. `packages/bundle/web-app/src/mazz-control-proxy.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 4 (Desktop Host-process + Updates + Welcome-backend)
+21. `apps/desktop/src/host-process.ts`
+22. `apps/desktop/src/update-attention.ts`
+23. `apps/desktop/src/update-cleanup-log.ts`
+24. `apps/desktop/src/update-configuration.ts`
+25. `apps/desktop/src/update-coordinator.ts`
+26. `apps/desktop/src/update-dialog.ts`
+27. `apps/desktop/src/update-journal.ts`
+28. `apps/desktop/src/update-overlay.ts`
+29. `apps/desktop/src/update-presentation.ts`
+30. `apps/desktop/src/update-schedule.ts`
+31. `apps/desktop/src/welcome-backend.ts`

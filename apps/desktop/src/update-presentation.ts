@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : apps/desktop/src/update-presentation.ts
+ * RÔLE : Transforme l'état interne de mise à jour en contenu affiché par l'UI localisée.
+ * EN CLAIR : C'est le traducteur d'état : il prend l'état technique de mise à jour (en cours, erreur, disponible)
+ *            et produit un résumé sémantique sans diagnostics bruts, pour l'afficher dans l'UI.
+ * ENTRÉES : État de mise à jour (DesktopUpdateState), messages de locale.
+ * SORTIES : Fonctions desktopUpdateFailureKind(), desktopUpdateErrorSummary(), presentDesktopUpdate().
+ * DÉPEND DE : ./ipc.ts, ./locale.ts
+ * UTILISÉ PAR : Écrans de réglages de mise à jour, indicateurs de statut Web
+ * SI TU MODIFIES : Ne jamais inclure de diagnostics bruts ou d'URL dans le contenu présenté.
+ * NE TOUCHE PAS : La regex de classification des échecs réseau (NETWORK_FAILURE).
+ * COMMENT TESTER : pnpm test
+ * PLAN : Mise à jour Desktop (P2 : pointer vers MAZZ ou désactiver proprement)
+ * ======================================================================
+ */
 /** Semantic content for the Web-localized optional Desktop status indicator. */
 import type { DesktopUpdateFailureKind, DesktopUpdatePresentation, DesktopUpdateState } from './ipc.ts'
 import type { DesktopMessages } from './locale.ts'
