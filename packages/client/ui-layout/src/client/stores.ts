@@ -1,5 +1,21 @@
 /**
- * Root-owned frame measurement, panel preferences, and presentation reports.
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/stores.ts
+ * RÔLE : Store de mesure du cadre, préférences de panneaux et rapports de présentation.
+ * EN CLAIR : C'est la mémoire de la mise en page. Il stocke la largeur de la barre latérale,
+ *            l'état du panneau droit, les dimensions du cadre, et les préférences qui survivent
+ *            aux redimensionnements et fermetures.
+ * ENTRÉES : Constantes de colonnes (./columns.ts), type MainPanelId (./service.ts).
+ * SORTIES : Fonction createLayoutStore(), types LayoutState, LayoutInfo, LayoutActions.
+ * DÉPEND DE : @deepseek-ai/dsh-client-store, ./columns.ts, ./service.ts
+ * UTILISÉ PAR : index.ts, AppFrame.tsx, service.ts
+ * SI TU MODIFIES : Toute nouvelle action doit être ajoutée au type LayoutActions et à la liste d'actions.
+ * NE TOUCHE PAS : Les noms d'actions existants (selectPanel, setSidebar, toggleSidebar, etc.).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Root-owned frame measurement, panel preferences, and presentation reports.
  * The registration supplies a fresh store and binds its actions to ctx.layout.
  */
 import { defineStore, type EngineStoreHandle } from '@deepseek-ai/dsh-client-store'

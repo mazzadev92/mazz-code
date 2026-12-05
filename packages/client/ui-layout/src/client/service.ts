@@ -1,5 +1,21 @@
 /**
- * LayoutController: the cross-plugin panel-action face behind ctx.layout.
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/service.ts
+ * RÔLE : Contrôleur de mise en page (ctx.layout) - actions transversales pour les panneaux.
+ * EN CLAIR : C'est l'interface que les autres paquets UI utilisent pour sélectionner un panneau
+ *            central, basculer la barre latérale, ou ouvrir/fermer le panneau droit. Toutes les
+ *            écritures passent par le store de mise en page déclaré.
+ * ENTRÉES : Actions du store, vérificateur d'enregistrement de panneau, source de sélection du panneau.
+ * SORTIES : Types MainPanelId, PanelInfo, PanelActions, ILayout ; classe LayoutController.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-slots, @deepseek-ai/dsh-brand, ./stores.ts
+ * UTILISÉ PAR : index.ts, autres paquets UI via ctx.layout
+ * SI TU MODIFIES : Toute nouvelle action doit être ajoutée au type LayoutActions dans stores.ts.
+ * NE TOUCHE PAS : L'interface ILayout (contrat public de ctx.layout).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** LayoutController: the cross-plugin panel-action face behind ctx.layout.
  * Panel geometry and main-panel selection live in the root layout store;
  * the current-session selection lives with the runtime sessions service, and
  * the per-session active view dissolved into ui-conversation's session store

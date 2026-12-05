@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/shortcut-locales.ts
+ * RÔLE : Libellés des raccourcis clavier de mise en page (basculer la barre latérale).
+ * EN CLAIR : C'est le dictionnaire de traduction pour le raccourci "Toggle left sidebar".
+ *            Chaque langue a sa propre entrée, vérifiée contre les clés anglaises.
+ * ENTRÉES : Aucune (constantes de chaînes).
+ * SORTIES : Objets zh, en, ja, es, fr, de, ru, pt avec le libellé "toggle".
+ * DÉPEND DE : aucune
+ * UTILISÉ PAR : index.ts (enregistrement des libellés de raccourcis)
+ * SI TU MODIFIES : Toute nouvelle langue doit respecter la structure Record<keyof typeof en, string>.
+ * NE TOUCHE PAS : La clé 'toggle' partagée par tous les dictionnaires.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 /** Layout command labels. */
 export const zh = { toggle: '展开／收起左侧栏' }
 /** English labels for the same layout commands. */

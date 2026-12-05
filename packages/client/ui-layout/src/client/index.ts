@@ -1,5 +1,22 @@
 /**
- * Layout plugin, browser half: one register() call contributes AppFrame into
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/index.ts
+ * RÔLE : Point d'entrée du plugin de mise en page - enregistre AppFrame dans le slot 'root'.
+ * EN CLAIR : C'est l'assembleur du plugin UI de mise en page. Il déclare le cadre principal
+ *            ('root'), ses emplacements enfants (sidebar, main, rightbar, etc.), le store de
+ *            mise en page, le service de contrôle (ctx.layout), et le présentateur de thème.
+ * ENTRÉES : Contexte Cordis client, tous les modules locaux (AppFrame, stores, service, etc.).
+ * SORTIES : Fonction apply(), exports de types (LayoutController, ILayout, MainPanelId, PanelInfo).
+ * DÉPEND DE : @deepseek-ai/cordis, @deepseek-ai/dsh-client-ui-slots, tous les modules locaux
+ * UTILISÉ PAR : Cordis Loader (chargement du plugin ui-layout)
+ * SI TU MODIFIES : Toute modification des noms de slots doit être répercutée dans SlotMap et
+ *                  les paquets qui consomment ces slots.
+ * NE TOUCHE PAS : La déclaration des slots enfants (déclaration = autorité de rendu exclusive).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Layout plugin, browser half: one register() call contributes AppFrame into
  * the runtime's built-in 'root' slot and, in the same breath, declares the
  * child slots (declaration = exclusive render authority), seats the
  * layout store (panel geometry), and wires the panel-action service face.

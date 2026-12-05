@@ -6,7 +6,7 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 30 | 0 | 111 | 21,3 % |
+| **Tier 1** (chemin critique) | 141 | 38 | 0 | 103 | 27,0 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -52,3 +52,13 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 
 ## Fichiers Tier 1 annotés dans le Lot 5 (main.ts)
 32. `apps/desktop/src/main.ts`
+
+## Fichiers Tier 1 annotés dans le Lot 6 (UI layout)
+33. `packages/client/ui-layout/src/client/AppFrame.tsx`
+34. `packages/client/ui-layout/src/client/AppFrame.module.css`
+35. `packages/client/ui-layout/src/client/columns.ts`
+36. `packages/client/ui-layout/src/client/service.ts`
+37. `packages/client/ui-layout/src/client/stores.ts`
+38. `packages/client/ui-layout/src/client/theme-presenter.ts`
+39. `packages/client/ui-layout/src/client/shortcut-locales.ts`
+40. `packages/client/ui-layout/src/client/index.ts`

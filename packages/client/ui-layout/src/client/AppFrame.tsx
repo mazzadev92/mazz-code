@@ -1,18 +1,20 @@
 /**
- * Three-column shell frame, registered into the built-in 'root' slot (the web
- * shell renders only 'root'). Owns the grid tracks (sidebar | center |
- * rightbar), the drag handles (pointer capture + rAF throttle), the column
- * solve (columns.ts), and the child-slot render decisions: the sidebar slot
- * receives live parameters from that solve. The root-scoped main slot selects
- * the Conversation or a global panel. Each column occupant owns its Session
- * binding and reports the geometry it needs.
- *
- * The right column is a track, not a box: its occupant draws its panel anchored
- * to the frame's right edge at the resolved normal width, and the
- * track only decides whether the centre makes room for it. The occupant reports
- * shown/track/fullscreen through `ctx.layout`; fullscreen keeps the reported
- * track but hides the outer resize handle. Everything arrives through the framework
- * shares — zero cordis or framework imports, zero self-made hooks.
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/AppFrame.tsx
+ * RÔLE : Cadre à trois colonnes de l'application (sidebar | centre | rightbar).
+ * EN CLAIR : C'est la structure principale de l'interface. Elle divise l'écran en trois colonnes
+ *            (barre latérale gauche, contenu central, barre latérale droite) avec des poignées
+ *            de redimensionnement. Chaque colonne est un "slot" qu'un autre paquet UI peut remplir.
+ * ENTRÉES : Props du runtime (slots, store, locale), gestionnaire de mise en page, données de session.
+ * SORTIES : Composant React AppFrame qui rend le cadre trois colonnes avec poignées de glisser.
+ * DÉPEND DE : react, ./columns.ts, ./DocumentTitle.tsx, ./stores.ts, ./AppFrame.module.css
+ * UTILISÉ PAR : index.ts (enregistrement du plugin de mise en page)
+ * SI TU MODIFIES : Ne pas changer les noms de slots ('sidebar', 'main', 'rightbar', etc.) sans
+ *                  mettre à jour index.ts et les paquets qui les consomment.
+ * NE TOUCHE PAS : La logique de grille (computeColumns) et les poignées de glisser (DragHandle).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'

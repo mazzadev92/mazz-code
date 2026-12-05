@@ -1,5 +1,20 @@
 /**
- * Normal column geometry: the right column shrinks, then loses its track,
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/columns.ts
+ * RÔLE : Calcule les largeurs des trois colonnes (sidebar, centre, rightbar).
+ * EN CLAIR : C'est le solveur de géométrie. Il décide combien de place chaque colonne occupe
+ *            selon la largeur de l'écran, les préférences de l'utilisateur et les contraintes minimales.
+ * ENTRÉES : Largeur du viewport, préférence de largeur de sidebar, préférence de largeur de rightbar.
+ * SORTIES : Interface Columns, constantes (CENTER_MIN, SIDEBAR_*, RIGHTBAR_*), fonctions clampWidth() et computeColumns().
+ * DÉPEND DE : aucune (pur calcul)
+ * UTILISÉ PAR : AppFrame.tsx, stores.ts
+ * SI TU MODIFIES : Ne pas descendre en dessous de CENTER_MIN pour le centre quand le rightbar est ouvert.
+ * NE TOUCHE PAS : Les valeurs des constantes de largeur (SIDEBAR_MIN, SIDEBAR_MAX, etc.).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Normal column geometry: the right column shrinks, then loses its track,
  * before the center drops below its minimum. The sidebar never concedes here;
  * AppFrame supplies its effective preference after responsive collapse.
  */

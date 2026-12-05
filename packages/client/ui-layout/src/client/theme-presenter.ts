@@ -1,5 +1,21 @@
 /**
- * Global theme DOM applier: projects the resolved ThemeSnapshot onto the
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/theme-presenter.ts
+ * RÔLE : Appliqueur de thème global - projette le snapshot de thème sur le document.
+ * EN CLAIR : C'est le peintre de l'interface. Il applique le thème choisi (clair/sombre/système)
+ *            à la page HTML : couleurs, polices, taille de texte, et méta-couleur du navigateur.
+ *            Il n'utilise pas React, seulement des écritures DOM pures.
+ * ENTRÉES : Thème snapshot (ThemeSnapshot depuis @deepseek-ai/dsh-client-ui-theme/client).
+ * SORTIES : Classe ThemePresenter avec start()/apply()/dispose(), constantes DARK_ATTRIBUTE etc.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme/client
+ * UTILISÉ PAR : index.ts (effet de présentation du thème)
+ * SI TU MODIFIES : Le presenter ne doit retirer que ce qu'il a lui-même écrit (pas d'attributs étrangers).
+ * NE TOUCHE PAS : Les noms de variables CSS (--dsh-content-font-size, etc.) et attributs (data-ds-dark-theme).
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
+/** Global theme DOM applier: projects the resolved ThemeSnapshot onto the
  * document — `html { color-scheme }` for native UA chrome (scrollbars, form
  * controls), `body[data-ds-dark-theme]` for the token palette, the active
  * theme's alias-token overrides as inline CSS variables on body, the content

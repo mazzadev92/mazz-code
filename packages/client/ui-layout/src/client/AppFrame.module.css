@@ -1,3 +1,20 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-layout/src/client/AppFrame.module.css
+ * RÔLE : Styles du cadre trois colonnes (AppFrame).
+ * EN CLAIR : C'est la feuille de style du cadre principal. Elle définit l'apparence du conteneur
+ *            grid, des colonnes, des poignées de redimensionnement, et des adaptations par plateforme
+ *            (macOS vibrancy, Windows caption, mode tiroir).
+ * ENTRÉES : Aucune (fichier de styles CSS Modules).
+ * SORTIES : Classes CSS (.frame, .sidebarCol, .centerCol, .handle, .leadingSeat, etc.).
+ * DÉPEND DE : variables de design ui-theme (--dsw-*, --dsh-*)
+ * UTILISÉ PAR : AppFrame.tsx (via import css)
+ * SI TU MODIFIES : Ne pas changer les noms de classes sans mettre à jour AppFrame.tsx.
+ * NE TOUCHE PAS : Les variables de design (--dsw-*, --dsh-*) définies dans ui-theme.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets)
+ * ======================================================================
+ */
 .frame {
   position: relative; /* anchors the drag handles, which straddle column borders */
   display: grid;
