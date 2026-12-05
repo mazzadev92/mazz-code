@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/core/agent-loop/src/index.ts
+ * RÔLE : Plugin concret du cycle agent — création, publication, arrêt ordonné.
+ * EN CLAIR : C'est le point d'entrée principal du paquet agent-loop. Il enregistre le plugin auprès de Cordis, crée des agents
+ * avec scope, et gère leur arrêt ordonné.
+ * ENTRÉES : Contexte Cordis, registres agent/session.
+ * SORTIES : Fonction apply(), constante inject, exports de types.
+ * DÉPEND DE : @deepseek-ai/cordis, modules locaux (agent, assistant-stream, inbox, etc.)
+ * UTILISÉ PAR : Cordis Loader, tous les consommateurs du cycle agent
+ * SI TU MODIFIES : Tout nouveau registre agent doit être déclaré ici ET dans le manifeste du paquet.
+ * NE TOUCHE PAS : L'arrêt ordonné est critique pour éviter les fuites d'agents.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
+/**
  * Concrete agent-loop plugin: creates scoped ReactLoopAgents, publishes them
  * through the agent/session registries, and owns their ordered teardown.
  *

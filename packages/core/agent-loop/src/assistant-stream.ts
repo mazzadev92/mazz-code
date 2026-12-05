@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/core/agent-loop/src/assistant-stream.ts
+ * RÔLE : Encadrement de tentative assistant local au processus et accumulation de flux durable.
+ * EN CLAIR : C'est le gestionnaire de flux assistant. Il encadre une tentative assistant, accumule le flux de manière durable,
+ * et gère les transitions entre les états de flux.
+ * ENTRÉES : Événements de flux assistant, état de tentative.
+ * SORTIES : Classe AssistantStreamAccumulator, types d'état de flux.
+ * DÉPEND DE : @deepseek-ai/dsh-brand, modules locaux du agent-loop
+ * UTILISÉ PAR : index.ts, runtime du cycle agent
+ * SI TU MODIFIES : L'accumulation durable doit survivre aux rechargements de session.
+ * NE TOUCHE PAS : L'identité de marque (brandString) est importée de @deepseek-ai/dsh-brand.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
 /** Process-local assistant attempt framing and durable stream accumulation. */
 
 import { brandString } from '@deepseek-ai/dsh-brand'

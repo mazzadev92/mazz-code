@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-brand-official/src/client/MazzHero3D.module.css
+ * RÔLE : Styles neutres de mise en page pour la couche 3D héro.
+ * EN CLAIR : C'est la feuille de style de la couche 3D héro. Elle définit le conteneur .layer en flex contents pour que le corps
+ * défilant reste un élément flex direct du corps de la Conversation.
+ * ENTRÉES : Aucune (classes CSS uniquement).
+ * SORTIES : Classe CSS : .layer.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme (variables --dsw-*)
+ * UTILISÉ PAR : MazzHero3D.tsx
+ * SI TU MODIFIES : Ne pas changer le nom de la classe .layer sans mettre à jour MazzHero3D.tsx.
+ * NE TOUCHE PAS : La propriété display: contents rend le conteneur invisible pour le layout.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, emblème 3D)
+ * ======================================================================
+ */
 /* Layout-neutral: the wrapped scroll body stays a direct flex item of the Conversation body. */
 .layer {
   display: contents;

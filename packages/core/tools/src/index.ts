@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/core/tools/src/index.ts
+ * RÔLE : Définitions d'outils et répartition scopée vers les exécuteurs détenus par les plugins.
+ * EN CLAIR : C'est le registre d'outils. Il définit les schémas d'outils et répartit les appels vers les exécuteurs détenus par
+ * les plugins, avec un système de scopes pour l'isolation.
+ * ENTRÉES : Définitions d'outils, scopes, exécuteurs de plugins.
+ * SORTIES : Classe ToolRegistry, fonctions d'enregistrement et d'appel d'outil.
+ * DÉPEND DE : @deepseek-ai/cordis, @deepseek-ai/schemastery, @deepseek-ai/dsh-scope
+ * UTILISÉ PAR : agent-loop, exécuteurs d'outils de plugins
+ * SI TU MODIFIES : Tout nouvel outil doit être enregistré avec un schéma valide et un exécuteur.
+ * NE TOUCHE PAS : Les scopes assurent l'isolation entre les exécutions d'outils.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
 /** Tool definitions and scoped dispatch to plugin-owned executors. @module */
 import { Context, Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'

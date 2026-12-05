@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/core/agent-loop/src/runtime-context.ts
+ * RÔLE : État d'admission durable pour l'invite système du cycle et contexte d'exécution.
+ * EN CLAIR : C'est le gestionnaire du contexte d'exécution. Il gère l'état d'admission pour l'invite système du cycle (nœud de
+ * surface 0 et mises à jour dans l'historique) et le rappel de cadre d'exécution.
+ * ENTRÉES : Registre d'invite, contributions nommées, état d'admission.
+ * SORTIES : Classe RuntimeContext, fonctions de gestion du rappel.
+ * DÉPEND DE : @deepseek-ai/dsh-session, modules locaux du agent-loop
+ * UTILISÉ PAR : index.ts, système d'invite
+ * SI TU MODIFIES : Le rappel de cadre d'exécution doit être cohérent avec les contributions de l'invite.
+ * NE TOUCHE PAS : Le registre d'invite fournit les contributions nommées.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
+/**
  * Durable admission state for the loop-owned system prompt (surface node 0 and
  * in-history updates) and runtime context. The prompt registry supplies named
  * contributions; this module owns runtime reminder framing and supersession.

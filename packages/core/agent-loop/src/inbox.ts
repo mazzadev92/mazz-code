@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/core/agent-loop/src/inbox.ts
+ * RÔLE : Projection durable de la boîte de réception d'agent et façade de commande du pilote.
+ * EN CLAIR : C'est la boîte de réception de l'agent. Elle projette durablement la boîte de réception et fournit une façade de
+ * commande pour le pilote du cycle agent.
+ * ENTRÉES : Événements de session, commandes d'agent.
+ * SORTIES : Classe InboxProjection, fonctions de commande.
+ * DÉPEND DE : @deepseek-ai/dsh-session, @deepseek-ai/dsh-agent-loop (modules locaux)
+ * UTILISÉ PAR : agent.ts, index.ts
+ * SI TU MODIFIES : La projection durable ne doit jamais perdre d'événements de session.
+ * NE TOUCHE PAS : Le journal de session est la source de vérité.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
+/**
  * Driver-owned durable agent inbox projection and command facade.
  *
  * @module @deepseek-ai/dsh-agent-loop/inbox

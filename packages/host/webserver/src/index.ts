@@ -1,4 +1,21 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/host/webserver/src/index.ts
+ * RÔLE : Enregistrement de routes node:http/https avec gzip et injection d'index.
+ * EN CLAIR : C'est le serveur web de l'hôte. Il enregistre des routes HTTP/HTTPS, supporte la compression gzip, injecte du
+ * contenu dans l'index HTML, et fournit un siège de repli. Il ne sert pas de fichiers ; l'application composante
+ * possède la serving de dist.
+ * ENTRÉES : Requêtes HTTP/HTTPS, certificats TLS, contenu d'index.
+ * SORTIES : Fonction d'enregistrement de routes, serveur HTTP/HTTPS.
+ * DÉPEND DE : node:http, node:https, node:zlib (gzip), modules locaux
+ * UTILISÉ PAR : Electron (file:// plus IPC), applications composantes
+ * SI TU MODIFIES : Ne pas ajouter de serving de fichiers ici ; c'est à l'application composante.
+ * NE TOUCHE PAS : Le serveur ne sert pas de fichiers statiques ; l'application composante gère le dist.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 6 (serveur web hôte)
+ * ======================================================================
+ */
+/**
  * @deepseek-ai/dsh-host-webserver — node:http route registration — node:https
  * when `tls` names a certificate and key — with optional gzip, index injection
  * for the Peer a page speaks for, and one fallback seat. It serves no files;

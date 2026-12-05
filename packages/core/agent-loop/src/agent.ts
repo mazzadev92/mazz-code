@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/core/agent-loop/src/agent.ts
+ * RÔLE : Pilote Agent par défaut sur les tours en file et les entrées à la frontière de pas.
+ * EN CLAIR : C'est le pilote principal du cycle agent. Chaque requête est dérivée du journal de session. Il gère l'exécution des
+ * tours, les limites d'appels d'outils parallèles, et le cycle de vie des agents.
+ * ENTRÉES : Requêtes de session, journal de session, configuration de l'agent.
+ * SORTIES : Classe AgentDriver, fonctions pour créer et gérer des agents.
+ * DÉPEND DE : @deepseek-ai/dsh-session, @deepseek-ai/dsh-agent-loop (modules locaux)
+ * UTILISÉ PAR : index.ts, autres paquets via le registre agent/session
+ * SI TU MODIFIES : Ne pas changer la limite d'appels d'outils parallèles sans mettre à jour les tests de performance.
+ * NE TOUCHE PAS : Le journal de session est la source de vérité pour toutes les requêtes.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
+/**
  * Default Agent driver over queued turns and step-boundary input. Every request
  * is derived from the session log.
  * @module dsh-agent-loop/agent

@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/core/system-prompt/src/index.ts
+ * RÔLE : Registre des sections ordonnées d'invite système, contexte dynamique, schémas d'outils et variables d'invite.
+ * EN CLAIR : C'est le registre d'invite système. Il gère les sections d'invite ordonnées, le contexte dynamique, les schémas
+ * d'outils et les variables d'invite pour le cycle agent.
+ * ENTRÉES : Sections d'invite, contexte dynamique, schémas d'outils.
+ * SORTIES : Classe SystemPromptRegistry, fonctions d'enregistrement et de récupération.
+ * DÉPEND DE : @deepseek-ai/cordis, @deepseek-ai/dsh-scope, modules locaux
+ * UTILISÉ PAR : agent-loop, autres paquets via le registre d'invite
+ * SI TU MODIFIES : Toute nouvelle section d'invite doit être enregistrée ici ET dans la configuration.
+ * NE TOUCHE PAS : L'ordre des sections détermine la priorité d'affichage dans l'invite.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 5 (cycle agent)
+ * ======================================================================
+ */
+/**
  * Registry for ordered system sections, dynamic context, tool schemas, and prompt variables.
  *
  * @module @deepseek-ai/dsh-system-prompt

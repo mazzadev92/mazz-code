@@ -1,3 +1,19 @@
+/*
+ * ======================================================================
+ * FICHIER : packages/client/ui-brand-official/src/client/Brand.module.css
+ * RÔLE : Styles de la marque officielle — wordmark et logo.
+ * EN CLAIR : C'est la feuille de style du logotype MAZZ Code. Elle définit le conteneur wordmark en flex inline, l'alignement et
+ * l'espacement entre le symbole et le texte.
+ * ENTRÉES : Aucune (classes CSS uniquement).
+ * SORTIES : Classes CSS : .wordmark.
+ * DÉPEND DE : @deepseek-ai/dsh-client-ui-theme (variables --dsw-*)
+ * UTILISÉ PAR : Brand.tsx
+ * SI TU MODIFIES : Ne pas changer les noms de classes sans mettre à jour Brand.tsx.
+ * NE TOUCHE PAS : Les variables de design --dsw-* définies dans ui-theme.
+ * COMMENT TESTER : pnpm run test:gui (vérification visuelle)
+ * PLAN : Phase 4 (coque trois volets, marque)
+ * ======================================================================
+ */
 .wordmark {
   display: inline-flex;
   align-items: center;

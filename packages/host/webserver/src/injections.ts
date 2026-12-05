@@ -1,4 +1,20 @@
 /**
+ * ======================================================================
+ * FICHIER : packages/host/webserver/src/injections.ts
+ * RÔLE : Injections d'index structurées : lignes typées au HTML de boot.
+ * EN CLAIR : C'est le gestionnaire d'injections d'index. Les plugins contribuent des lignes typées au HTML de boot. Les lignes
+ * sont des données JSON sérialisables car une seule table alimente deux renderers.
+ * ENTRÉES : Données d'injection, lignes de boot HTML.
+ * SORTIES : Classe IndexInjections, fonctions d'ajout et de rendu.
+ * DÉPEND DE : @deepseek-ai/cordis, modules locaux du webserver
+ * UTILISÉ PAR : plugins contribuant au HTML de boot, renderers servis et pair
+ * SI TU MODIFIES : Toutes les lignes doivent être JSON sérialisables.
+ * NE TOUCHE PAS : Une seule table alimente deux renderers : le formulaire servi et le texte index.html.
+ * COMMENT TESTER : pnpm run test
+ * PLAN : Phase 6 (serveur web hôte)
+ * ======================================================================
+ */
+/**
  * Structured index injections: the typed rows plugins contribute to the boot
  * HTML instead of raw `tapIndex` string transforms. Rows are pure
  * JSON-serializable data because one table feeds two renderers: the served

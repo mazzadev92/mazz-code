@@ -23,7 +23,7 @@ Ports `3080` et `7070` : libres lors de la vérification initiale.
 | **D** | Cartes d'architecture et README paquets | **fait** | `00` à `03`, `dep-graph.mjs` (388 paquets), 114 `README`/`LISEZ-MOI-MAZZ.md`. |
 | **E** | Glossaire, recettes et guide d'erreurs | **fait** | `GLOSSAIRE.md`, `COMMENT-FAIRE.md`, `JE-VEUX-MODIFIER.md` (42 entrées), `LIRE-UNE-ERREUR.md` (15 erreurs). |
 | **F** | Parcours de travail à la main et marqueurs | **fait (P0-P1 complets, P2-P9 planifiés)** | `PARCOURS/P0`, `P1`, `P2-A-P9-PLAN.md`, `MARQUEURS.md`. |
-| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme). Total annoté : 77 / 141. |
+| **G** | Annotation du code par lots (Tier 1 puis Tier 2) | **en cours** | **Lot 1 fait** (8), **Lot 2 fait** (2 marqueurs UI CSS), **Lot 3 fait** (10), **Lot 4 fait** (11), **Lot 5 fait** (1 - main.ts), **Lot 6 fait** (8 - UI layout), **Lot 7 fait** (10 - UI sidebar), **Lot 8 fait** (18 - UI sidebar-right), **Lot 9 fait** (11 - settings/workspace/theme), **Lot 10 fait** (17 - brand-official, agent-loop, system-prompt, tools, webserver). Total annoté : 94 / 141. |
 | **H** | Contrôle qualité final et guide de démarrage | **partiel** | `COUVERTURE.md`, `LIRE-EN-PREMIER.md`, `PROBLEMES-OBSERVES.md`, `QUESTIONS-OUVERTES.md` créés ; à finaliser après Phase G. |
 
 ## Lots d'annotation (Phase G)
@@ -134,8 +134,29 @@ Vérification Lot 8 : `verify-comments-only.mjs` OK (68/68), `pnpm run typecheck
 
 Vérification Lot 9 : `verify-comments-only.mjs` OK (79/79), `pnpm run typecheck` OK (5/5).
 
-## Fichiers restants (Tier 1 : 64 restants / 141)
-Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 77 fichiers des Lots 1 à 9).
+### Lot 10 — Brand-official, agent-loop, system-prompt, tools, webserver (17 fichiers Tier 1) — **fait**
+79. `packages/client/ui-brand-official/src/client/Brand.module.css`
+80. `packages/client/ui-brand-official/src/client/hero3d-renderer.ts`
+81. `packages/client/ui-brand-official/src/client/index.ts`
+82. `packages/client/ui-brand-official/src/client/MazzHero3D.module.css`
+83. `packages/client/ui-brand-official/src/client/MazzHero3D.tsx`
+84. `packages/client/ui-brand-official/src/css-modules.d.ts`
+85. `packages/client/ui-brand-official/src/index.ts`
+86. `packages/core/agent-loop/src/agent.ts`
+87. `packages/core/agent-loop/src/assistant-stream.ts`
+88. `packages/core/agent-loop/src/constants.ts`
+89. `packages/core/agent-loop/src/inbox.ts`
+90. `packages/core/agent-loop/src/index.ts`
+91. `packages/core/agent-loop/src/runtime-context.ts`
+92. `packages/core/system-prompt/src/index.ts`
+93. `packages/core/tools/src/index.ts`
+94. `packages/host/webserver/src/index.ts`
+95. `packages/host/webserver/src/injections.ts`
+
+Vérification Lot 10 : `verify-comments-only.mjs` OK (96/96), `pnpm run typecheck` OK (5/5).
+
+## Fichiers restants (Tier 1 : 47 restants / 141)
+Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 94 fichiers des Lots 1 à 10).
 
 ## Fichiers en ANNOTATION PARTIELLE
 
@@ -143,4 +164,4 @@ Voir la liste complète dans `docs/apprendre/TIER1.md` (hors les 77 fichiers des
 
 ## PROCHAINE ACTION
 
-Exécuter le **Lot 10 (Phase G)** : annoter 10 à 15 fichiers Tier 1 restants parmi `packages/client/ui-brand-official/`, `packages/core/agent-loop/`, `packages/core/system-prompt/`, `packages/core/tools/`, puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 10 - UI brand-official et core`.
+Exécuter le **Lot 11 (Phase G)** : annoter `packages/client/ui-sidebar-right/` restants (tab-domain.ts, tab-info.ts, tab-inventory.ts, tab-registry.ts, tabs/guide/*, ExpandButton.module.css, SidebarRight.module.css — 12 fichiers), puis lancer `verify-comments-only.mjs` + `typecheck` et commiter `docs(annot): lot 11 - UI sidebar-right restants`.

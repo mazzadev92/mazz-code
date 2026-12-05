@@ -1,3 +1,20 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-brand-official/src/client/MazzHero3D.tsx
+ * RÔLE : Couche cadre d'accueil — emblème 3D mat MAZZ ÆNGENIUM au-dessus du compositeur héros vide.
+ * EN CLAIR : C'est le composant React de l'emblème 3D de la page d'accueil. Il rend l'emblème 3D MAZZ ÆNGENIUM au-dessus du
+ * compositeur héros vide, avec gestion du cycle de vie WebGL et des événements de souris.
+ * ENTRÉES : Props du propriétaire de cadre héros (HeroFrameOwnerProps).
+ * SORTIES : Composant React MazzHero3D qui rend la scène 3D.
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-primitives (FishLogo), @deepseek-ai/dsh-client-ui-conversation/client,
+ * ./hero3d-renderer.ts, ./MazzHero3D.module.css
+ * UTILISÉ PAR : index.ts (enregistrement dans conversation.hero.frame slot)
+ * SI TU MODIFIES : L'emblème FishLogo est un identifiant hérité du produit d'origine.
+ * NE TOUCHE PAS : Le contexte WebGL et le chargeur de modèle sont gérés par hero3d-renderer.ts.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, emblème 3D)
+ * ======================================================================
+ */
 /** Home frame layer: a matte studio 3D MAZZ ÆNGENIUM emblem above the blank hero composer. */
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { FishLogo } from '@deepseek-ai/dsh-client-ui-primitives'

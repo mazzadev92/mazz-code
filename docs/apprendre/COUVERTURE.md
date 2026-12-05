@@ -2,11 +2,11 @@
 
 Ce document suit la progression de l'annotation pédagogique du dépôt.
 
-## État actuel (après Lot 4)
+## État actuel (après Lot 10)
 
 | Tier | Total fichiers | Annotés | En cours / partiels | Restants | Pourcentage |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Tier 1** (chemin critique) | 141 | 77 | 0 | 64 | 54,6 % |
+| **Tier 1** (chemin critique) | 141 | 95 | 0 | 46 | 67,4 % |
 | **Tier 2** (source standard) | 11 984 | 0 | 0 | 11 984 | 0,0 % |
 | **Tier 3** (fiches externes) | 17 903 | — | — | — | Couvert par `docs/apprendre/fiches/TIER3-GROUPES.md` |
 | **Tier X** (exclus / secrets) | 501 | — | — | — | Jamais touché (règles 0.2 et 0.4) |
@@ -106,3 +106,22 @@ Ce document suit la progression de l'annotation pédagogique du dépôt.
 76. `packages/client/ui-theme/src/styles/onboarding.css`
 77. `packages/client/ui-theme/src/styles/scrollbar.css`
 78. `packages/client/ui-theme/src/styles/shiki.css`
+
+## Fichiers Tier 1 annotés dans le Lot 10 (Brand-official, agent-loop, system-prompt, tools, webserver)
+79. `packages/client/ui-brand-official/src/client/Brand.module.css`
+80. `packages/client/ui-brand-official/src/client/hero3d-renderer.ts`
+81. `packages/client/ui-brand-official/src/client/index.ts`
+82. `packages/client/ui-brand-official/src/client/MazzHero3D.module.css`
+83. `packages/client/ui-brand-official/src/client/MazzHero3D.tsx`
+84. `packages/client/ui-brand-official/src/css-modules.d.ts`
+85. `packages/client/ui-brand-official/src/index.ts`
+86. `packages/core/agent-loop/src/agent.ts`
+87. `packages/core/agent-loop/src/assistant-stream.ts`
+88. `packages/core/agent-loop/src/constants.ts`
+89. `packages/core/agent-loop/src/inbox.ts`
+90. `packages/core/agent-loop/src/index.ts`
+91. `packages/core/agent-loop/src/runtime-context.ts`
+92. `packages/core/system-prompt/src/index.ts`
+93. `packages/core/tools/src/index.ts`
+94. `packages/host/webserver/src/index.ts`
+95. `packages/host/webserver/src/injections.ts`

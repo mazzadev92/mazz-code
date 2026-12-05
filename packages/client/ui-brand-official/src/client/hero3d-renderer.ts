@@ -1,3 +1,19 @@
+/**
+ * ======================================================================
+ * FICHIER : packages/client/ui-brand-official/src/client/hero3d-renderer.ts
+ * RÔLE : Rendu WebGL studio mat pour l'emblème 3D de la page d'accueil.
+ * EN CLAIR : C'est le moteur de rendu 3D WebGL pour l'emblème MAZZ ÆNGENIUM sur la page d'accueil. Il charge un modèle GLTF,
+ * configure la scène (lumière, caméra, matériaux), et gère le cycle de vie du rendu.
+ * ENTRÉES : Chemin du modèle GLTF, options de scène.
+ * SORTIES : Classe Hero3DRenderer avec méthodes pour attacher/détacher la scène et contrôler le rendu.
+ * DÉPEND DE : three, three/examples/jsm/loaders/GLTFLoader
+ * UTILISÉ PAR : MazzHero3D.tsx
+ * SI TU MODIFIES : Ne pas changer le format du modèle GLTF sans mettre à jour le chargeur.
+ * NE TOUCHE PAS : Le contexte WebGL est détruit lors du détachement pour éviter les fuites mémoire.
+ * COMMENT TESTER : pnpm run test:gui
+ * PLAN : Phase 4 (coque trois volets, emblème 3D)
+ * ======================================================================
+ */
 /** Matte studio WebGL renderer for the MAZZ ÆNGENIUM 3D home emblem. */
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
