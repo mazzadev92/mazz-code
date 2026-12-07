@@ -521,8 +521,13 @@
 # exists, so there is no agent to key by. Behind a preset realm those variables
 # would never reach the model's shell at all.
 
+# The DeepSeek account host plugin stays disabled on the plain Web surface, but
+# the Desktop shell boots this same bundle with profileContext.name === 'desktop'
+# and its native welcome flow reads account/getState. Disabling it there makes the
+# shell abort with "desktop welcome: Web request failed" (HTTP 404) before the
+# first window is usable.
 - id: deepseek-account
-  disabled: true
+  disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
 
 - id: llm-deepseek-account
   disabled: true

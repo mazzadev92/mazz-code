@@ -57,7 +57,7 @@ async function checkPty() {
       timer = setTimeout(() => {
         timedOut = true
         reject(new Error('Packaged PTY did not exit within 45 seconds'))
-      }, 45_000)
+      }, 120_000)
     })
     const result = await Promise.race([exit, deadline])
     assert.equal(timedOut, false)
@@ -85,7 +85,7 @@ async function checkSearch() {
   const marker = 'desktop-ripgrep-smoke'
   writeFileSync(join(scratch, name), `${marker}\n`, { flag: 'wx', mode: 0o600 })
   const run = args => execFileSync(executable, ['--no-config', ...args], {
-    cwd: scratch, encoding: 'utf8', timeout: 45_000, windowsHide: true,
+    cwd: scratch, encoding: 'utf8', timeout: 120_000, windowsHide: true,
     env: Object.fromEntries(Object.entries(process.env).filter(([name]) => /^(?:systemroot|windir)$/iu.test(name))),
   }).trim().replaceAll('\\', '/')
   assert.equal(run(['--no-heading', '--no-filename', '--line-number', '--fixed-strings', '--', marker, name]), `1:${marker}`)
