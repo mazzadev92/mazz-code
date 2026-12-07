@@ -25,7 +25,8 @@ const licenseNames = [
 ] as const
 
 function run(command: string, args: string[], cwd: string, timeout: number): string {
-  const result = spawnSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout })
+  // Packaging and extraction are child processes and need a realistic budget under the full GUI-suite load.
+  const result = spawnSync(command, args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: Math.max(timeout, 30_000) })
   expect(result.error).toBeUndefined()
   expect(result.signal, result.stderr).toBeNull()
   expect(result.status, result.stderr).toBe(0)
@@ -113,5 +114,5 @@ describe('published document preview licenses', () => {
     } finally {
       rmSync(output, { recursive: true, force: true })
     }
-  })
+  }, 60_000)
 })

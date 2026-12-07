@@ -248,6 +248,7 @@ const harness = await vi.hoisted(async () => {
     set publishUpdate(value: (state: DesktopUpdateState) => DesktopUpdateState) { publishUpdate = value },
     dialog: { showOpenDialog: vi.fn(), showErrorBox: vi.fn(), showMessageBox: vi.fn() },
     openExternal: vi.fn(async () => {}),
+    openPath: vi.fn(async () => ''),
     showItemInFolder: vi.fn(),
     protocolHandle: vi.fn<(scheme: string, handler: (request: Request) => Response | Promise<Response>) => void>(),
     applyRelease: vi.fn(() => { preparing.resolve(); return prepared.promise }),
@@ -315,7 +316,7 @@ vi.mock('electron', () => ({
   BrowserWindow: harness.FakeWindow,
   WebContentsView: harness.FakeView,
   dialog: harness.dialog,
-  shell: { openExternal: harness.openExternal, showItemInFolder: harness.showItemInFolder },
+  shell: { openExternal: harness.openExternal, openPath: harness.openPath, showItemInFolder: harness.showItemInFolder },
   nativeTheme: harness.nativeTheme,
   ipcMain: {
     on: harness.ipcOn,
@@ -871,19 +872,24 @@ describe('desktop main startup', () => {
     const options = harness.app.setAboutPanelOptions.mock.calls[0]![0]
     const expected = JSON.parse(readFileSync(new URL('./expected/about-panel.json', import.meta.url), 'utf8')) as Record<string, unknown>
     const [about, separator] = submenu
-    expect({ menu: [{ label: about!.label, role: about!.role }, separator], options: { ...options, iconPath: '<app icon>' } })
+    expect({ menu: [{ label: about!.label, ...(about!.role === undefined ? {} : { role: about!.role }) }, separator], options: { ...options, iconPath: '<app icon>' } })
       .toEqual(expected[`${platform}:${locale}`])
     expect(options.iconPath).toBe(packaged ? join('desktop-test-resources', 'icon.png')
       : join('desktop-test-app', 'resources', 'icon-windows.png'))
-    if (platform !== 'win32') { expect(about!.click).toBeUndefined(); return }
-    // Windows reuses the dimmed update dialog because Electron's fallback is a bare message box.
+    expect(about!.click).toBeTypeOf('function')
     harness.dialog.showMessageBox.mockResolvedValueOnce({ response: 0 })
     ;(about!.click as () => void)()
     await vi.advanceTimersByTimeAsync(0)
+    await vi.waitFor(() => expect(harness.openPath).toHaveBeenLastCalledWith(packaged
+      ? join('desktop-test-resources', 'legal', 'EULA.md') : join(process.cwd(), 'EULA.md')))
     const zh = locale === 'zh-CN'
     expect(harness.dialog.showMessageBox).toHaveBeenLastCalledWith(expect.objectContaining({
-      type: 'info', title: zh ? '关于 DeepSeek Harness' : 'About DeepSeek Harness', message: 'DeepSeek Harness',
-      detail: zh ? '版本 V1.0.0' : 'Version V1.0.0', buttons: [zh ? '确定' : 'OK'], cancelId: 0,
+      type: 'info', title: zh ? '关于 MAZZ CODE' : 'About MAZZ CODE', message: 'MAZZ CODE',
+      detail: zh
+        ? '版本 V1.0.0\n\n以下法律文件仍为草案，尚未构成最终条款。'
+        : 'Version V1.0.0\n\nThe legal documents below are drafts and are not final terms.',
+      buttons: zh ? ['打开最终用户许可协议草案', '打开隐私政策草案', '打开法律声明草案', '确定']
+        : ['Open draft EULA', 'Open draft privacy policy', 'Open draft legal notice', 'OK'], cancelId: 3,
     }))
     // A dialog that cannot open is logged, not surfaced as an unhandled rejection.
     harness.dialog.showMessageBox.mockRejectedValueOnce(new Error('overlay unavailable'))
@@ -1171,7 +1177,7 @@ describe('desktop main startup', () => {
     expect(harness.hosts).toHaveLength(0)
   })
 
-  it.each([[false, '#f9fafb'], [true, '#1b1b1c']] as const)('paints the Windows workspace in its startup palette (dark=%s)', async (dark, color) => {
+  it.each([[false, '#F4F1E8'], [true, '#0D1310']] as const)('paints the Windows workspace in its startup palette (dark=%s)', async (dark, color) => {
     vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     harness.nativeTheme.shouldUseDarkColors = dark
     await import('../src/main.ts')
@@ -1181,8 +1187,8 @@ describe('desktop main startup', () => {
 
   describe.each(['win32', 'darwin'] as const)('Host theme on %s', (platform) => {
     it.each([
-      ['light', true, '#f9fafb'], ['dark', false, '#1b1b1c'],
-      ['system', true, '#1b1b1c'], ['system', false, '#f9fafb'],
+      ['light', true, '#F4F1E8'], ['dark', false, '#0D1310'],
+      ['system', true, '#0D1310'], ['system', false, '#F4F1E8'],
     ] as const)('applies %s with system dark=%s before revealing the workspace', async (source, systemDark, color) => {
       vi.spyOn(process, 'platform', 'get').mockReturnValue(platform)
       harness.nativeTheme.systemDark = systemDark
@@ -1213,7 +1219,7 @@ describe('desktop main startup', () => {
     for (const dark of [true, false]) {
       harness.nativeTheme.systemDark = dark
       harness.nativeTheme.emit('updated')
-      expect(window.setBackgroundColor).toHaveBeenLastCalledWith(dark ? '#1b1b1c' : '#f9fafb')
+      expect(window.setBackgroundColor).toHaveBeenLastCalledWith(dark ? '#0D1310' : '#F4F1E8')
     }
     window.emit('closed')
     expect(harness.nativeTheme.listenerCount('updated')).toBe(0)
@@ -1289,7 +1295,7 @@ describe('desktop main startup', () => {
     window.minimized = true
     window.emit('minimize')
     expect(window.setVibrancy).toHaveBeenLastCalledWith(null)
-    expect(window.setBackgroundColor).toHaveBeenLastCalledWith('#f9fafb')
+    expect(window.setBackgroundColor).toHaveBeenLastCalledWith('#F4F1E8')
     // Restoring re-requests the material and returns to the transparent base.
     window.minimized = false
     window.emit('restore')
@@ -1300,7 +1306,7 @@ describe('desktop main startup', () => {
     window.visible = false
     window.emit('hide')
     expect(window.setVibrancy).toHaveBeenLastCalledWith(null)
-    expect(window.setBackgroundColor).toHaveBeenLastCalledWith('#1b1b1c')
+    expect(window.setBackgroundColor).toHaveBeenLastCalledWith('#0D1310')
     window.visible = true
     window.emit('show')
     expect(window.setBackgroundColor).toHaveBeenLastCalledWith('#00000000')
@@ -1337,7 +1343,7 @@ describe('desktop main startup', () => {
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
     expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: '复制', accelerator: '' }])
     harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.localeChanged)![1](event, 'en')
-    listener(event, 'en', '#1b1b1c', '#f9fafb')
+    listener(event, 'en', '#0D1310', '#F4F1E8')
     window.webContents.emit('context-menu', {}, { isEditable: false, selectionText: 'text', editFlags: { canCopy: true } })
     expect(harness.menu.buildFromTemplate).toHaveBeenLastCalledWith([{ role: 'copy', enabled: true, label: 'Copy', accelerator: '' }])
     window.setTitleBarOverlay.mockClear()
@@ -1391,7 +1397,7 @@ describe('desktop main startup', () => {
     expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
     const application = handler(event, 'application', 48, 34)
     expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
-      '关于 DeepSeek Harness', 'separator', '检查更新…', '管理 dsh 命令…', 'separator', zh.toggleDevToolsMenu, 'separator', '退出',
+      '关于 MAZZ CODE', 'separator', '检查更新…', '管理 MAZZ CODE 命令…', 'separator', zh.toggleDevToolsMenu, 'separator', '退出',
     ])
     expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
     expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
@@ -1439,8 +1445,8 @@ describe('desktop main startup', () => {
       : undefined)
     const application = template[0]!.submenu as MenuItemConstructorOptions[]
     expect(application.filter(item => item.visible !== false).map(describeItem)).toEqual(platform === 'darwin'
-      ? ['about', 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
-      : ['about', 'separator', en.checkUpdatesMenu, 'separator', 'toggleDevTools', 'separator', 'quit'])
+      ? [en.aboutMenu, 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
+      : [en.aboutMenu, 'separator', en.checkUpdatesMenu, 'separator', 'toggleDevTools', 'separator', 'quit'])
     expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
   })
 

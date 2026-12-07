@@ -1,6 +1,6 @@
-MAZZ Code
-MAZZ Code
-Welcome to MAZZ Code
+MAZZ CODE
+MAZZ CODE
+Welcome to MAZZ CODE
 Sovereign local and cloud engineering studio.
 Configure an API key
 Continue with local gateway (MAZZ Control)

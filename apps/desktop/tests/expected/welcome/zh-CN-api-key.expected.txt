@@ -1,5 +1,5 @@
-MAZZ Code
-MAZZ Code
+MAZZ CODE
+MAZZ CODE
 配置 API 密钥
 支持 DeepSeek、OpenAI、Anthropic、Groq 或 MAZZ Control 密钥。
 输入 API 密钥 [password]

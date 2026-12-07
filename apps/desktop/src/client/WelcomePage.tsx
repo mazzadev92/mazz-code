@@ -1,4 +1,4 @@
-/** MAZZ Code desktop welcome view: API key setup or direct entry via local MAZZ Control gateway. */
+/** MAZZ CODE desktop welcome view: API key setup or direct entry via local MAZZ Control gateway. */
 import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Toast } from '@deepseek-ai/dsh-client-ui-primitives/src/Toast.tsx'
@@ -7,7 +7,7 @@ import type { WelcomeApi } from '../welcome-api.ts'
 type Page = 'entry' | 'key'
 
 /**
- * Render the standalone MAZZ Code welcome flow using shell-owned operations
+ * Render the standalone MAZZ CODE welcome flow using shell-owned operations
  * and localized copy. Offers either API key configuration or direct workspace
  * entry using the local MAZZ Control gateway (`skip()`).
  * @param props.api - isolated preload API; no credentials leave the shell boundary.

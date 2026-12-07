@@ -3,15 +3,27 @@
 import { afterEach, beforeEach, expect, onTestFinished, vi } from 'vitest'
 import { ok } from '@deepseek-ai/dsh-remote-mock'
 import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
-import { createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
+import { ClientRoster, createClientTest, type TestClient, webApp } from '@deepseek-ai/dsh-client-test-runtime/src/assembly/index.ts'
 import type { AccountNotificationBatch, AccountNotificationId, AccountDetails, AccountView, SignInAttemptId } from '@deepseek-ai/dsh-deepseek-account/types'
 import type { AccountSectionInjected } from '@deepseek-ai/dsh-client-ui-settings-account/client'
 import type { AccountNotificationsInjected } from '../src/client/AccountNotifications.tsx'
 import { NOTIFICATIONS_CONFIG_GLOBAL } from '../src/config.ts'
 import { notification } from './notification-fixture.ts'
 
-const it = createClientTest({ roster: webApp })
 const SELF = '@deepseek-ai/dsh-client-ui-settings-account'
+const NOTIFICATIONS = '@deepseek-ai/dsh-client-ui-account-notifications'
+const REMOTE_ACCESS = '@deepseek-ai/dsh-api-remote-access'
+// The product web profile deliberately omits cloud-account features. Exercise the account notification packages
+// in an explicit integration roster so their behavior stays covered without enabling them in the MAZZ application.
+const accountRoster = ClientRoster.of([
+  ...webApp.rows.filter(row => row.name !== SELF && row.name !== NOTIFICATIONS && row.name !== REMOTE_ACCESS),
+  { name: REMOTE_ACCESS, inject: [], immediately: false },
+  { name: SELF, inject: ['@deepseek-ai/dsh-api-remotes', REMOTE_ACCESS, '@deepseek-ai/dsh-client-locale',
+    '@deepseek-ai/dsh-client-ui-chat', '@deepseek-ai/dsh-client-ui-layout', '@deepseek-ai/dsh-client-ui-settings',
+    '@deepseek-ai/dsh-client-ui-theme'], immediately: false },
+  { name: NOTIFICATIONS, inject: ['@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-client-locale', SELF], immediately: false },
+])
+const it = createClientTest({ roster: accountRoster })
 const view: AccountView = { status: 'signed-out', attempt: null,
   links: { usageUrl: 'https://platform.deepseek.com/usage', topUpUrl: 'https://platform.deepseek.com/top_up' } }
 const stored: AccountView = { ...view, status: 'credential-stored' }

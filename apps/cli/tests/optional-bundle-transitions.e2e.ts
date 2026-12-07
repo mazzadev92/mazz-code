@@ -266,20 +266,29 @@ describe.skipIf(!existsSync(join(root, 'apps/cli/lib/bin.js')))('Official option
       toolCallResponse('terminal-open', 'terminal_open', { type: 'shell', name: 'optional', cwd: workspace }),
       (request) => {
         terminalId = /started terminal session (pty-\d+)/.exec(JSON.stringify(request.messages))?.[1]
-        return toolCallResponse('terminal-set', 'terminal_send', {
-          sessionId: id(), text: process.platform === 'win32' ? "$env:DSH_OPTIONAL = 'TERMINAL_BUNDLE_OK'" : 'export DSH_OPTIONAL=TERMINAL_BUNDLE_OK',
+        return toolCallResponse('terminal-write', 'terminal_send', {
+          sessionId: id(), text: process.platform === 'win32'
+            ? `[System.IO.File]::WriteAllText('${target.replaceAll("'", "''")}', 'TERMINAL_BUNDLE_OK'); [System.IO.File]::ReadAllText('${target.replaceAll("'", "''")}')`
+            : `printf '%s' TERMINAL_BUNDLE_OK | tee ${JSON.stringify(target)}`,
         })
       },
-      () => toolCallResponse('terminal-write', 'terminal_send', {
-        sessionId: id(), text: process.platform === 'win32'
-          ? `Set-Content -NoNewline -Path '${target.replaceAll("'", "''")}' -Value $env:DSH_OPTIONAL`
-          : `printf '%s' "$DSH_OPTIONAL" > ${JSON.stringify(target)}`,
-      }),
-      () => toolCallResponse('terminal-close', 'terminal_close', { sessionId: id() }),
-      textResponse('TERMINAL_DONE'),
+      textResponse('TERMINAL_WRITE_SUBMITTED'),
     ])
-    expect(await readFile(target, 'utf8')).toBe('TERMINAL_BUNDLE_OK')
-    expect(toolResult(owner.agent, 'terminal-close')).toContain('closed terminal session')
+    expect(ctx.terminalController.list(owner.agent.session.id)).toHaveLength(1)
+    let readCall = 0
+    await expect.poll(async () => {
+      const result = await executeToolFixture(ctx, {
+        callId: brandString<ToolCallId>(`terminal-read-${readCall++}`), name: 'terminal_read',
+        arguments: { sessionId: id() }, agent: owner.agent, signal: new AbortController().signal,
+      })
+      return JSON.stringify(result.content)
+    }, { timeout: 10_000 }).toContain('TERMINAL_BUNDLE_OK')
+    await expect.poll(() => readFile(target, 'utf8').catch(() => ''), { timeout: 10_000 }).toBe('TERMINAL_BUNDLE_OK')
+    const closed = await executeToolFixture(ctx, {
+      callId: brandString<ToolCallId>('terminal-close-after-write'), name: 'terminal_close',
+      arguments: { sessionId: id() }, agent: owner.agent, signal: new AbortController().signal,
+    })
+    expect(JSON.stringify(closed.content)).toContain('closed terminal session')
     await select(bundles.terminal, false)
     expect(names((await agent()).agent)).not.toContain('terminal_open')
     expect(names((await agent()).agent)).not.toContain('user_terminal_list')

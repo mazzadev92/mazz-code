@@ -72,15 +72,14 @@ interface WebOptions {
  * Construit la définition de la commande web (nom, description, options et exemples).
  * Renvoie : une instance fraîche de Command (pour pouvoir être testée plusieurs fois).
  */
-// MAZZ-TODO[P1.3] : Remplacer le nom et la description du produit d'origine (défaut D-08) puis lancer pnpm run gen-cli-help.
 /**
  * This app's command: its flags, its description, and its help text.
  * @returns a fresh program, so one process can parse more than once (tests).
  */
 function webCommand(): Command {
   return new Command()
-    .name('dsh --profile web') // ← Nom affiché dans --help (à migrer vers « mazz --profile web »).
-    .description('Serve the DeepSeek Harness browser UI.') // ← Description affichée dans --help (défaut D-08 à réécrire).
+    .name('mazz --profile web')
+    .description('Run the MAZZ CODE web workspace.')
     .helpOption('-h, --help', 'show this help')
     .option('--host <host>', 'bind address: one concrete IPv4 or IPv6 literal of a local interface; wildcard addresses are rejected')
     .option('--no-open', 'do not open the Web UI in the default browser')
@@ -91,13 +90,13 @@ function webCommand(): Command {
     .option('--tls-key <file>', 'unencrypted PEM private key; requires --tls-cert')
     .addHelpText('after', `
 Examples:
-  dsh --profile web                          serve on the composed host and port
-  dsh --profile web --no-open                serve without opening a browser
-  dsh --profile web --port 8080              serve on another port
-  dsh --profile web --host 10.0.0.7          bind one local interface address
-  dsh --profile web --public-url https://app.example/ui/ --trusted-host app.example
+  mazz --profile web                         serve on the composed host and port
+  mazz --profile web --no-open               serve without opening a browser
+  mazz --profile web --port 8080             serve on another port
+  mazz --profile web --host 10.0.0.7         bind one local interface address
+  mazz --profile web --public-url https://app.example/ui/ --trusted-host app.example
                                              advertise a prefix-stripping HTTPS proxy entry and admit its authority
-  dsh --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
+  mazz --profile web --tls-cert ./server-chain.pem --tls-key ./server-key.pem
                                              serve HTTPS with an existing certificate and key
 `)
 }

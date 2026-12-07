@@ -1,6 +1,6 @@
-MAZZ Code
-MAZZ Code
-欢迎使用 MAZZ Code
+MAZZ CODE
+MAZZ CODE
+欢迎使用 MAZZ CODE
 本地与云端自主工程工作台。
 配置 API 密钥
 使用本地网关继续（MAZZ Control）

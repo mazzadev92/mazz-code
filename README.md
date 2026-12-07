@@ -1,77 +1,27 @@
-# DeepSeek Harness
+# MAZZ CODE
 
-English | [中文](README.zh.md)
+MAZZ CODE is a local-first workspace for working with AI models, agents, tools, and creative projects. The application is under active reconstruction; feature availability depends on the built and tested routes in this checkout.
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+## Build from source
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
-
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
-
-## Developer preview
-
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
-
-Review the [safety notice](SAFETY.md) before running the project.
-
-## Run
-
-### Run from `npm`
-
-Install `Node.js`, then run:
+Requirements: Node.js 24.9 or later and pnpm 11.28.5.
 
 ```sh
-npx @deepseek-ai/dsh web
-```
-
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
-
-### Run from source
-
-To run from a repository checkout:
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
 pnpm install
+pnpm run typecheck
 pnpm run build
-pnpm dsh web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
+Run the development clients with `pnpm run dev:web` or `pnpm run dev:desktop`. The public terminal command is `mazz`; local package execution depends on the CLI package being built and linked.
 
-## Community and support
+## Project status
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+See [the reconstruction progress log](.mazz-build/PROGRESS.md) for verified work, open issues, and commands. Do not treat an unverified feature or a build artifact as a release-ready installer.
 
-## Contributing
+## Legal
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+MAZZ ÆNGENIUM-owned materials are proprietary under [LICENSE](LICENSE). Inherited code and third-party components keep their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Draft user and privacy terms are in [EULA.md](EULA.md), [PRIVACY.md](PRIVACY.md), and [LEGAL_NOTICE.md](LEGAL_NOTICE.md); owner-provided legal facts still need completion before distribution.
 
 ## Development
 
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
-
-## License
-
-[MIT](LICENSE)
-
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Read [AGENTS.md](AGENTS.md), the repository development guides, and the authoritative MAZZ CODE construction plan before changing architecture or user-facing behavior.

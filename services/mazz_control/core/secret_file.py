@@ -70,6 +70,23 @@ def ensure_secret_file(path):
     return key
 
 
+def write_secret(path, value):
+    """Atomically replace a user secret, encrypting it with DPAPI where available."""
+    if not isinstance(value, str) or not value:
+        raise ValueError("le secret doit être une chaîne non vide")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    stored = PREFIX + _encrypt_key(value) if DPAPI else value
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(stored)
+    try:
+        os.chmod(tmp, 0o600)
+    except OSError:
+        pass
+    os.replace(tmp, path)
+    restrict_acl(path)
+
+
 def read_secret(path):
     """Returns the decrypted text of `path`, or None when the file does not exist."""
     try:

@@ -16,6 +16,10 @@ export function formatBalance(amount: string, symbol: '¥' | '$'): string {
 }
 
 function addCommas(value: string): string {
-  const [integer, fraction] = value.split('.')
-  return `${Number(integer).toLocaleString()}.${fraction}`
+  const decimalIndex = value.indexOf('.')
+  const integer = decimalIndex < 0 ? value : value.slice(0, decimalIndex)
+  const fraction = decimalIndex < 0 ? '00' : value.slice(decimalIndex + 1)
+  // Keep the platform's wire-format grouping stable across OS/user locales,
+  // and avoid converting potentially large balances through IEEE-754.
+  return `${integer.replace(/\B(?=(\d{3})+(?!\d))/gu, ',')}.${fraction}`
 }

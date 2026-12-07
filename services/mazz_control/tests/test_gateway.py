@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 import app as gateway  # noqa: E402
 from core import backends, library, local_runtime  # noqa: E402
+from registry import service as registry_service  # noqa: E402
 
 
 def sse(*chunks):
@@ -73,6 +74,8 @@ class Upstreams:
 @pytest.fixture()
 def env(tmp_path, monkeypatch):
     monkeypatch.setattr(backends, "STORE", str(tmp_path / "backends.json"))
+    monkeypatch.setattr(registry_service, "DB_PATH", str(tmp_path / "registry.db"))
+    monkeypatch.setattr(backends, "CREDENTIAL_DIR", str(tmp_path / "secrets"))
     monkeypatch.setattr(library, "MODEL_DIRS", [str(tmp_path / "models")])
     monkeypatch.setattr(library, "list_cloud", lambda max_age=60.0: ([], None))
     monkeypatch.setattr(gateway, "get_hf_token", lambda: None)  # no announcement polling against the real repo

@@ -1,5 +1,5 @@
-MAZZ Code
-MAZZ Code
+MAZZ CODE
+MAZZ CODE
 Configure an API key
 DeepSeek, OpenAI, Anthropic, Groq, or MAZZ Control — enter a key to get started.
 Enter API key [password]

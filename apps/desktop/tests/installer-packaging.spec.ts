@@ -1,6 +1,7 @@
 import { readInstallerLocales } from '../scripts/installer-locales.mjs'
 import { tmpdir } from 'node:os'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { Arch, Platform } from 'electron-builder'
 import { AppInfo, Packager } from 'app-builder-lib'
 import { expandMacro } from 'app-builder-lib/out/util/macroExpander.js'
@@ -52,14 +53,30 @@ describe('installer preparation preserves application dependencies', () => {
       })
       const appInfo = new AppInfo(metadataPackager, undefined)
       expect(appInfo.companyName).toBe('MAZZ ÆNGENIUM')
-      expect(appInfo.copyright).toBe(`Copyright © ${new Date().getFullYear()} MAZZ Code`)
+      expect(appInfo.copyright).toBe(`Copyright © ${new Date().getFullYear()} MAZZ CODE`)
       if (platform === 'win32') {
-        expect(expandMacro(config.nsis.uninstallDisplayName, null, appInfo, {}, false)).toBe('MAZZ Code')
+        const icon = new URL('../resources/icon-windows-installer.ico', import.meta.url)
+        expect(config.appId).toBe('com.example.installer')
+        expect(config.protocols).toEqual([{ name: 'MAZZ CODE', schemes: ['mazz'] }])
+        expect((config.win as typeof config.win & { icon: string }).icon).toBe(fileURLToPath(icon))
+        expect(config.nsis).toMatchObject({
+          installerIcon: fileURLToPath(icon),
+          uninstallerIcon: fileURLToPath(icon),
+          installerHeaderIcon: fileURLToPath(icon),
+        })
+        expect(expandMacro(config.nsis.uninstallDisplayName, null, appInfo, {}, false)).toBe('MAZZ CODE')
         expect(config.nsis.installerLanguages).toEqual(readInstallerLocales().map(locale => locale.id))
       }
       const aboutIcon = config.extraResources.find(resource => resource.to === 'icon.png')
       expect(aboutIcon).toBeDefined()
       expect(readFileSync(aboutIcon!.from)).toEqual(readFileSync(new URL('../resources/icon-windows.png', import.meta.url)))
+      for (const [source, destination] of [
+        ['EULA.md', 'legal/EULA.md'], ['PRIVACY.md', 'legal/PRIVACY.md'], ['LEGAL_NOTICE.md', 'legal/LEGAL_NOTICE.md'],
+      ]) {
+        const document = config.extraResources.find(resource => resource.to === destination)
+        expect(document?.from).toBe(fileURLToPath(new URL(`../../../${source}`, import.meta.url)))
+        expect(readFileSync(document!.from, 'utf8')).toContain('[À COMPLÉTER PAR LE PROPRIÉTAIRE]')
+      }
       // Only the Windows package carries the tray bitmaps; macOS keeps the Dock.
       const trayIcon = config.extraResources.find(resource => resource.to === 'tray.ico')
       if (platform === 'win32') {
@@ -99,7 +116,7 @@ describe('installer preparation preserves application dependencies', () => {
       DSH_DESKTOP_TARGET_ARCH: 'x64',
       DSH_DESKTOP_UNSIGNED: '1',
     }, 'win32', 'x64')
-    expect(config.artifactName).toBe('mazz-code-${version}-${os}-${arch}-unsigned.${ext}')
+    expect(config.artifactName).toBe('MAZZ-CODE-Setup-${version}-${arch}-unsigned.${ext}')
   })
 
   it('packages every preload entry point the shell loads', async () => {

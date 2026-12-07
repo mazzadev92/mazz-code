@@ -1,0 +1,1 @@
+"""Persistent MAZZ Control registry."""

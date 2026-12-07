@@ -6,10 +6,10 @@
  * compositeur héros vide, avec gestion du cycle de vie WebGL et des événements de souris.
  * ENTRÉES : Props du propriétaire de cadre héros (HeroFrameOwnerProps).
  * SORTIES : Composant React MazzHero3D qui rend la scène 3D.
- * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-primitives (FishLogo), @deepseek-ai/dsh-client-ui-conversation/client,
+ * DÉPEND DE : react, @deepseek-ai/dsh-client-ui-primitives (MazzMonogram), @deepseek-ai/dsh-client-ui-conversation/client,
  * ./hero3d-renderer.ts, ./MazzHero3D.module.css
  * UTILISÉ PAR : index.ts (enregistrement dans conversation.hero.frame slot)
- * SI TU MODIFIES : L'emblème FishLogo est un identifiant hérité du produit d'origine.
+ * SI TU MODIFIES : L'emblème doit rester cohérent avec l'identité MAZZ.
  * NE TOUCHE PAS : Le contexte WebGL et le chargeur de modèle sont gérés par hero3d-renderer.ts.
  * COMMENT TESTER : pnpm run test:gui
  * PLAN : Phase 4 (coque trois volets, emblème 3D)
@@ -17,7 +17,7 @@
  */
 /** Home frame layer: a matte studio 3D MAZZ ÆNGENIUM emblem above the blank hero composer. */
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { FishLogo } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MazzMonogram } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { HeroFrameOwnerProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { Hero3DHandle } from './hero3d-renderer.ts'
 import css from './MazzHero3D.module.css'
@@ -120,7 +120,7 @@ export function MazzHero3D({ hero, children }: MazzHero3DProps) {
       {hero && (
         <div className={css.stage} data-mazz-hero-3d="" aria-hidden="true">
           {fallback ? (
-            <FishLogo size={96} className={css.fallback} />
+            <MazzMonogram size={96} className={css.fallback} />
           ) : (
             <canvas
               ref={canvasRef}

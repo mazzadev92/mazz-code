@@ -43,7 +43,7 @@ sys.modules.setdefault("app", sys.modules[__name__])  # `python app.py` runs as 
 import hashlib
 from rag.bib1 import get_bib1_rag  # noqa: E402
 from core import backends, breaker, library, local_runtime, quotas  # noqa: E402
-from core.secret_file import restrict_acl  # noqa: E402
+from core.secret_file import ensure_secret_file, restrict_acl  # noqa: E402
 from core.paths import mazz_path  # noqa: E402
 try:  # multi-provider AI layer (docs: integrations/ai/INTEGRATION.md); inert unless AI_ROUTER_ENABLED=true
     from integrations.ai import AllProvidersFailed, NoProviderAvailable, Router as AiRouter, load_registry  # noqa: E402
@@ -90,24 +90,8 @@ class CircuitOpen(Exception):
 
 
 def load_control_key():
-    try:
-        with open(KEY_FILE, "r", encoding="utf-8") as f:
-            key = f.read().strip()
-            if key:
-                restrict_acl(KEY_FILE)
-                return key
-    except FileNotFoundError:
-        pass
-    os.makedirs(os.path.dirname(KEY_FILE), exist_ok=True)
-    key = secrets.token_urlsafe(32)
-    with open(KEY_FILE, "w", encoding="utf-8") as f:
-        f.write(key)
-    try:
-        os.chmod(KEY_FILE, 0o600)
-    except OSError:
-        pass
-    restrict_acl(KEY_FILE)
-    return key
+    """Resolve the Control Plane token through the shared secure-file service."""
+    return ensure_secret_file(KEY_FILE)
 
 
 CONTROL_KEY = load_control_key()
@@ -135,6 +119,8 @@ async def lifespan(app):
     global _local_slot
     _local_slot = asyncio.Semaphore(1)
     init_db()
+    from registry.service import init_db as init_registry_db
+    init_registry_db()
     backends.init(local_runtime.base_url(), os.environ.get("MAZZ_DRAFT_URL", f"http://127.0.0.1:{DRAFT_PORT}"),
                   api_key=local_runtime.api_key())
     # follow_redirects: Modal answers a request still running after 150 s with 303 to its result URL.

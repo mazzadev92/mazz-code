@@ -99,7 +99,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
     }
     default:
       invocation satisfies never // ← Filet de sécurité TypeScript : vérifie qu'aucun mode n'a été oublié.
-      throw new Error(`dsh: unhandled invocation mode ${JSON.stringify(invocation)}`)
+      throw new Error(`mazz: unhandled invocation mode ${JSON.stringify(invocation)}`)
   }
 }
 

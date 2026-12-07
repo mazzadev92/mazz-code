@@ -64,3 +64,9 @@ services/**/*.log
 services/**/*.err
 services/**/__pycache__/
 services/**/.pytest_cache/
+
+# MAZZ CODE reconstruction evidence; keep the final report versionable.
+.mazz-build/
+!.mazz-build/
+.mazz-build/*
+!.mazz-build/FINAL_REPORT.md

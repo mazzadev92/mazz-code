@@ -52,9 +52,11 @@ const ALLOWED_EXACT_PATHS: ReadonlySet<string> = new Set([
   '/api/hardware',
   '/api/quota',
   '/api/quotas',
+  '/api/registry',
 ])
 
 const ALLOWED_PREFIX_PATHS = [
+  '/api/registry',
   '/api/models',
   '/api/backends',
   '/api/integrations',

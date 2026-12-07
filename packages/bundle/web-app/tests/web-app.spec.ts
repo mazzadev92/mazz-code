@@ -7,6 +7,7 @@ import { Context } from '@deepseek-ai/cordis'
 import { createLaunchEnvironmentSnapshot, DSH_LAUNCH_ENVIRONMENT_KEY } from '@deepseek-ai/dsh-launch-environment'
 import { bindUrlHost, type WebServer } from '@deepseek-ai/dsh-host-webserver'
 import { apply, Config, internals } from '../src/index.ts'
+import { extractControlTarget } from '../src/mazz-control-proxy.ts'
 
 let dist: string | undefined
 const originalResolve = internals.resolveDistIndex
@@ -69,6 +70,15 @@ function shellContributions(ctx: Context): BashContribution[] {
 }
 
 describe('web-app runtime glue', () => {
+  it('allows the unified registry routes through the authenticated control proxy', () => {
+    expect(extractControlTarget('/api/mazz-control/api/registry/models')).toEqual({
+      ok: true, pathname: '/api/registry/models', search: '',
+    })
+    expect(extractControlTarget('/api/mazz-control/api/registry/providers')).toEqual({
+      ok: true, pathname: '/api/registry/providers', search: '',
+    })
+  })
+
   it.each([
     { mode: 'omitted', enabled: true },
     { mode: 'disabled', enabled: false },
@@ -78,7 +88,7 @@ describe('web-app runtime glue', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {})
     const open = vi.spyOn(internals, 'openBrowser').mockResolvedValue(undefined)
     ctx.on('webserver/entry-url', (baseUrl, entries) => {
-      entries.push({ label: 'dsh web', url: `${baseUrl}/?token=fixture`, open: true })
+      entries.push({ label: 'mazz web', url: `${baseUrl}/?token=fixture`, open: true })
     })
     const config = enabled ? new Config() : new Config({ surfaceContext: false, printUrl: false, openBrowser: false })
     expect(config).toMatchObject({ printUrl: enabled, openBrowser: enabled })
@@ -86,7 +96,7 @@ describe('web-app runtime glue', () => {
     expect(log).toHaveBeenCalledTimes(enabled ? 2 : 0)
     expect(open).toHaveBeenCalledTimes(enabled ? 1 : 0)
     if (enabled) {
-      expect(log).toHaveBeenCalledWith('dsh web: http://127.0.0.1:4567/?token=fixture')
+      expect(log).toHaveBeenCalledWith('mazz web: http://127.0.0.1:4567/?token=fixture')
       expect(open).toHaveBeenCalledWith('http://127.0.0.1:4567/?token=fixture', expect.any(AbortSignal))
       await open.mock.results[0]!.value
     }
@@ -147,7 +157,7 @@ describe('web-app runtime glue', () => {
     apply(ctx, new Config({ printUrl: false, openBrowser: false, surfaceContext: false }))
     expect(ctx.webApp.getAdvertisedUrl()).toBe(`http://${advertised}:4567`)
     expect(warn).toHaveBeenCalledExactlyOnceWith(
-      `dsh web: listening on ${bind} over plain HTTP; restrict this port to a trusted proxy or network`,
+      `mazz web: listening on ${bind} over plain HTTP; restrict this port to a trusted proxy or network`,
     )
   })
 

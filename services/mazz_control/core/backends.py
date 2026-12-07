@@ -36,6 +36,7 @@ import httpx
 from .paths import mazz_path
 
 STORE = mazz_path("backends.json")
+CREDENTIAL_DIR = mazz_path("secrets", "providers")
 KINDS = ("local", "kaggle", "colab", "modal", "api")
 HEALTH_TTL = 15.0
 
@@ -80,7 +81,34 @@ def _decrypt_key(blob):
 
 
 def _load():
-    """Reads the store, decrypting keys. Returns True when plain-text keys must be re-saved encrypted."""
+    """Load authoritative provider rows from SQLite, migrating legacy JSON once."""
+    from registry import service as registry_store
+    # A reload must reflect SQLite/legacy storage exactly. Keep the process-local
+    # endpoints and builtins, but discard previously loaded persisted providers.
+    for backend_id, backend in list(_backends.items()):
+        if backend.get("source") == "backends" and not backend.get("builtin"):
+            _backends.pop(backend_id, None)
+    rows = registry_store.list_providers(source="backends")
+    if rows:
+        from .secret_file import read_secret
+        for row in rows:
+            backend = dict(row.get("metadata") or {})
+            backend.update({"id": row["id"], "kind": row["kind"], "label": row["label"],
+                            "base_url": row["base_url"], "source": row["source"]})
+            credential_id = row.get("credential_id")
+            if credential_id:
+                try:
+                    key = read_secret(os.path.join(CREDENTIAL_DIR, f"{row['id']}.key"))
+                    backend["api_key"] = key
+                    if not key:
+                        backend["error"] = "clé absente, à ressaisir"
+                except (OSError, ValueError) as exc:
+                    backend["api_key"] = None
+                    backend["error"] = f"clé illisible ({type(exc).__name__}), à ressaisir"
+            else:
+                backend["api_key"] = None
+            _backends[backend["id"]] = backend
+        return False
     try:
         with open(STORE, "r", encoding="utf-8") as f:
             entries = json.load(f)
@@ -98,22 +126,47 @@ def _load():
         elif b.get("api_key") and DPAPI:
             migrate = True
         _backends[b["id"]] = b
-    return migrate
+    return bool(entries) or migrate
 
 
 def _stored(b):
-    out = dict(b)
-    key = out.pop("api_key", None)
-    if key and DPAPI:
-        out["api_key_dpapi"] = _encrypt_key(key)
-    elif key:
-        out["api_key"] = key
-    return out
+    """Legacy JSON mirror contains provider metadata only; secrets live in secret_file."""
+    return {key: value for key, value in b.items() if key not in ("api_key", "api_key_dpapi")}
 
 
 def _save():
+    from registry import service as registry_store
+    from .secret_file import write_secret
     os.makedirs(os.path.dirname(STORE), exist_ok=True)
     remote = [_stored(b) for b in _backends.values() if b["kind"] != "local" and not b.get("builtin")]
+    live_ids = {b["id"] for b in remote}
+    for existing in registry_store.list_providers(source="backends", include_deleted=True):
+        if existing["id"] not in live_ids:
+            deleted = existing["state"] == "deleted"
+            if not deleted:
+                try:
+                    deleted = registry_store.delete_provider(existing["id"])
+                except ValueError:
+                    deleted = False
+            if deleted:
+                try:
+                    os.remove(os.path.join(CREDENTIAL_DIR, f"{existing['id']}.key"))
+                except FileNotFoundError:
+                    pass
+    for backend in _backends.values():
+        if backend["kind"] == "local" or backend.get("builtin"):
+            continue
+        provider_id = backend["id"]
+        key = backend.get("api_key")
+        credential_id = f"provider:{provider_id}" if key else None
+        if key:
+            write_secret(os.path.join(CREDENTIAL_DIR, f"{provider_id}.key"), key)
+        metadata = {k: v for k, v in backend.items() if k != "api_key"}
+        registry_store.upsert_provider(provider_id, backend.get("kind") or "unknown",
+                                       backend.get("label") or provider_id, backend.get("base_url") or "",
+                                       credential_id=credential_id,
+                                       state="healthy" if backend.get("healthy") else "unknown",
+                                       source="backends", metadata=metadata)
     tmp = STORE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(remote, f, indent=1)

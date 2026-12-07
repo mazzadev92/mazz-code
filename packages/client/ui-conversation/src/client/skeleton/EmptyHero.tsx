@@ -3,7 +3,7 @@
 
 import type { ReactNode, RefObject } from 'react'
 import {
-  FishLogo, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
+  MazzMonogram, IconChevronDownOutlineRegular, IconFolderCloseRegular, IconFolderOpenRegular,
 } from '@deepseek-ai/dsh-client-ui-primitives'
 import { workspaceTitleOf } from '@deepseek-ai/dsh-util-workspace-path'
 import type { ConversationContentProps } from '../contract/slots.ts'
@@ -83,7 +83,7 @@ export function HeroShell({ t, renderSlot, children }: HeroShellProps) {
         <div className={css.headline}>
           <span className={css.fishHitbox}>
             {renderSlot('conversation.hero.brand.mark', { size: 32, className: css.fish }, {
-              fallback: <FishLogo size={32} className={css.fish} />,
+              fallback: <MazzMonogram size={32} className={css.fish} />,
             })}
           </span>
           <span className={css.titleGroup}>

@@ -1,5 +1,5 @@
 import type { IconProps } from './icons/props.ts'
-import { FISH_LOGO_PATH } from './FishLogo.tsx'
+import { MAZZ_MONOGRAM_PATH } from './MazzMonogram.tsx'
 
 /** Display options for the official brand wordmark. */
 export interface BrandWordmarkProps extends IconProps {
@@ -31,7 +31,7 @@ export function BrandWordmark({ size = 24, className, includeMark = true }: Bran
     >
       {includeMark && (
         <g transform="translate(0 1) scale(0.34375)">
-          <path d={FISH_LOGO_PATH} stroke="currentColor" strokeWidth={2} strokeLinejoin="miter" />
+          <path d={MAZZ_MONOGRAM_PATH} stroke="currentColor" strokeWidth={2} strokeLinejoin="miter" />
           <path d={INNER_HEX_PATH} stroke="#C9A57A" strokeOpacity={0.82} strokeWidth={1.3} strokeLinejoin="miter" />
           <path d={MONOGRAM_A_PATH} stroke="currentColor" strokeWidth={2.6} strokeLinecap="square" strokeLinejoin="miter" />
           <path d={AXIS_TICKS_PATH} stroke="#C9A57A" strokeWidth={1.3} />

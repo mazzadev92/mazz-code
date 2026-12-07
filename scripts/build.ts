@@ -43,6 +43,17 @@ export interface BuildArguments {
 }
 
 /**
+ * Avoid concurrent artifact writers on Windows, where the complete bundle graph can terminate the
+ * native client bundler. Explicit serial execution remains available on every platform.
+ * @param requested - Whether the caller selected `--serial`.
+ * @param platform - Platform used to resolve the default.
+ * @returns Whether build gates must be chained.
+ */
+export function shouldRunBuildSerially(requested: boolean, platform: NodeJS.Platform = process.platform): boolean {
+  return requested || platform === 'win32'
+}
+
+/**
  * Parse the build command line.
  * @param args - Arguments after the script path.
  * @returns The selected scope and requested client build profile.
@@ -164,13 +175,14 @@ async function main(): Promise<number> {
   if (!process.features.typescript) {
     throw new Error('build: Node.js TypeScript type stripping is unavailable in this Node.js process; remove --no-experimental-strip-types from NODE_OPTIONS or use a Node.js build with TypeScript support')
   }
-  const { scope, profile, serial } = parseBuildArguments(process.argv.slice(2))
+  const { scope, profile, serial: explicitlySerial } = parseBuildArguments(process.argv.slice(2))
+  const serial = shouldRunBuildSerially(explicitlySerial)
   const root = resolve(import.meta.dirname, '..')
   const name = scope === 'complete' ? 'build' : scope === 'typecheck' ? 'typecheck' : `build:${scope}`
   const budget = defaultParallelism()
   const workers = (gates: readonly Gate[]) => ({
     workers: serial ? 1 : Math.min(gates.length, budget),
-    source: serial ? '--serial' : describeDefaultParallelism(),
+    source: serial ? explicitlySerial ? '--serial' : 'Windows serial default' : describeDefaultParallelism(),
   })
   if (scope === 'check' || scope === 'typecheck') {
     const gates = buildGates(root, scope, {}, serial)

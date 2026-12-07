@@ -297,7 +297,7 @@ function createWindow(
     minWidth: 520,
     minHeight: 600,
     show,
-    title: options.title ?? 'MAZZ Code', // ← Titre par défaut de la fenêtre (déjà « MAZZ Code »).
+    title: options.title ?? 'MAZZ CODE', // ← Titre par défaut de la fenêtre (déjà « MAZZ CODE »).
     ...(process.platform === 'win32' && options.icon !== undefined ? { icon: options.icon } : {}),
     ...(process.platform === 'win32' && primary ? {
       backgroundColor: chromeFallbackFill(),
@@ -506,9 +506,26 @@ async function main(): Promise<void> {
   // Copy comes from the same locale as the update prompts so the dialog
   // chrome and its content never mix languages.
   const showAbout = async (): Promise<void> => {
-    await ordinaryMessageBox({ type: 'info', title: locale.messages.aboutMenu, message: locale.messages.aboutProduct,
-      detail: formatDesktopMessage(locale.messages.aboutVersion, { version: app.getVersion() }),
-      buttons: [locale.messages.updateAcknowledge], cancelId: 0 })
+    const messages = currentDesktopLocale().messages
+    const result = await ordinaryMessageBox({ type: 'info', title: messages.aboutMenu, message: messages.aboutProduct,
+      detail: `${formatDesktopMessage(messages.aboutVersion, { version: app.getVersion() })}\n\n${messages.aboutDraftWarning}`,
+      buttons: [messages.aboutEula, messages.aboutPrivacy, messages.aboutLegalNotice, messages.updateAcknowledge], cancelId: 3,
+      defaultId: 3 })
+    const documents = [
+      { filename: 'EULA.md', source: new URL('../../../EULA.md', import.meta.url), label: messages.aboutEula },
+      { filename: 'PRIVACY.md', source: new URL('../../../PRIVACY.md', import.meta.url), label: messages.aboutPrivacy },
+      { filename: 'LEGAL_NOTICE.md', source: new URL('../../../LEGAL_NOTICE.md', import.meta.url), label: messages.aboutLegalNotice },
+    ] as const
+    const selected = documents[result.response]
+    if (selected === undefined) return
+    const path = app.isPackaged
+      ? join(process.resourcesPath, 'legal', selected.filename)
+      : fileURLToPath(selected.source)
+    const error = await shell.openPath(path)
+    if (error) {
+      await ordinaryMessageBox({ type: 'error', title: messages.aboutMenu, message: messages.aboutOpenFailed,
+        detail: `${selected.label}: ${error}`, buttons: [messages.updateAcknowledge], cancelId: 0 })
+    }
   }
   const commandManager = new DesktopCommandManager({
     resources: process.resourcesPath,
@@ -1192,7 +1209,7 @@ async function main(): Promise<void> {
   const applicationIconPath = development ? join(app.getAppPath(), 'resources', 'icon-windows.png')
     : join(process.resourcesPath, 'icon.png')
   app.setAboutPanelOptions({
-    applicationName: 'MAZZ Code',
+    applicationName: 'MAZZ CODE',
     applicationVersion: app.getVersion(),
     // The release has no separate build number; omit Electron's bundle version.
     version: '',
@@ -1235,12 +1252,8 @@ async function main(): Promise<void> {
       { role: 'unhide', label: currentDesktopLocale().messages.showAllApplications }, { type: 'separator' }]
     : []
   const applicationItems = (): MenuItemConstructorOptions[] => [
-    // Windows has no system About panel; Electron's fallback is a plain
-    // message box, so the shell shows its own dimmed dialog instead.
-    process.platform === 'win32'
-      ? { label: currentDesktopLocale().messages.aboutMenu,
-        click: () => { void showAbout().catch((error: unknown) => { console.error(error) }) } }
-      : { label: currentDesktopLocale().messages.aboutMenu, role: 'about' },
+    { label: currentDesktopLocale().messages.aboutMenu,
+      click: () => { void showAbout().catch((error: unknown) => { console.error(error) }) } },
     { type: 'separator' },
     { label: currentDesktopLocale().messages.checkUpdatesMenu, click: () => { void openUpdatePrompt(true) } },
     ...process.platform === 'darwin' || process.platform === 'win32'
@@ -1522,10 +1535,13 @@ async function main(): Promise<void> {
     window.focus()
   }
 
-  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('dsh')
+  if (app.isPackaged || process.env.DSH_DESKTOP_DEV_APP === '1') app.setAsDefaultProtocolClient('mazz')
   app.on('open-url', (event, url) => {
     event.preventDefault()
-    if (url === 'dsh://open' || url === 'dsh://open/') focusPrimaryWindow()
+    if (url === 'mazz://open' || url === 'mazz://open/') focusPrimaryWindow()
+  })
+  app.on('second-instance', (_event, argv) => {
+    if (Array.isArray(argv) && argv.some(argument => argument === 'mazz://open' || argument === 'mazz://open/')) focusPrimaryWindow()
   })
 
   app.on('activate', (_event, hasVisibleWindows) => {

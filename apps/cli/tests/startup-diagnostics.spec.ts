@@ -33,7 +33,7 @@ describe('startup diagnostic files', () => {
     })
     onTestFinished(() => { write.mockRestore() })
     await reportStartupFailure(startupError('failed'), { home: dir, version: '1.2.3', profile: 'web' })
-    expect(write).toHaveBeenCalledWith(expect.stringContaining('dsh: startup failed:'), expect.any(Function))
+    expect(write).toHaveBeenCalledWith(expect.stringContaining('mazz: startup failed:'), expect.any(Function))
     expect(write).toHaveBeenCalledWith(expect.stringContaining(`Full diagnostics: ${join(dir, 'logs')}`), expect.any(Function))
   })
 
@@ -89,13 +89,13 @@ describe('startup diagnostic files', () => {
     expect(files).toHaveLength(1)
     expect(files[0]).toMatch(/^startup-[\w.-]+\.log$/u)
     const path = join(dir, 'logs', files[0]!)
-    expect(chunks.join('')).toBe(`${error.message}\n\nFull diagnostics: ${path}\n`)
+    expect(chunks.join('')).toBe(`${error.message.replace(/^dsh:/u, 'mazz:')}\n\nFull diagnostics: ${path}\n`)
     const report = await readFile(path, 'utf8')
     expect(report.startsWith(
       'WARNING: Raw diagnostics may contain configuration or credential values from plugin errors. Review before sharing.\n\n',
     )).toBe(true)
     for (const text of [
-      'dshVersion: \'1.2.3\'', "profile: 'web'", process.version, 'configurationPath:', '/example/cordis.yml',
+      'mazzVersion: \'1.2.3\'', "profile: 'web'", process.version, 'configurationPath:', '/example/cordis.yml',
       "module: './waiting.mjs'", 'required: false', 'fiberState: 0', "missing: [ 'webServer'", 'messages:',
       'AggregateError: activation failed', '[cause]', '[errors]', 'EADDRINUSE', '[hiddenDetail]',
       'non-enumerable detail', 'Symbol(diagnostic-field)', '42n', '[Circular', large, 'value-104', '[Getter]',
@@ -129,8 +129,8 @@ describe('startup diagnostic files', () => {
       home: dir, version: '1.2.3', profile: 'web',
     }, (text) => { chunks.push(text) })
     const output = chunks.join('')
-    expect(output).toContain('dsh: startup failed:')
-    expect(output).toContain('dsh: warning: could not write startup diagnostics:')
+    expect(output).toContain('mazz: startup failed:')
+    expect(output).toContain('mazz: warning: could not write startup diagnostics:')
     expect(output).toContain('Full diagnostics:\n')
     expect(output).toContain('original details')
     expect(output).toContain('CUSTOM')

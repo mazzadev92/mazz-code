@@ -1,5 +1,5 @@
 /**
- * Shared filesystem path helpers for DeepSeek Harness user data.
+ * Shared filesystem path helpers for MAZZ CODE user data.
  *
  * @module @deepseek-ai/dsh-home-paths
  */
@@ -8,14 +8,17 @@ import { opendir, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 
-/** Directory name for the default DeepSeek Harness home under the OS home. */
-export const DSH_HOME_DIR_NAME = '.dsh'
+/** Directory name for the default MAZZ CODE home under the OS home. */
+export const DSH_HOME_DIR_NAME = '.mazz'
 
-/** Stable user-facing display form for the default DeepSeek Harness home. */
+/** Stable user-facing display form for the default MAZZ CODE home. */
 export const DEFAULT_DSH_HOME_DISPLAY = `~/${DSH_HOME_DIR_NAME}`
 
-/** Environment variable that overrides the default DeepSeek Harness home. */
+/** Legacy environment name retained for compatible shell integrations. */
 export const DSH_HOME_ENV = 'DSH_HOME'
+
+/** Public environment variable that overrides the default MAZZ CODE home. */
+export const MAZZ_HOME_ENV = 'MAZZ_HOME'
 
 /** Directory name for the default shared agent configuration root under the OS home. */
 export const AGENTS_HOME_DIR_NAME = '.agents'
@@ -64,8 +67,8 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
 }
 
 /**
- * Resolve the default DeepSeek Harness home using Node's platform path rules.
- * @returns the absolute default harness home path.
+ * Resolve the default MAZZ CODE home using Node's platform path rules.
+ * @returns the absolute MAZZ CODE home path.
  */
 export function defaultDshHome(): string {
   return join(homedir(), DSH_HOME_DIR_NAME)
@@ -122,18 +125,18 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
 }
 
 /**
- * Resolve the single-root DeepSeek Harness home.
+ * Resolve the single-root MAZZ CODE home.
  *
- * Precedence, highest first: an explicit configured path, `$DSH_HOME`, then
- * `~/.dsh`. The harness keeps all user data under one root. An empty or
- * whitespace-only `$DSH_HOME` is treated as unset, so a blank override never
- * resolves the home to the current working directory.
- * @param configured - explicit harness-home override, which has highest precedence.
- * @param env - environment mapping used to read `DSH_HOME`.
+ * Precedence, highest first: an explicit configured path, `$MAZZ_HOME`, then
+ * `~/.mazz`. The legacy `$DSH_HOME` remains a migration fallback. Blank
+ * overrides are ignored rather than resolving to the current working directory.
+ * @param configured - explicit MAZZ CODE home override, which has highest precedence.
+ * @param env - environment mapping used to read `MAZZ_HOME` or legacy `DSH_HOME`.
  * @returns the normalized absolute harness home path.
  */
 export function resolveDshHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveRoot(configured, env, DSH_HOME_ENV, defaultDshHome)
+  const compatibleEnv = env[MAZZ_HOME_ENV]?.trim() ? env : { ...env, [MAZZ_HOME_ENV]: env[DSH_HOME_ENV] }
+  return resolveRoot(configured, compatibleEnv, MAZZ_HOME_ENV, defaultDshHome)
 }
 
 /**
@@ -222,7 +225,7 @@ export function dshPath(location: DshHomeCategory | DshPathLocation, ...segments
  * @returns `~/.dsh` for the default home, otherwise `$DSH_HOME`.
  */
 export function dshHomeDisplay(resolvedHome: string): string {
-  return rootDisplay(resolvedHome, defaultDshHome(), DEFAULT_DSH_HOME_DISPLAY, DSH_HOME_ENV)
+  return rootDisplay(resolvedHome, defaultDshHome(), DEFAULT_DSH_HOME_DISPLAY, MAZZ_HOME_ENV)
 }
 
 /**

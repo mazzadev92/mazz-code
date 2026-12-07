@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildGates, parseBuildArguments } from './build.ts'
+import { buildGates, parseBuildArguments, shouldRunBuildSerially } from './build.ts'
 
 const root = resolve(import.meta.dirname, '..')
 
@@ -21,6 +21,12 @@ function graph(gates: ReturnType<typeof buildGates>): Record<string, string[] | 
 }
 
 describe('repository build CLI', () => {
+  it('uses the serial build default on Windows but keeps parallel execution elsewhere', () => {
+    expect(shouldRunBuildSerially(false, 'win32')).toBe(true)
+    expect(shouldRunBuildSerially(false, 'linux')).toBe(false)
+    expect(shouldRunBuildSerially(true, 'linux')).toBe(true)
+  })
+
   // The sentinel makes parseArgs fail fast if the check ever stops running first.
   it('rejects a Node process without TypeScript type stripping before any build step', () => {
     const result = spawnSync(

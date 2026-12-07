@@ -1,7 +1,7 @@
 # @deepseek-ai/dsh
 
 ## RÔLE EN UNE PHRASE
-dsh CLI: profile launch, plugin management, and configuration inspection
+MAZZ CODE CLI: profile launch, plugin management, and configuration inspection
 
 ## À QUOI ÇA SERT (analogie)
 C'est une porte d'entrée du bâtiment : le point de départ que l'utilisateur lance directement.

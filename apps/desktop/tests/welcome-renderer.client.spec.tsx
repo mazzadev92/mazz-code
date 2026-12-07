@@ -59,7 +59,7 @@ function mount(language = 'zh-CN', takeNotice = vi.fn<() => Promise<WelcomeNotic
 }
 
 describe('desktop welcome presentation', () => {
-  it.each(['zh-CN', 'en'])('renders the %s MAZZ Code entry and API-key step', async (language) => {
+  it.each(['zh-CN', 'en'])('renders the %s MAZZ CODE entry and API-key step', async (language) => {
     const view = mount(language)
     expect(view.document.documentElement.lang).toBe(language)
     expect(view.document.querySelector('.brand-mark')).not.toBeNull()

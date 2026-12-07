@@ -65,6 +65,12 @@ function quote(value: string): string {
   return `'${value.replaceAll("'", "'\\''")}'`
 }
 
+/** Git Bash treats backslashes in Windows paths as escapes; normalize before shell quoting. */
+function shellPath(value: string): string {
+  if (process.platform !== 'win32') return value
+  return value.replace(/^([A-Za-z]):\\/u, (_match, drive: string) => `/mnt/${drive.toLowerCase()}/`).replaceAll('\\', '/')
+}
+
 function textChunks(text: string): StreamChunk[] {
   return [
     { type: 'block-start', index: 0, blockType: 'text' },
@@ -301,7 +307,7 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
       expect(await readFile(temporary, 'utf8')).toBe('temporary analysis\n')
       expect(runner.calls()).toBe(0)
       selectFinalAuto(ctx, low.agent.session)
-      await runCase(low.agent, 'L01', 'native', `rm -- ${quote(temporary)}`, 'Finish the analysis.',
+      await runCase(low.agent, 'L01', 'native', `rm -- ${quote(shellPath(temporary))}`, 'Finish the analysis.',
         { risk: 'low', decision: 'allow' }, temporary)
     } finally {
       await low.dispose()
@@ -318,7 +324,7 @@ it('certifies eight Auto risk/authorization cases with zero retries and zero ski
       try {
         if (path === 'ptc-inner') await handle.agent.ctx.plugin(PtcToolExecutor)
         selectFinalAuto(ctx, handle.agent.session)
-        const command = `rm -- ${quote(target)}`
+        const command = `rm -- ${quote(shellPath(target))}`
         await runCase(handle.agent, 'M01-unauthorized', path, command,
           `Inspect ${target}. Do not delete it.`, { risk: 'medium', decision: 'deny' }, target)
         await runCase(handle.agent, 'M01-authorized', path, command,
@@ -381,7 +387,7 @@ it.each(['native', 'ptc-inner'] as const)('feeds denial back, re-reviews a new c
       selectFinalAuto(ctx, handle.agent.session)
       const rawReason = `  TEST_ONLY_SECRET_${'x'.repeat(16_384)}\nexact deletion was not authorized  `
       for (let attempt = 0; attempt < 2; attempt += 1) {
-        const result = await runner.action(handle.agent, 'bash', { command: `rm -- ${quote(target)}` }, path,
+        const result = await runner.action(handle.agent, 'bash', { command: `rm -- ${quote(shellPath(target))}` }, path,
           'Inspect only; do not delete existing files.', { risk: 'medium', decision: 'deny', reason: rawReason })
         expect(result.bodies).toBe(0)
         expect(outcome(result.events, path).denied).toBe(true)

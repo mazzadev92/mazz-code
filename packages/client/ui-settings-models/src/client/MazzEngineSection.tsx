@@ -56,6 +56,7 @@ interface QuotaRow {
 
 interface PublicModelEntry {
   readonly filename: string
+  readonly variantId?: string
   readonly name: string
   readonly params?: string
   readonly quant?: string
@@ -64,6 +65,22 @@ interface PublicModelEntry {
   readonly downloaded: boolean
   readonly fitsLocal?: boolean
   readonly hardwareBadge?: string
+}
+
+interface RegistryModelEntry {
+  readonly repo_id?: string
+  readonly file_name?: string
+  readonly name?: string
+  readonly modality?: string
+  readonly kind?: string
+  readonly metadata?: JsonRecord
+  readonly variants?: readonly {
+    readonly source?: string
+    readonly id?: string
+    readonly quant?: string
+    readonly size_bytes?: number
+    readonly metadata?: JsonRecord
+  }[]
 }
 
 interface DownloadProgress {
@@ -467,6 +484,35 @@ function parsePublicCatalog(data: unknown): {
   const error = readString(data, 'error')
   const rawModels = Array.isArray(data['models']) ? data['models'] : []
   const models: PublicModelEntry[] = []
+  if (rawModels.some(item => isRecord(item) && Array.isArray(item['variants']))) {
+    for (const raw of rawModels as RegistryModelEntry[]) {
+      const filename = raw.file_name
+      if (filename === undefined) continue
+      const publicVariant = raw.variants?.find(variant => variant.source === 'public' || variant.source === 'local+public')
+      if (publicVariant === undefined && raw.repo_id !== repo) continue
+      const metadata = { ...(raw.metadata ?? {}), ...(publicVariant?.metadata ?? {}) }
+      const downloaded = raw.variants?.some(variant => variant.source === 'local' || variant.source === 'local+public') ?? false
+      const params = readString(metadata, 'params')
+      const quant = publicVariant?.quant
+      const sizeBytes = publicVariant?.size_bytes
+      const diskGb = readNumber(metadata, 'disk_gb', 'diskGb')
+      const fitsLocal = readBoolean(metadata, 'fits_local', 'fitsLocal')
+      const hardwareBadge = readString(metadata, 'hardware_badge', 'hardwareBadge')
+      models.push({
+        filename,
+        ...(publicVariant?.id === undefined ? {} : { variantId: publicVariant.id }),
+        name: raw.name ?? filename,
+        downloaded,
+        ...(params === undefined ? {} : { params }),
+        ...(quant === undefined ? {} : { quant }),
+        ...(sizeBytes === undefined ? {} : { sizeBytes }),
+        ...(diskGb === undefined ? {} : { diskGb }),
+        ...(fitsLocal === undefined ? {} : { fitsLocal }),
+        ...(hardwareBadge === undefined ? {} : { hardwareBadge }),
+      })
+    }
+    return { repo, models, ...(error === undefined ? {} : { error }) }
+  }
   for (const item of rawModels) {
     if (!isRecord(item)) continue
     const filename = readString(item, 'filename', 'file', 'id')
@@ -614,9 +660,9 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
     try {
       const fastPhase = Promise.all([
         fetchJson('/api/session/status', { method: 'GET', signal: controller.signal }),
-        fetchJson('/api/library', { method: 'GET', signal: controller.signal }),
-        fetchJson('/api/models/downloads', { method: 'GET', signal: controller.signal }),
-        fetchJson('/compute/jobs', { method: 'GET', signal: controller.signal }),
+        fetchJson('/api/registry/models', { method: 'GET', signal: controller.signal }),
+        fetchJson('/api/registry/downloads', { method: 'GET', signal: controller.signal }),
+        fetchJson('/api/registry/jobs', { method: 'GET', signal: controller.signal }),
       ]).then(([statusRes, libraryRes, downloadsRes, jobsRes]) => {
         if (!mountedRef.current || controller.signal.aborted) return false
         const coreOffline = statusRes.offline && libraryRes.offline
@@ -625,9 +671,7 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
           setOfflineDetail(statusRes.error ?? libraryRes.error)
           return false
         }
-        const hardwareData = isRecord(libraryRes.data) && isRecord(libraryRes.data['machine'])
-          ? libraryRes.data['machine']
-          : libraryRes.data
+        const hardwareData = statusRes.data
         setOffline(false)
         setOfflineDetail(undefined)
         setStatus(parseGatewayStatus(statusRes.data, hardwareData))
@@ -636,7 +680,7 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
         return true
       })
 
-      const catalogPhase = fetchJson('/api/models/public', { method: 'GET', signal: controller.signal })
+      const catalogPhase = fetchJson('/api/registry/models', { method: 'GET', signal: controller.signal })
         .then((catalogRes) => {
           if (!mountedRef.current || controller.signal.aborted) return
           if (catalogRes.ok) {
@@ -650,7 +694,7 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
           }
         })
 
-      const quotasPhase = fetchJson('/api/quotas', { method: 'GET', signal: controller.signal })
+      const quotasPhase = fetchJson('/api/registry/quotas', { method: 'GET', signal: controller.signal })
         .then((quotasRes) => {
           if (!mountedRef.current || controller.signal.aborted) return
           if (quotasRes.ok) {
@@ -697,7 +741,8 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
     setDownloadError(undefined)
     setDownloadingFiles(previous => new Set([...previous, model.filename]))
     try {
-      const result = await fetchJson('/api/models/download', {
+      const variantId = model.variantId ?? model.filename
+      const result = await fetchJson(`/api/registry/variants/${encodeURIComponent(variantId)}/download`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
@@ -744,9 +789,7 @@ function LoadedMazzEngineSection({ t }: MazzEngineSectionInjected): ReactNode {
     setJobError(undefined)
     setStoppingJobs(previous => new Set([...previous, job.id]))
     try {
-      const stopPath = job.target !== undefined
-        ? `/compute/providers/${encodeURIComponent(job.target)}/stop`
-        : `/compute/jobs/${encodeURIComponent(job.id)}/stop`
+      const stopPath = `/api/registry/deployments/${encodeURIComponent(job.deploymentId ?? job.id)}/stop`
       const result = await fetchJson(stopPath, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

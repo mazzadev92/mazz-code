@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-desktop",
-  "description": "MAZZ Code — Electron desktop shell for the local MAZZ runtime and plugins",
+  "description": "MAZZ CODE — Desktop workspace for local and connected engineering agents",
   "version": "0.2.2-rc.3",
   "private": true,
   "license": "MIT",

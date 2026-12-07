@@ -1,7 +1,6 @@
 [
   {
-    "label": "关于 DeepSeek Harness",
-    "role": "about"
+    "label": "关于 MAZZ CODE"
   },
   {
     "type": "separator"
@@ -10,7 +9,7 @@
     "label": "检查更新…"
   },
   {
-    "label": "管理 dsh 命令…"
+    "label": "管理 MAZZ CODE 命令…"
   },
   {
     "type": "separator"
@@ -24,7 +23,7 @@
   },
   {
     "role": "hide",
-    "label": "隐藏 DeepSeek Harness"
+    "label": "隐藏 MAZZ CODE"
   },
   {
     "role": "hideOthers",
@@ -39,6 +38,6 @@
   },
   {
     "role": "quit",
-    "label": "退出 DeepSeek Harness"
+    "label": "退出 MAZZ CODE"
   }
 ]
