@@ -51,3 +51,13 @@ The first `pnpm run build` ran 8 gates successfully, failed `Client bundle` with
 The build dispatcher selects serial gates by default on Windows; the targeted spec passed 21/21, `pnpm run typecheck` passed 5/5, and the exact `pnpm run build` passed 10/10 in 122.31 seconds.
 
 The brand, licensing, desktop packaging, control-plane, context/memory, studio, MCP app, and distribution requirements remain unaudited or incomplete; passing the baseline typecheck/build does not establish those product capabilities.
+
+## Windows 1.2.3 delivery (7 December 2026)
+
+`pnpm run build` passed 10/10 gates in 301.58 s and `pnpm run typecheck` passed 5/5. `pnpm package:desktop:win:x64:unsigned` exited 0 and produced `MAZZ-CODE-Setup-1.2.3-x64.exe` (290.6 MB) and, from the same `win-unpacked` tree, `MAZZ-CODE-Portable-1.2.3-x64.zip` (391.2 MB) with published SHA-256 sums, a CycloneDX 1.5 SBOM, and third-party notices. The packaged application was launched on a fresh profile and kept the window titled `MAZZ CODE` with no error output.
+
+A blocking defect was fixed before release: `packages/bundle/web-app/cordis.patch.yml` disabled the DeepSeek account host plugin for every profile, including the `desktop` profile whose native welcome flow reads `account/getState`; the shell aborted with `desktop welcome: Web request failed` (HTTP 404). The plugin stays disabled on the Web surface and is enabled for `desktop` through `profileContext.name`.
+
+A remote GPU path was exercised end to end without local inference: a local `Qwen3.5-4B-abliterated.Q4_K_M.gguf` was uploaded to Hugging Face, served by a Kaggle T4 kernel, announced to MAZZ Control as backend `kaggle-t4`, and answered a `POST /v1/chat/completions` request with `X-Mazz-Backend: kaggle-t4` and no local fallback.
+
+Still open: Authenticode signing, hosted auto-update, Electron userData migration out of `%APPDATA%\@deepseek-ai\dsh-desktop`, inherited DeepSeek identifiers, `verify-product-use` failures, Windows ACL audit of the credentials file, full GUI/E2E gates, plan lots 2–13, and deployment of `D:\AENGENIUM website`.
